@@ -26,8 +26,8 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(page, /name: siteName/);
   const personalIntro = await readFile(new URL("../components/site/PersonalIntro.tsx", import.meta.url), "utf8");
   // The introduction is first-person prose that links the current project.
-  assert.match(personalIntro, /I build AI agents and the software around them/);
-  assert.match(personalIntro, /href="\/work\/research-agent-platform\/"/);
+  assert.match(personalIntro, /I build AI tools in Bozeman, Montana/);
+  assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
   assert.match(projects, /a small distributed system/);
@@ -56,13 +56,10 @@ test("public identity, editorial writing, and public social surfaces are source-
   const sectionOrder = [page.indexOf("<WorkIndex"), ...["more", "writing", "activity", "contact"].map((id) => page.indexOf(`id="${id}"`))];
   assert.ok(sectionOrder.every((position) => position >= 0));
   assert.deepEqual(sectionOrder, [...sectionOrder].sort((a, b) => a - b));
-  // Featured projects are native case-study links with no script of their
-  // own. The hero follows native scroll and honors reduced motion without
-  // intercepting input.
+  // The homepage uses native case-study links and a static landscape.
   const hero = await readFile(new URL("../components/site/CinematicHero.tsx", import.meta.url), "utf8");
-  assert.match(hero, /\{ passive: true \}/);
-  assert.match(hero, /requestAnimationFrame/);
-  assert.match(hero, /prefers-reduced-motion: reduce/);
+  assert.match(hero, /hiking-valley\.jpg/);
+  assert.doesNotMatch(hero, /requestAnimationFrame|scrollTo\(/);
   assert.match(workIndex, /href=\{`\/work\/\$\{project\.slug\}\/`\}/);
   assert.doesNotMatch(workIndex, /preventDefault|scrollTo\(|wheel/);
   // Subpage sections follow the same reading line, under the same rules.
@@ -110,12 +107,12 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(diagramStyles, /\.diagram :global\(svg \*\) \{ font-family: var\(--font-sans\) !important; \}/);
   assert.match(diagramStyles, /\.diagram :global\(foreignObject\) \{ overflow: visible; \}/);
   // The homepage runs in bands on that same container. The introduction sits
-  // inside the opening landscape, and the dark bands only remap colour roles.
+  // beside the opening landscape, and the dark bands only remap colour roles.
   const bands = await readFile(new URL("../components/site/bands.module.css", import.meta.url), "utf8");
   assert.match(bands, /\.band \{ padding: var\(--band-space\) var\(--gutter-centered\); \}/);
   for (const source of [page, workIndex]) assert.match(source, /site\/bands\.module\.css"/);
   assert.match(page, /<CinematicHero><PersonalIntro \/><\/CinematicHero>/);
-  assert.match(hero, /\{children\}\s*<\/div>\s*<\/section>/);
+  assert.match(hero, /<h1[^>]*>Hi, I’m Josh\.<\/h1>\s*\{children\}/);
   assert.match(styles, /\.night, \.site-footer \{[^}]*--ink: var\(--night-ink\)/);
   for (const id of ["activity", "contact"]) assert.match(page, new RegExp(`className=\\{\`\\$\\{bands\\.band\\} night\`\\} id="${id}"`));
   for (const source of [page, blog, article, work, notFound]) {

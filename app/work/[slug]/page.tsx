@@ -1,4 +1,6 @@
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { EditReviewFigure } from "@/components/work/EditReviewFigure";
+import caseStyles from "./research.module.css";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { ScrollSections } from "@/components/site/ScrollSections";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -39,6 +41,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
   const project = getProject(slug);
   if (!project) notFound();
 
+  const research = project.slug === "research-agent-platform";
   const all = getProjects();
   const next = all[(all.indexOf(project) + 1) % all.length];
   const story = [
@@ -47,61 +50,120 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
     ["What it taught me", project.reflection],
   ] as const;
 
+  const facts = (
+    <dl className={styles.facts}>
+      <dt>Discipline</dt>
+      <dd>{project.discipline}</dd>
+      <dt>Repository</dt>
+      <dd>
+        {project.href ? (
+          <a className={styles.link} href={project.href} target="_blank" rel="noreferrer">View repository</a>
+        ) : (
+          <>Private repository · <a href="/#contact">ask me about it</a></>
+        )}
+      </dd>
+    </dl>
+  );
+  const previewHeading = research ? "Tracing a note to its source" : "Inside the app";
+  const preview = project.preview ? (
+    <section className={`${styles.section} ${styles.wide}`} data-section={previewHeading}>
+      <h2 className={styles.label} data-section-label>{previewHeading}</h2>
+      {research && (
+        <p className={styles.prose}>
+          In this capture, “Quantum error correction” is selected in the graph. The inspector
+          on the right shows its source passages and related concepts, so you can follow a
+          connection back to the notes that support it.
+        </p>
+      )}
+      <figure className={styles.figure}>
+        <a href={project.preview.src} target="_blank" rel="noreferrer" aria-label="Open the full-size product capture (new tab)">
+          <Image src={project.preview.src} alt={project.preview.alt} width={project.preview.width} height={project.preview.height} sizes="(max-width: 760px) 90vw, 75vw" />
+        </a>
+        <figcaption>{project.preview.caption}. Open the image to explore it at full size.</figcaption>
+      </figure>
+    </section>
+  ) : null;
+  const architectureHeading = research ? "Who can write to the vault?" : "Architecture";
+
   return (
     <>
       <SiteHeader current="work" />
       <main className={styles.main} id="main">
         <article>
-          <header className={styles.intro}>
-            <a className={styles.back} href="/work/">All work</a>
-            <p className={styles.kicker}>Case study</p>
-            <h1>{project.title}</h1>
-            <p className={styles.lede}>{project.problem}</p>
-            <dl className={styles.facts}>
-              <dt>Discipline</dt>
-              <dd>{project.discipline}</dd>
-              <dt>Repository</dt>
-              <dd>
-                {project.href ? (
-                  <a className={styles.link} href={project.href} target="_blank" rel="noreferrer">View repository</a>
-                ) : (
-                  <>Private repository · <a href="/#contact">ask me about it</a></>
-                )}
-              </dd>
-            </dl>
-          </header>
+          {research ? (
+            <header className={caseStyles.opening}>
+              <a className={styles.back} href="/work/">All work</a>
+              <div className={caseStyles.layout}>
+                <div className={caseStyles.heading}>
+                  <h1>{project.title}</h1>
+                  <p className={styles.lede}>
+                    In review mode, you see each edit the research agent wants to make.
+                    You decide which changes reach your Markdown files.
+                  </p>
+                </div>
+                <div className={caseStyles.review} id="edit-review">
+                  <EditReviewFigure />
+                </div>
+                <div className={caseStyles.details}>{facts}</div>
+              </div>
+            </header>
+          ) : (
+            <header className={styles.intro}>
+              <a className={styles.back} href="/work/">All work</a>
+              <p className={styles.kicker}>Case study</p>
+              <h1>{project.title}</h1>
+              <p className={styles.lede}>{project.problem}</p>
+              {facts}
+            </header>
+          )}
 
           <ScrollSections>
-            {project.preview ? (
-              <section className={`${styles.section} ${styles.wide}`} data-section="Inside the app">
-                <h2 className={styles.label} data-section-label>Inside the app</h2>
-                <figure className={styles.figure}>
-                  <a href={project.preview.src} target="_blank" rel="noreferrer" aria-label="Open the full-size product capture (new tab)">
-                    <Image src={project.preview.src} alt={project.preview.alt} width={project.preview.width} height={project.preview.height} sizes="(max-width: 760px) 90vw, 75vw" />
-                  </a>
-                  <figcaption>{project.preview.caption}. Open the image to explore it at full size.</figcaption>
-                </figure>
+            {!research && preview}
+            {!research && (
+              <section className={styles.section} data-section="What it does">
+                <h2 className={styles.label} data-section-label>What it does</h2>
+                <p className={styles.prose}>{project.whatItDoes}</p>
               </section>
-            ) : null}
-            <section className={styles.section} data-section="What it does">
-              <h2 className={styles.label} data-section-label>What it does</h2>
-              <p className={styles.prose}>{project.whatItDoes}</p>
-            </section>
+            )}
 
-            <section className={`${styles.section} ${styles.wide}`} data-section="Architecture">
-              <h2 className={styles.label} data-section-label>Architecture</h2>
+            <section className={`${styles.section} ${styles.wide}`} data-section={architectureHeading}>
+              <h2 className={styles.label} data-section-label>{architectureHeading}</h2>
+              {research && (
+                <p className={styles.prose}>
+                  Only the agent host can read and write vault files. When you accept an edit,
+                  the editor sends a typed request through Electron’s main process to the host.
+                  The host writes the change to ordinary Markdown, so you can open the same
+                  folder in Obsidian.
+                </p>
+              )}
               <figure className={styles.figure}>
                 <ArchitectureDiagram slug={project.slug} label={`Architecture diagram of ${project.title}`} />
                 <figcaption>How the pieces connect, at a glance. <a href={project.image} target="_blank" rel="noreferrer">Open the full-size diagram (new tab)</a></figcaption>
               </figure>
             </section>
 
-            {story.map(([heading, text]) => (
+            {research ? (
+              <section className={styles.section} data-section="Updating the agent core">
+                <h2 className={styles.label} data-section-label>What if the agent core changes?</h2>
+                <div className={styles.content}>
+                  <p className={styles.prose}>
+                    The core has its own upstream project. I pinned it to a commit and gave
+                    the desktop app three typed interfaces for working with it. That lets
+                    me take upstream changes without maintaining a second agent.
+                  </p>
+                  <p className={styles.prose}>
+                    If an update breaks one of those interfaces, the build fails at compile time.
+                    I find out while integrating the update, before it can reach someone’s vault.
+                  </p>
+                </div>
+              </section>
+            ) : story.map(([heading, text]) => (
               <section className={styles.section} key={heading} data-section={heading}>
                 <h2 className={styles.label} data-section-label>{heading}</h2>
                 <p className={styles.prose}>{text}</p>
               </section>
             ))}
+            {research && preview}
           </ScrollSections>
 
           <footer className={styles.section}>

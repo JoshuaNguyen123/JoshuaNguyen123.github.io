@@ -20,6 +20,8 @@ const allowedPublicPaths = new Set([
   "public/images/topography.svg",
   "public/images/attribution.txt",
   "public/projects/research-agent-graph.webp",
+  "public/projects/research-edit-review.webp",
+  "public/projects/ladybug-simulator.webp",
   "public/og-personal.jpg",
   "public/robots.txt",
 ]);

@@ -26,7 +26,7 @@ function diagram(slug: string): string {
   return `/projects/${slug}-architecture.svg`;
 }
 
-// Lead with the desktop knowledge graph, followed by two supporting projects.
+// Lead with the desktop review workflow, followed by two supporting projects.
 // Every claim here should match the project's code and its diagram in
 // content/architecture/<slug>.mmd.
 export const projects: Project[] = [
@@ -39,13 +39,13 @@ export const projects: Project[] = [
     reflection:
       "The three typed seams ended up being the whole contract between the app and the agent core. When a vendor bump breaks one, the build fails at compile time and the change never reaches someone's vault.",
     discipline: "TypeScript · Electron · Desktop app",
-    tagline: "Explore connected ideas. Trace them back to the source",
+    tagline: "Review an agent’s proposed edit before it reaches your notes",
     feature: {
       summary: "A desktop workspace for research, connected notes, and agent-assisted editing.",
       highlights: [
-        "A knowledge graph connects notes, concepts, sources, and agent runs",
-        "An inspector shows why each node matters and where it came from",
-        "Review agent edits inline before they are written",
+        "Only the agent host can write to the vault",
+        "Trace a graph connection back to its source passages",
+        "Notes stay in ordinary Markdown files",
       ],
     },
     preview: {

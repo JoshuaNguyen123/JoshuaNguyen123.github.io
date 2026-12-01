@@ -1,0 +1,81 @@
+.frame {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 2.1cqw, 13px);
+  line-height: 1.25;
+  margin: 0 6cqw 3cqw;
+}
+
+.ladybug {
+  background: #e8e1d6;
+  color: #432f27;
+}
+
+.ladybug .simulator {
+  align-self: center;
+  display: block;
+  height: auto;
+  max-height: 80%;
+  object-fit: contain;
+  width: 88%;
+}
+
+.digest {
+  background: #dee6e7;
+  color: #283f47;
+}
+
+.letter {
+  align-self: center;
+  background: #fcfcf9;
+  border: 1px solid #b7c7c7;
+  border-top: 3px solid #32585e;
+  padding: 3.2cqw 4.5cqw;
+  width: 85%;
+}
+
+.masthead {
+  border-bottom: 1px solid #c2ccca;
+  color: #31555b;
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 2.1cqw, 13px);
+  line-height: 1.3;
+  padding-bottom: 1.6cqw;
+}
+
+.subject {
+  color: #233b42;
+  font: 500 clamp(20px, 5cqw, 35px)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+  margin: 2.35cqw 0 1.75cqw;
+}
+
+.lesson {
+  color: #31464b;
+  font-size: clamp(12px, 2.6cqw, 18px);
+  line-height: 1.45;
+}
+
+.citation {
+  align-items: baseline;
+  border-top: 1px solid #c2ccca;
+  color: #465d62;
+  display: flex;
+  font-size: clamp(10px, 1.95cqw, 13px);
+  gap: 1.2cqw;
+  line-height: 1.35;
+  margin-top: 2.55cqw;
+  padding-top: 1.6cqw;
+}

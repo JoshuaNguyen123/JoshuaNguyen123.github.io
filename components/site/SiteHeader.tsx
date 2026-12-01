@@ -1,17 +1,9 @@
 import { navLinks, resumeUrl, siteName, type NavKey } from "@/content/site";
 import styles from "./SiteHeader.module.css";
 
-/**
- * The one header every public page shares: the same five links in the same
- * place, with `current` marking the active one. The homepage passes
- * `variant="overlay"`, which only lays the header over the landscape and turns
- * it light; it never changes what the header contains. Five short links fit on
- * a phone, so they wrap instead of hiding behind a menu button: navigation
- * stays visible at every width.
- */
-export function SiteHeader({ current, variant }: { current?: NavKey; variant?: "overlay" }) {
+export function SiteHeader({ current, variant }: { current?: NavKey; variant?: "home" }) {
   return (
-    <header className={`site-header${variant === "overlay" ? ` ${styles.overlay}` : ""}`}>
+    <header className={`site-header${variant === "home" ? ` ${styles.home}` : ""}`}>
       <a className="wordmark" href="/" aria-label={`${siteName} home`}>
         {siteName}
       </a>

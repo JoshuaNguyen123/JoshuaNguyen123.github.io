@@ -1,0 +1,105 @@
+.figure {
+  background: #fdfcf9;
+  border: 1px solid #d8d7cf;
+  color: #252622;
+  container-type: inline-size;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.bar {
+  align-items: center;
+  background: #f4f3ee;
+  border-bottom: 1px solid #dbdad2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  padding: 12px clamp(16px, 4cqi, 28px);
+}
+
+.file {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.example,
+.status {
+  color: #585a50;
+  font-size: 12px;
+}
+
+.status {
+  border-bottom: 1px solid #e5e4dc;
+  padding: 9px clamp(16px, 4cqi, 28px);
+}
+
+.sheet {
+  padding: clamp(22px, 6cqi, 40px) clamp(16px, 4cqi, 28px);
+}
+
+.noteTitle {
+  color: #242520;
+  font-size: clamp(22px, 4.4cqi, 30px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.noteTitle > span {
+  color: #77786c;
+}
+
+.hunk {
+  border-left: 3px solid #387449;
+  font-size: clamp(15px, 2.6cqi, 18px);
+  padding-left: clamp(12px, 2.6cqi, 20px);
+}
+
+.removed {
+  color: #aa392c;
+  text-decoration-thickness: 1px;
+}
+
+.added {
+  background: #e6f0e6;
+  color: #235c39;
+  text-decoration: none;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 8px;
+}
+
+.actions > button {
+  align-items: center;
+  background: #f6f5ef;
+  border: 1px solid #d4d4cb;
+  border-radius: 3px;
+  color: #33362e;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 10px;
+}
+
+.actions > button:hover {
+  background: #e9e9df;
+  border-color: #a9ad9e;
+}
+
+.actions > button:focus-visible {
+  outline: 2px solid #376340;
+  outline-offset: 2px;
+}

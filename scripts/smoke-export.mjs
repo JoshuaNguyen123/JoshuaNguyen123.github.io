@@ -49,7 +49,7 @@ for (const slug of projectSlugs.slice(0, 3)) {
   if (!workIndex.includes(`href="/work/${slug}/"`) || !html.includes(`id="project-${slug}"`)) throw new Error(`Selected work index is missing ${slug}`);
 }
 await access(path.join(root, "out", "projects", "research-agent-graph.webp"));
-if (!workIndex.includes("/projects/research-agent-graph.webp") || !workIndex.includes('id="project-research-agent-platform"')) throw new Error("Selected work is missing the real knowledge graph");
+if (!workIndex.includes("/projects/research-edit-review.webp") || !workIndex.includes('id="project-research-agent-platform"')) throw new Error("Selected work is missing the proposed edit");
 const graphDetail = await readFile(path.join(root, "out/work/research-agent-platform/index.html"), "utf8");
 if (!graphDetail.includes("/projects/research-agent-graph.webp") || !graphDetail.includes("Knowledge graph")) throw new Error("Graph case study is missing its product capture");
 if (!/<section\b[^>]*\bid="more"/.test(html)) throw new Error("Missing the more-projects index");

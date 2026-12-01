@@ -45,13 +45,13 @@ function yearCalendar() {
 export default function Home() {
   const latestPost = getPublishedPosts()[0];
   const calendar = yearCalendar();
-  const featured: FeaturedProject[] = projects.slice(0, FEATURED_PROJECTS).flatMap(({ slug, number, title, tagline, discipline, href, image, preview, feature }) =>
-    feature ? [{ slug, number, title, tagline, discipline, href, image, preview, ...feature }] : [],
+  const featured: FeaturedProject[] = projects.slice(0, FEATURED_PROJECTS).flatMap(({ slug, title, tagline, discipline, feature }) =>
+    feature ? [{ slug, title, tagline, discipline, ...feature }] : [],
   );
 
   return (
     <>
-      <SiteHeader variant="overlay" />
+      <SiteHeader variant="home" />
       <main id="main" className={styles.main}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
 
