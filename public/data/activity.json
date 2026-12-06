@@ -2,7 +2,7 @@
   "schemaVersion": 6,
   "privacyVersion": "aggregate-v6",
   "mode": "observed",
-  "generatedAt": "2026-12-06T08:58:23.246Z",
+  "generatedAt": "2026-12-06T09:59:11.674Z",
   "timeZone": "America/Denver",
   "range": {
     "start": "2026-01-01",
@@ -24,8 +24,8 @@
             "start": "2026-01-01",
             "end": "2026-12-06"
           },
-          "lastSyncedAt": "2026-12-06T08:58:20.970Z",
-          "lastAttemptedAt": "2026-12-06T08:58:20.970Z",
+          "lastSyncedAt": "2026-12-06T09:59:10.062Z",
+          "lastAttemptedAt": "2026-12-06T09:59:10.062Z",
           "days": [
             {
               "date": "2026-01-01",
@@ -795,7 +795,7 @@
             {
               "date": "2026-06-03",
               "value": 8,
-              "level": 2
+              "level": 1
             },
             {
               "date": "2026-06-04",
@@ -985,7 +985,7 @@
             {
               "date": "2026-07-11",
               "value": 8,
-              "level": 2
+              "level": 1
             },
             {
               "date": "2026-07-12",
@@ -1005,7 +1005,7 @@
             {
               "date": "2026-07-15",
               "value": 8,
-              "level": 2
+              "level": 1
             },
             {
               "date": "2026-07-16",
@@ -1085,7 +1085,7 @@
             {
               "date": "2026-07-31",
               "value": 8,
-              "level": 2
+              "level": 1
             },
             {
               "date": "2026-08-01",
@@ -1724,7 +1724,7 @@
             },
             {
               "date": "2026-12-06",
-              "value": 4,
+              "value": 8,
               "level": 1
             }
           ]
@@ -1746,8 +1746,8 @@
             "start": "2026-04-20",
             "end": "2026-12-02"
           },
-          "lastSyncedAt": "2026-12-06T08:56:55.403Z",
-          "lastAttemptedAt": "2026-12-06T08:56:55.403Z",
+          "lastSyncedAt": "2026-12-06T09:56:57.446Z",
+          "lastAttemptedAt": "2026-12-06T09:56:57.446Z",
           "days": [
             {
               "date": "2026-04-20",
@@ -2899,8 +2899,8 @@
             "start": "2026-04-07",
             "end": "2026-04-08"
           },
-          "lastSyncedAt": "2026-12-06T08:58:20.859Z",
-          "lastAttemptedAt": "2026-12-06T08:58:20.859Z",
+          "lastSyncedAt": "2026-12-06T09:59:07.929Z",
+          "lastAttemptedAt": "2026-12-06T09:59:07.929Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -2931,8 +2931,8 @@
             "start": "2026-01-20",
             "end": "2026-12-06"
           },
-          "lastSyncedAt": "2026-12-06T08:58:20.957Z",
-          "lastAttemptedAt": "2026-12-06T08:58:20.957Z",
+          "lastSyncedAt": "2026-12-06T09:59:10.044Z",
+          "lastAttemptedAt": "2026-12-06T09:59:10.044Z",
           "days": [
             {
               "date": "2026-01-20",
@@ -4554,8 +4554,8 @@
             "start": "2026-01-02",
             "end": "2026-10-01"
           },
-          "lastSyncedAt": "2026-12-06T08:56:55.404Z",
-          "lastAttemptedAt": "2026-12-06T08:56:55.404Z",
+          "lastSyncedAt": "2026-12-06T09:56:57.448Z",
+          "lastAttemptedAt": "2026-12-06T09:56:57.448Z",
           "days": [
             {
               "date": "2026-01-02",
@@ -5938,7 +5938,7 @@
             "end": null
           },
           "lastSyncedAt": null,
-          "lastAttemptedAt": "2026-12-06T08:58:20.957Z",
+          "lastAttemptedAt": "2026-12-06T09:59:10.044Z",
           "days": []
         }
       }
@@ -5958,8 +5958,8 @@
             "start": "2026-07-23",
             "end": "2026-12-06"
           },
-          "lastSyncedAt": "2026-12-06T08:58:20.957Z",
-          "lastAttemptedAt": "2026-12-06T08:58:20.957Z",
+          "lastSyncedAt": "2026-12-06T09:59:10.044Z",
+          "lastAttemptedAt": "2026-12-06T09:59:10.044Z",
           "days": [
             {
               "date": "2026-07-23",
@@ -6661,8 +6661,8 @@
             "start": "2026-04-07",
             "end": "2026-04-28"
           },
-          "lastSyncedAt": "2026-12-06T08:58:20.862Z",
-          "lastAttemptedAt": "2026-12-06T08:58:20.862Z",
+          "lastSyncedAt": "2026-12-06T09:59:07.932Z",
+          "lastAttemptedAt": "2026-12-06T09:59:07.932Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -7551,7 +7551,7 @@
       },
       {
         "date": "2026-06-03",
-        "value": 67,
+        "value": 60,
         "level": 3
       },
       {
@@ -7741,7 +7741,7 @@
       },
       {
         "date": "2026-07-11",
-        "value": 67,
+        "value": 60,
         "level": 3
       },
       {
@@ -7761,7 +7761,7 @@
       },
       {
         "date": "2026-07-15",
-        "value": 67,
+        "value": 60,
         "level": 3
       },
       {
@@ -7841,8 +7841,8 @@
       },
       {
         "date": "2026-07-31",
-        "value": 30,
-        "level": 2
+        "value": 25,
+        "level": 1
       },
       {
         "date": "2026-08-01",
@@ -8488,7 +8488,7 @@
   },
   "summaries": {
     "2026": {
-      "contributions": 6239,
+      "contributions": 6243,
       "codexActiveSessionDays": 1862,
       "cursorActiveSessionDays": 1199,
       "cursorAppliedAiLineChanges": 0,
