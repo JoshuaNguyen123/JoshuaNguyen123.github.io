@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-16",
+  "findings": {
+    "fonts": "Archivo + IBM Plex Mono (next/font, app/layout.tsx:7-8); Archivo is named as shared with the Josh UI library",
+    "palette": "Alpine palette: chalk paper, slate ink, one evergreen accent, as hex custom properties (app/globals.css:7-84)",
+    "motion": "no motion library; CSS transitions and a scroll-linked diagram trace (components/site/ScrollSections.tsx)",
+    "spacing": "--space-1 to --space-9, 4px base (app/globals.css:43-51)",
+    "framework": "Next.js 16 app router, static export to GitHub Pages (next.config.ts)"
+  },
+  "preserve": ["font stack", "palette", "spacing scale", "content", "wiring", "tests"],
+  "introduce": []
+}
