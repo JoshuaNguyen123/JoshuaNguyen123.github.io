@@ -1,1 +1,47 @@
-header.home { background: var(--paper); }
+/* The homepage's header is the cover's masthead. It lies over the photograph,
+   so it takes the image foreground roles rather than the page's ink. */
+header.home {
+  align-items: baseline;
+  background: none;
+  color: var(--on-image);
+  display: grid;
+  gap: 0 var(--space-5);
+  grid-template-areas: "place nav" "name name" "issue issue";
+  grid-template-columns: minmax(0, 1fr) auto;
+  left: 0;
+  padding-bottom: 0;
+  padding-top: var(--space-3);
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
+.place, .issue {
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+.place { grid-area: place; }
+.home :global(.wordmark) {
+  display: block;
+  font-size: var(--text-masthead);
+  grid-area: name;
+  letter-spacing: .035em;
+  line-height: .9;
+  margin: var(--space-1) 0 var(--space-3);
+  min-height: 0;
+  white-space: nowrap;
+}
+.home > nav { color: var(--on-image); grid-area: nav; }
+.issue {
+  border-top: 1px solid var(--on-image-rule);
+  display: flex;
+  gap: var(--space-4);
+  grid-area: issue;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+}
+@media (max-width: 640px) {
+  header.home { grid-template-areas: "nav" "name" "issue"; grid-template-columns: minmax(0, 1fr); }
+  .place { display: none; }
+  .issue { flex-direction: column; gap: var(--space-1); }
+}

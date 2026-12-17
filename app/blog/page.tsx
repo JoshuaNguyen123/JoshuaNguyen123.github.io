@@ -26,7 +26,6 @@ export default function BlogIndex() {
       <SiteHeader current="writing" />
       <main className={styles.main} id="main">
         <header className={styles.intro}>
-          <p className={styles.kicker}>Writing</p>
           <h1>Notes from the build.</h1>
           <p className={styles.lede}>A running record of what worked and why the &ldquo;quick fix&rdquo; now has its own folder.</p>
         </header>

@@ -29,7 +29,7 @@ function DigestExample() {
         <p className={styles.lesson}>
           Expected squared prediction error splits into systematic error, estimator instability, and noise.
         </p>
-        <p className={styles.citation}>Further reading · scikit-learn’s bias–variance decomposition example</p>
+        <p className={styles.citation}>Further reading · scikit-learn’s bias-variance decomposition example</p>
       </div>
     </figure>
   );

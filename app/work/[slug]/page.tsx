@@ -2,9 +2,11 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { EditReviewFigure } from "@/components/work/EditReviewFigure";
 import caseStyles from "./research.module.css";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
+import { ProjectEvidence } from "@/components/work/ProjectEvidence";
 import { ScrollSections } from "@/components/site/ScrollSections";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
+import { photoCredit, projectPlates } from "@/content/plates";
 import { getProject, getProjects } from "@/content/projects";
 import { ogImage, siteName } from "@/content/site";
 import type { Metadata } from "next";
@@ -83,6 +85,10 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       </figure>
     </section>
   ) : null;
+  const plate = projectPlates[project.slug];
+  // Two projects have a product capture of their own to show.
+  const evidence = project.slug === "ladybug" || project.slug === "personal-ai-digest" ? project.slug : null;
+  const evidenceHeading = evidence === "ladybug" ? "Inside the app" : "A sample lesson";
   const architectureHeading = research ? "Who can write to the vault?" : "Architecture";
 
   return (
@@ -117,12 +123,27 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
             </header>
           )}
 
+          {plate ? (
+            <figure className={styles.plate}>
+              <div className={styles.plateFrame}>
+                <Image src={plate.src} alt={plate.alt} fill sizes="100vw" />
+              </div>
+              <figcaption>{photoCredit}</figcaption>
+            </figure>
+          ) : null}
+
           <ScrollSections>
             {!research && preview}
             {!research && (
               <section className={styles.section} data-section="What it does">
                 <h2 className={styles.label} data-section-label>What it does</h2>
                 <p className={styles.prose}>{project.whatItDoes}</p>
+              </section>
+            )}
+            {evidence && (
+              <section className={styles.section} data-section={evidenceHeading}>
+                <h2 className={styles.label} data-section-label>{evidenceHeading}</h2>
+                <div className={styles.evidence}><ProjectEvidence slug={evidence} /></div>
               </section>
             )}
 

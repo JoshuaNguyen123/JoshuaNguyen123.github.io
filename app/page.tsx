@@ -5,7 +5,8 @@ import { CinematicHero } from "@/components/site/CinematicHero";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
-import { githubUrl, linkedInUrl, resumeUrl, siteName, siteUrl } from "@/content/site";
+import { photoCredit, spreadPlate } from "@/content/plates";
+import { githubUrl, linkedInUrl, pullQuote, resumeUrl, siteName, siteUrl } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import { getPublishedPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
@@ -43,7 +44,10 @@ function yearCalendar() {
 }
 
 export default function Home() {
-  const latestPost = getPublishedPosts()[0];
+  const posts = getPublishedPosts();
+  const latestPost = posts[0];
+  // The line over the writing spread only shows while the note it comes from is published.
+  const quotedPost = posts.find((post) => post.slug === pullQuote.slug);
   const calendar = yearCalendar();
   const featured: FeaturedProject[] = projects.slice(0, FEATURED_PROJECTS).flatMap(({ slug, title, tagline, discipline, feature }) =>
     feature ? [{ slug, title, tagline, discipline, ...feature }] : [],
@@ -59,14 +63,15 @@ export default function Home() {
 
         <WorkIndex projects={featured} />
 
-        <section className={`${bands.band} ${bands.flush}`} id="more" aria-labelledby="more-title">
+        <section className={`${bands.band} ${bands.flush} night`} id="more" aria-labelledby="more-title">
           <h2 className="visually-hidden" id="more-title">More projects</h2>
-          <ul className={styles.pairs}>
-            {projects.slice(FEATURED_PROJECTS).map((project) => (
+          <ul className={styles.also}>
+            {projects.slice(FEATURED_PROJECTS).map((project, index) => (
               <li key={project.slug}>
                 <a href={`/work/${project.slug}/`}>
-                  <span className={styles.pairTitle}>{project.title}</span>
-                  <span className={styles.pairNote}>{project.tagline}</span>
+                  <span className={styles.alsoNumber}>No. {String(index + FEATURED_PROJECTS + 1).padStart(2, "0")}</span>
+                  <span className={styles.alsoTitle}>{project.title}</span>
+                  <span className={styles.alsoNote}>{project.tagline}.</span>
                 </a>
               </li>
             ))}
@@ -74,90 +79,90 @@ export default function Home() {
           <a className={bands.cta} href="/work/">All work</a>
         </section>
 
-        <section className={`${bands.band} ${bands.flush}`} id="writing" aria-labelledby="writing-title">
-          <h2 className={bands.title} id="writing-title">Writing</h2>
-          {latestPost ? (
-            <a className={`${bands.split} ${bands.splitFlip} ${styles.post}`} href={`/blog/${latestPost.slug}/`}>
-              <h3 className={styles.postTitle}>{latestPost.title}</h3>
-              <span>
-                <span className={styles.postSummary}>{latestPost.summary}</span>
-                <span className="writing-meta"><time dateTime={latestPost.publishedAt}>{formatDate(latestPost.publishedAt)}</time> · {latestPost.readingMinutes} min read</span>
-              </span>
-            </a>
-          ) : null}
-          <a className={bands.cta} href="/blog/">All writing</a>
-        </section>
-
-        <section className={`${bands.band} night`} id="activity" aria-labelledby="activity-title">
-          <h2 className={bands.title} id="activity-title">Activity</h2>
-          {calendar.summary ? (
-            <dl className={styles.stats}>
-              <div>
-                <dt>active build days in {calendar.year} so far</dt>
-                <dd>{calendar.summary.activeDays.toLocaleString("en-US")}</dd>
-              </div>
-              <div>
-                <dt>days in the longest streak</dt>
-                <dd>{calendar.summary.longestStreak.toLocaleString("en-US")}</dd>
-              </div>
-              <div>
-                <dt>GitHub contributions this year</dt>
-                <dd>{calendar.summary.contributions.toLocaleString("en-US")}</dd>
-              </div>
-            </dl>
-          ) : null}
-          <figure className={styles.calendar}>
-            <div
-              className={styles.cells}
-              style={{ "--weeks": calendar.weeks } as CSSProperties}
-              role="img"
-              aria-label={`Daily Build Index for ${calendar.year}, one square per day; darker squares mean more activity.`}
-            >
-              {calendar.cells.map((day, index) => (
-                <span key={day?.date ?? `pad-${index}`} className={styles.cell} data-level={day ? day.level : undefined} />
-              ))}
-            </div>
-            <figcaption>
-              <span>
-                {calendar.first && calendar.last ? <>Build Index, {formatDate(calendar.first)} to {formatDate(calendar.last)}. </> : null}
-                Daily totals only. No code, prompts, or project names.
-              </span>
-              <a href="/activity/">How each number is counted</a>
-            </figcaption>
-          </figure>
-        </section>
-
-        <section className={`${bands.band} ${bands.panel}`} id="about" aria-labelledby="about-title">
-          <h2 className={bands.title} id="about-title">About</h2>
-          <div className={`${bands.split} ${styles.photos}`}>
-            <div className={styles.place}>
-              <Image
-                src="/images/hiking-goats.jpg"
-                alt="Two mountain goats crossing a rocky ridge at sunset, high above a wide valley"
-                width={1280}
-                height={960}
-                sizes="(max-width: 860px) 92vw, 58vw"
-              />
-            </div>
+        <section className={bands.band} id="about" aria-labelledby="about-title">
+          <div className={styles.note}>
+            <h2 className={styles.noteTitle} id="about-title">A note from Josh</h2>
             <div className={styles.portrait}>
               <Image
                 src="/joshua-nguyen.jpg"
                 alt="Joshua Nguyen outdoors by the water, wearing glasses, a cap, and a fleece jacket"
                 width={800}
                 height={1000}
-                sizes="(max-width: 860px) 280px, 40vw"
+                sizes="(max-width: 860px) 240px, 25vw"
               />
             </div>
-          </div>
-          <div className={bands.split}>
-            <p className={bands.statement}>
+            <p className={styles.noteStatement}>
               I care about the parts of AI software that usually get skipped: the approval before a tool runs, the citation behind a sentence, the record you can replay when a step fails.
             </p>
-            <div className={bands.prose}>
+            <div className={`${bands.prose} ${styles.noteBody}`}>
               <p>
                 I work across the stack, from data pipelines and evaluation to the tools people use. I like problems that start out vague. I read what already exists and build a rough first version, then keep reshaping it until another person can understand it and trust it.
               </p>
               <p>I live in Bozeman, Montana. When I’m away from my desk, I’m usually at the gym, out hiking, or home with a book.</p>
+              <p className={styles.signature}>Josh</p>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.spread} night`} id="writing" aria-labelledby="writing-title">
+          <Image className={styles.spreadImage} src={spreadPlate.src} alt={spreadPlate.alt} fill sizes="100vw" />
+          <div className={styles.spreadInner}>
+            <h2 className="visually-hidden" id="writing-title">Writing</h2>
+            {quotedPost ? (
+              <blockquote className={styles.quote}>
+                <p>“{pullQuote.text}”</p>
+              </blockquote>
+            ) : null}
+            {latestPost ? (
+              <a className={styles.post} href={`/blog/${latestPost.slug}/`}>
+                <span className={styles.postTitle}>{quotedPost?.slug === latestPost.slug ? "From" : "Latest note:"} <span>{latestPost.title}</span></span>
+                <span className="writing-meta"><time dateTime={latestPost.publishedAt}>{formatDate(latestPost.publishedAt)}</time> · {latestPost.readingMinutes} min read</span>
+              </a>
+            ) : null}
+            <a className={bands.cta} href="/blog/">All writing</a>
+          </div>
+          <p className={styles.spreadCredit}>{photoCredit}</p>
+        </section>
+
+        <section className={`${bands.band} night`} id="activity" aria-labelledby="activity-title">
+          <div className={`${bands.split} ${bands.splitFlip} ${styles.record}`}>
+            <div>
+              <h2 className={bands.title} id="activity-title">The record</h2>
+              <p className={styles.recordNote}>
+                {calendar.first && calendar.last ? <>One square for each day, {formatDate(calendar.first)} to {formatDate(calendar.last)}. </> : null}
+                Daily totals only. No code, prompts, or project names.
+              </p>
+              <a className={bands.cta} href="/activity/">How each number is counted</a>
+            </div>
+            <div>
+              <figure className={styles.calendar}>
+                <div
+                  className={styles.cells}
+                  style={{ "--weeks": calendar.weeks } as CSSProperties}
+                  role="img"
+                  aria-label={`Daily Build Index for ${calendar.year}, one square per day; lighter squares mean more activity.`}
+                >
+                  {calendar.cells.map((day, index) => (
+                    <span key={day?.date ?? `pad-${index}`} className={styles.cell} data-level={day ? day.level : undefined} />
+                  ))}
+                </div>
+              </figure>
+              {calendar.summary ? (
+                <dl className={styles.stats}>
+                  <div>
+                    <dt>active build days in {calendar.year} so far</dt>
+                    <dd>{calendar.summary.activeDays.toLocaleString("en-US")}</dd>
+                  </div>
+                  <div>
+                    <dt>days in the longest streak</dt>
+                    <dd>{calendar.summary.longestStreak.toLocaleString("en-US")}</dd>
+                  </div>
+                  <div>
+                    <dt>GitHub contributions this year</dt>
+                    <dd>{calendar.summary.contributions.toLocaleString("en-US")}</dd>
+                  </div>
+                </dl>
+              ) : null}
             </div>
           </div>
         </section>
@@ -165,7 +170,7 @@ export default function Home() {
         <section className={`${bands.band} night`} id="contact" aria-labelledby="contact-title">
           <div className={`${bands.split} ${bands.splitFlip} ${styles.contact}`}>
             <div>
-              <h2 className={bands.title} id="contact-title">Contact</h2>
+              <h2 className={bands.title} id="contact-title">Write to me.</h2>
               <p className={bands.statement}>If you have a question about a project or want to talk about something I wrote, send me a note.</p>
               <div className={styles.channels}>
                 {linkedInUrl ? <a href={linkedInUrl} target="_blank" rel="noreferrer">Message me on LinkedIn</a> : null}

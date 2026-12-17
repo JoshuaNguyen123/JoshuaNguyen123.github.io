@@ -29,7 +29,6 @@ export default function ActivityDetail() {
       <SiteHeader current="activity" />
       <main className={`${styles.main} ${styles.stacked}`} id="main">
         <header className={styles.intro}>
-          <p className={styles.kicker}>Activity</p>
           <h1>A record of the work behind the projects.</h1>
           <p className={styles.lede}>
             Explore the daily record, then the sources and definitions behind

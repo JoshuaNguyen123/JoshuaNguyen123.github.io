@@ -2,7 +2,8 @@ import { linkedInProfileUrl } from "./linkedin-posts";
 
 export const siteName = "Joshua Nguyen";
 export const siteUrl = "https://joshuanguyen123.github.io";
-export const siteTitle = "Joshua Nguyen, AI developer and technical researcher";
+export const siteRole = "AI developer and technical researcher";
+export const siteTitle = `${siteName}, ${siteRole}`;
 export const siteDescription =
   "Joshua Nguyen is an AI developer and technical researcher in Bozeman, Montana. This site has his projects, their case studies, and notes on building AI agents.";
 export const githubUrl = "https://github.com/JoshuaNguyen123";
@@ -13,19 +14,25 @@ export const linkedInUrl = linkedInProfileUrl;
 // renders anywhere, so nothing dead ships.
 export const resumeUrl: string | null = null;
 
+/** The line set over the homepage's writing spread, and the note it comes from. */
+export const pullQuote = {
+  text: "Reality usually finds the embarrassing parts faster than I do.",
+  slug: "why-this-site-exists",
+} as const;
+
 /** The intro's "Now" line: what is being built at the moment. */
 export const currentFocus = {
   label: "Building Research Agent Platform, a desktop research workspace",
   href: "/work/research-agent-platform/",
 } as const;
 
-// The link-preview card. It is rendered from the homepage hero by `npm run og:render`;
-// run that again after changing the hero's photo, headline, subline, or typeface.
+// The link-preview card. It is rendered from the homepage cover by `npm run og:render`;
+// run that again after changing the cover's photograph, headline, or typeface.
 export const ogImage = {
   url: "/og-personal.jpg",
   width: 1200,
   height: 630,
-  alt: "A rocky mountain valley under a blue sky, with the words: Hi, I’m Josh. AI developer and technical researcher in Bozeman, Montana.",
+  alt: "A black and white photograph of cloud between mountain peaks, under the masthead Joshua Nguyen and the words: Hi, I’m Josh. I build AI tools in Bozeman, Montana.",
 } as const;
 
 // The primary navigation, in the order the homepage runs. Every page shows all

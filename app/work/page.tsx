@@ -28,7 +28,6 @@ export default function WorkIndexPage() {
       <SiteHeader current="work" />
       <main className={styles.main} id="main">
         <header className={styles.intro}>
-          <p className={styles.kicker}>Work</p>
           <h1>Projects, and how each one was built.</h1>
           <p className={styles.lede}>Every project has a case study: what it does, how the pieces connect, what was hard, and what it taught me.</p>
         </header>

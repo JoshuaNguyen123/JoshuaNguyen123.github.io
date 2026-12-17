@@ -1,3 +1,4 @@
+/* Hallmark · component: case-study opening · genre: editorial · theme: Glacier · v2.0.0 */
 .opening {
   background: var(--panel);
   padding: clamp(12px, 2vw, 32px) var(--gutter-centered) clamp(36px, 5.5vw, 80px);
@@ -19,9 +20,10 @@
 
 .heading h1 {
   color: var(--ink);
+  font-family: var(--font-display);
   font-size: var(--text-page);
-  font-weight: 450;
-  letter-spacing: -.045em;
+  font-weight: 400;
+  letter-spacing: -.02em;
   line-height: 1.02;
   margin: 0 0 var(--space-4);
 }

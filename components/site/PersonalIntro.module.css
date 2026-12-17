@@ -1,23 +1,29 @@
-.lead {
-  color: var(--body);
-  font-size: clamp(18px, 1.5vw, 23px);
-  line-height: 1.45;
-  max-width: 34ch;
+/* The first sentence runs on from the h1 in the cover's italic; the second is
+   a short paragraph beneath it. */
+.lead { display: inline; }
+.first {
+  font-family: var(--font-display);
+  font-size: var(--text-coverline);
+  font-style: italic;
+  letter-spacing: -.015em;
+  line-height: 1.04;
+}
+.rest {
+  color: var(--on-image-muted);
+  display: block;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  margin-top: var(--space-4);
+  max-width: 34em;
 }
 .link {
   align-items: center;
-  color: var(--accent);
   display: inline-flex;
   font-size: var(--text-base);
   font-weight: 500;
-  gap: .5em;
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   min-height: 44px;
 }
-.link span { text-decoration: underline; text-underline-offset: .24em; }
-.link::after { content: "→"; display: inline-block; }
-.link:hover { color: var(--accent-hover); }
-@media (max-width: 700px) {
-  .lead { font-size: var(--text-base); max-width: 46ch; }
-  .link { margin-top: 4px; }
-}
+.link span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.link:hover span, .link:focus-visible span { text-decoration-thickness: 2px; }
+.link:focus-visible { outline-color: var(--on-image); }
