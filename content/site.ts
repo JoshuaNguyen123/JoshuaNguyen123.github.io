@@ -1,11 +1,11 @@
 import { linkedInProfileUrl } from "./linkedin-posts";
 
-export const siteName = "Joshua Nguyen";
+export const siteName = "Joshua H Nguyen";
 export const siteUrl = "https://joshuanguyen123.github.io";
 export const siteRole = "AI developer and technical researcher";
 export const siteTitle = `${siteName}, ${siteRole}`;
 export const siteDescription =
-  "Joshua Nguyen is an AI developer and technical researcher, currently based in Bozeman, Montana. This site has his projects, their case studies, and notes on building AI agents.";
+  "Joshua H Nguyen is an AI developer and technical researcher, currently based in Bozeman, Montana. This site has his projects, their case studies, and notes on building AI agents.";
 export const githubUrl = "https://github.com/JoshuaNguyen123";
 export const linkedInUrl = linkedInProfileUrl;
 
@@ -32,7 +32,7 @@ export const ogImage = {
   url: "/og-personal.jpg",
   width: 1200,
   height: 630,
-  alt: "A black and white photograph of cloud between mountain peaks, under the masthead Joshua Nguyen and the words: Hi, I’m Josh. I build AI tools.",
+  alt: "A black and white photograph of cloud between mountain peaks, under the name Joshua H Nguyen and the words: Hi, I’m Josh. I build AI tools.",
 } as const;
 
 // The primary navigation, in the order the homepage runs. Every page shows all

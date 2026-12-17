@@ -6,7 +6,7 @@ import { ogImage } from "@/content/site";
 import type { Metadata } from "next";
 
 const title = "Work";
-const description = "Joshua Nguyen's projects, each with a case study and an architecture diagram.";
+const description = "Joshua H Nguyen's projects, each with a case study and an architecture diagram.";
 
 export const metadata: Metadata = {
   title,

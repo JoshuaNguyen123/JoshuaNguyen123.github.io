@@ -132,7 +132,6 @@
   --text-xl: 20px;
   --text-body: 17px;      /* project and story copy */
   --text-lede: clamp(17px, 1.8vw, 20px);      /* intros */
-  --text-wordmark: clamp(23px, 3.3vw, 40px);
   --text-h3-sm: 21px;
   --text-h3: 23px;
   --text-h2-sm: 25px;
@@ -174,15 +173,18 @@ body {
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, Consolas, monospace;
   background: var(--paper);
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-sans);
   isolation: isolate;
   margin: 0;
   max-width: 100%;
+  min-height: 100svh;
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 100%; min-width: 0; }
+main { flex: 1 0 auto; max-width: 100%; min-width: 0; }
 p { margin: 0; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -309,8 +311,9 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 .article-body > :first-child { margin-top: 0; }
 .article-body p { margin: 1.1em 0; }
 .article-body h2, .article-body h3, .article-body h4 { color: var(--ink); font-weight: 500; }
-.article-body h2 { font-size: var(--text-h2-sm); letter-spacing: -.015em; line-height: 1.25; margin: 1.9em 0 .5em; }
-.article-body h3 { font-size: var(--text-h3-sm); margin: 1.6em 0 .4em; }
+.article-body h2, .article-body h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.article-body h2 { font-size: var(--text-feature); line-height: 1.15; margin: 1.5em 0 .4em; }
+.article-body h3 { font-size: var(--text-h2-sm); line-height: 1.2; margin: 1.6em 0 .4em; }
 .article-body h4 { font-size: var(--text-lg); margin: 1.4em 0 .3em; }
 .article-body a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .article-body a:hover { color: var(--accent-hover); }
@@ -355,7 +358,7 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 }
 .summary-metric, .activity-definition-summary article { border-top: 1px solid var(--line); padding-top: var(--space-2); }
 .summary-metric strong, .activity-definition-summary strong {
-  display: block; font-size: var(--text-stat-sm); font-variant-numeric: tabular-nums; font-weight: 400; letter-spacing: -.03em;
+  display: block; font-family: var(--font-display); font-size: var(--text-stat-sm); font-variant-numeric: tabular-nums; font-weight: 400; letter-spacing: -.01em; line-height: 1.1;
 }
 .summary-metric span, .activity-definition-summary span { color: var(--muted); display: block; font-size: var(--text-sm); line-height: 1.45; margin-top: 6px; }
 .summary-metric small, .activity-definition-summary small { color: var(--faint); display: block; font-size: var(--text-xs); line-height: 1.45; margin-top: var(--space-1); }
@@ -599,11 +602,11 @@ button.heatmap-cell:focus-visible { outline: 2px solid var(--ink); outline-offse
 .admin-line-title, .admin-sheet-preview h1 { font-size: var(--text-display); font-weight: 400; letter-spacing: -.022em; }
 .admin-shell { margin: 0 auto; max-width: 1280px; min-height: 100vh; padding: 0 var(--gutter) 80px; }
 .admin-masthead { align-items: baseline; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 34px 0 22px; }
-.admin-masthead > a { border-bottom: 1px solid var(--rule); display: inline-block; font-size: var(--text-wordmark); font-weight: 500; padding-bottom: 2px; }
+.admin-masthead > a { border-bottom: 1px solid transparent; display: inline-block; font-family: var(--font-display); font-size: var(--text-h3); letter-spacing: .05em; padding-bottom: 2px; text-transform: uppercase; }
 .admin-masthead > a:hover, .admin-masthead > a:focus-visible { border-color: var(--ink); }
 .admin-masthead > span { color: var(--muted); font-size: var(--text-sm); }
 .admin-auth { margin: clamp(var(--space-7), 10vw, 140px) auto; max-width: 640px; }
-.admin-auth h1 { font-size: var(--text-display-lg); font-weight: 400; letter-spacing: -.025em; margin: 18px 0; }
+.admin-auth h1 { font-family: var(--font-display); font-size: var(--text-display-lg); font-weight: 400; letter-spacing: -.02em; line-height: 1.08; margin: 18px 0; }
 .admin-auth > p { color: var(--body); font-size: var(--text-lede); line-height: 1.65; margin-bottom: 30px; }
 .admin-auth code { background: var(--hair); font-family: var(--font-mono); font-size: .8em; padding: 2px var(--space-1); }
 .admin-editor { padding-top: 34px; }

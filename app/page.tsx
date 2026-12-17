@@ -67,7 +67,7 @@ export default function Home() {
             <div className={styles.portrait}>
               <Image
                 src="/joshua-nguyen.jpg"
-                alt="Joshua Nguyen outdoors by the water, wearing glasses, a cap, and a fleece jacket"
+                alt="Joshua H Nguyen outdoors by the water, wearing glasses, a cap, and a fleece jacket"
                 width={800}
                 height={1000}
                 sizes="(max-width: 860px) 240px, 25vw"

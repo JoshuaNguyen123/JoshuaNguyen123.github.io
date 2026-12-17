@@ -11,7 +11,7 @@ export default function AdminPage() {
   return (
     <main className="admin-shell" id="main">
       <header className="admin-masthead">
-        <Link href="/">Joshua Nguyen</Link>
+        <Link href="/">Joshua H Nguyen</Link>
         <span>Private blog editor</span>
       </header>
       <AdminEditor />

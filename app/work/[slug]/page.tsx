@@ -114,7 +114,6 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           ) : (
             <header className={styles.intro}>
               <a className={styles.back} href="/work/">All work</a>
-              <p className={styles.kicker}>Case study</p>
               <h1>{project.title}</h1>
               <p className={styles.lede}>{project.problem}</p>
               {facts}

@@ -22,7 +22,7 @@ test("public identity, editorial writing, and public social surfaces are source-
   const summaryCards = await readFile(new URL("../lib/activity/summary-cards.ts", import.meta.url), "utf8");
   const definitions = await readFile(new URL("../components/activity/ActivityDefinitions.tsx", import.meta.url), "utf8");
   // The name renders in the shared header; the page carries it as structured data.
-  assert.match(site, /siteName = "Joshua Nguyen"/);
+  assert.match(site, /siteName = "Joshua H Nguyen"/);
   assert.match(page, /name: siteName/);
   const personalIntro = await readFile(new URL("../components/site/PersonalIntro.tsx", import.meta.url), "utf8");
   // The introduction is first-person prose that links the current project.

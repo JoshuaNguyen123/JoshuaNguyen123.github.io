@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format";
 import type { Metadata } from "next";
 
 const title = "Writing";
-const description = "Joshua Nguyen writes about AI systems, research, and software.";
+const description = "Joshua H Nguyen writes about AI systems, research, and software.";
 
 export const metadata: Metadata = {
   title,

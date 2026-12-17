@@ -16,7 +16,7 @@
 
 /* A note from Josh: the one paper page in the issue. */
 .note { align-items: start; display: grid; gap: var(--space-4) var(--split-gap); grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
-.noteTitle { color: var(--muted); font-size: var(--text-base); font-weight: 500; grid-column: 1 / -1; margin: 0; }
+.noteTitle { color: var(--ink); font-family: var(--font-display); font-size: var(--text-feature); font-style: italic; font-weight: 400; grid-column: 1 / -1; letter-spacing: -.01em; line-height: 1.1; margin: 0 0 var(--space-2); }
 .portrait img { aspect-ratio: 4 / 5; display: block; filter: grayscale(1) contrast(1.06); height: auto; object-fit: cover; object-position: center 22%; width: 100%; }
 .noteStatement { font-family: var(--font-display); font-size: var(--text-display); letter-spacing: -.015em; line-height: 1.12; }
 .signature { color: var(--ink); font-family: var(--font-signature); font-size: var(--text-signature); line-height: 1; margin-top: var(--space-2); }
