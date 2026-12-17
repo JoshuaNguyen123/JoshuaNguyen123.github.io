@@ -28,10 +28,6 @@
   line-height: 1.04;
   margin: 0;
 }
-.credit { bottom: var(--space-7); color: var(--on-image-soft); font-size: var(--text-xs); line-height: 1.5; max-width: 24em; position: absolute; right: var(--gutter-centered); text-align: right; }
-@media (max-width: 1000px) {
-  .credit { margin-top: var(--space-4); max-width: none; position: static; text-align: left; }
-}
 @media (max-width: 860px) {
   .inner { padding-bottom: var(--space-6); padding-top: clamp(240px, 36svh, 360px); }
 }

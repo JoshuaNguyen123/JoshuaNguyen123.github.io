@@ -38,7 +38,6 @@
 .postTitle span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .post:hover .postTitle span, .post:focus-visible .postTitle span { text-decoration-thickness: 2px; }
 .post :global(.writing-meta) { color: var(--on-image-soft); margin-top: 0; }
-.spreadCredit { bottom: var(--space-3); color: var(--on-image-soft); font-size: var(--text-xs); position: absolute; right: var(--gutter-centered); }
 
 /* The record: the year as squares, lightest for the busiest days, then three numerals. */
 .record { align-items: end; }
@@ -74,5 +73,4 @@
   .portrait { max-width: 240px; }
   .stats { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
   .cells { gap: 2px; }
-  .spreadCredit { left: var(--gutter-centered); right: auto; }
 }

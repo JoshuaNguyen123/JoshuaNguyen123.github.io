@@ -19,12 +19,6 @@
 .back { align-items: center; align-self: flex-start; color: var(--muted); display: inline-flex; font-size: var(--studio-meta); min-height: 44px; }
 .back:hover, .back:focus-visible { color: var(--ink); }
 
-/* A case study opens on its photograph: full-bleed, cropped to a strip. */
-.plate { margin: 0; }
-.plateFrame { aspect-ratio: 21 / 8; background: var(--landscape-base); min-height: 220px; overflow: hidden; position: relative; width: 100%; }
-.plateFrame img { filter: brightness(.94) contrast(1.06); object-fit: cover; }
-.plate figcaption { color: var(--faint); font-size: var(--text-xs); line-height: 1.5; padding: var(--space-2) var(--gutter-centered) 0; }
-
 .evidence { aspect-ratio: 4 / 3; min-width: 0; }
 
 /* Term and value pairs: a muted term, then its value. */

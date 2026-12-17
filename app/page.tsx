@@ -5,7 +5,7 @@ import { CinematicHero } from "@/components/site/CinematicHero";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
-import { photoCredit, spreadPlate } from "@/content/plates";
+import { spreadPlate } from "@/content/plates";
 import { githubUrl, linkedInUrl, pullQuote, resumeUrl, siteName, siteUrl } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import { getPublishedPosts } from "@/lib/blog";
@@ -61,24 +61,6 @@ export default function Home() {
 
         <CinematicHero><PersonalIntro /></CinematicHero>
 
-        <WorkIndex projects={featured} />
-
-        <section className={`${bands.band} ${bands.flush} night`} id="more" aria-labelledby="more-title">
-          <h2 className="visually-hidden" id="more-title">More projects</h2>
-          <ul className={styles.also}>
-            {projects.slice(FEATURED_PROJECTS).map((project, index) => (
-              <li key={project.slug}>
-                <a href={`/work/${project.slug}/`}>
-                  <span className={styles.alsoNumber}>No. {String(index + FEATURED_PROJECTS + 1).padStart(2, "0")}</span>
-                  <span className={styles.alsoTitle}>{project.title}</span>
-                  <span className={styles.alsoNote}>{project.tagline}.</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a className={bands.cta} href="/work/">All work</a>
-        </section>
-
         <section className={bands.band} id="about" aria-labelledby="about-title">
           <div className={styles.note}>
             <h2 className={styles.noteTitle} id="about-title">A note from Josh</h2>
@@ -104,6 +86,24 @@ export default function Home() {
           </div>
         </section>
 
+        <WorkIndex projects={featured} />
+
+        <section className={`${bands.band} ${bands.flush} night`} id="more" aria-labelledby="more-title">
+          <h2 className="visually-hidden" id="more-title">More projects</h2>
+          <ul className={styles.also}>
+            {projects.slice(FEATURED_PROJECTS).map((project, index) => (
+              <li key={project.slug}>
+                <a href={`/work/${project.slug}/`}>
+                  <span className={styles.alsoNumber}>No. {String(index + FEATURED_PROJECTS + 1).padStart(2, "0")}</span>
+                  <span className={styles.alsoTitle}>{project.title}</span>
+                  <span className={styles.alsoNote}>{project.tagline}.</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className={bands.cta} href="/work/">All work</a>
+        </section>
+
         <section className={`${styles.spread} night`} id="writing" aria-labelledby="writing-title">
           <Image className={styles.spreadImage} src={spreadPlate.src} alt={spreadPlate.alt} fill sizes="100vw" />
           <div className={styles.spreadInner}>
@@ -121,7 +121,6 @@ export default function Home() {
             ) : null}
             <a className={bands.cta} href="/blog/">All writing</a>
           </div>
-          <p className={styles.spreadCredit}>{photoCredit}</p>
         </section>
 
         <section className={`${bands.band} night`} id="activity" aria-labelledby="activity-title">

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { coverPlate, photoCredit } from "@/content/plates";
+import { coverPlate } from "@/content/plates";
 import styles from "./CinematicHero.module.css";
 
 /**
  * The opening screen: one photograph, left almost bare. The site header lies
- * over its top edge; the greeting sits at the lower left and the photo credit
- * at the lower right. The picture is static: nothing here listens to scroll.
+ * over its top edge and the greeting sits at the lower left. The photo credit is
+ * in the footer. The picture is static: nothing here listens to scroll.
  */
 export function CinematicHero({ children }: { children: ReactNode }) {
   return (
@@ -18,7 +18,6 @@ export function CinematicHero({ children }: { children: ReactNode }) {
           <h1 id="intro-title">Hi, I’m Josh.</h1>
           {children}
         </div>
-        <p className={styles.credit}>Cover: {photoCredit}</p>
       </div>
     </section>
   );

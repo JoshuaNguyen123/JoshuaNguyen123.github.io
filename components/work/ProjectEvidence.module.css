@@ -1,4 +1,11 @@
+/* A capture keeps its own light sheet on any band, so it takes the review
+   figure's inks rather than the band's roles. */
 .frame {
+  --ink: var(--review-ink);
+  --body: var(--review-button-ink);
+  --muted: var(--review-meta);
+  --line: var(--review-edge);
+  --paper-bright: var(--review-sheet);
   container-type: inline-size;
   display: flex;
   flex-direction: column;

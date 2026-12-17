@@ -1,4 +1,4 @@
-/* "In this issue": stories under photographs, on a dark band. */
+/* "In this issue": each story under a picture of the work itself, on a dark band. */
 .head {
   align-items: end;
   display: grid;
@@ -18,9 +18,11 @@
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
-.plate { display: block; overflow: hidden; }
-.plate img { aspect-ratio: 4 / 3; display: block; filter: brightness(.94) contrast(1.06); height: auto; object-fit: cover; transition: transform 600ms ease; width: 100%; }
-.plate:hover img, .plate:focus-visible img { transform: scale(1.025); }
+/* The picture is the work itself, matted like a print so a light interface sits on the dark page. */
+.picture { background: var(--night-level-0); display: block; padding: var(--space-3); transition: background-color var(--ease); }
+a.picture:hover, a.picture:focus-visible { background: var(--night-level-1); }
+.pictureNote { color: var(--muted); font-size: var(--text-sm); line-height: 1.45; margin-top: var(--space-3); }
+.evidence { aspect-ratio: 4 / 3; min-width: 0; }
 .number { color: var(--muted); font-family: var(--font-display); font-size: var(--text-lg); margin: var(--space-4) 0 var(--space-2); }
 .lead .number { margin-top: 0; }
 .title { font-family: var(--font-display); font-size: var(--text-story); font-weight: 400; letter-spacing: -.015em; line-height: 1.05; margin: 0; }
@@ -31,16 +33,7 @@
 .highlights li { border-top: 1px solid var(--line); padding: var(--space-2) 0; }
 .highlights li:last-child { border-bottom: 1px solid var(--line); }
 
-.reviewCapture { background: var(--night-level-0); margin: var(--space-4) 0 var(--space-3); padding: var(--space-3) var(--space-3) var(--space-2); }
-.reviewCapture img { display: block; height: auto; width: 100%; }
-.reviewCapture figcaption { color: var(--muted); font-size: var(--text-sm); line-height: 1.45; margin-top: var(--space-2); }
-
-.credit { color: var(--faint); font-size: var(--text-xs); margin-top: var(--space-6); }
-
 @media (max-width: 860px) {
   .head, .stories, .lead { grid-template-columns: minmax(0, 1fr); }
   .lead .number { margin-top: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plate:hover img, .plate:focus-visible img { transform: none; }
 }

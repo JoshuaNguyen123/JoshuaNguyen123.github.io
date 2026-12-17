@@ -6,7 +6,6 @@ import { ProjectEvidence } from "@/components/work/ProjectEvidence";
 import { ScrollSections } from "@/components/site/ScrollSections";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
-import { photoCredit, projectPlates } from "@/content/plates";
 import { getProject, getProjects } from "@/content/projects";
 import { ogImage, siteName } from "@/content/site";
 import type { Metadata } from "next";
@@ -85,7 +84,6 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       </figure>
     </section>
   ) : null;
-  const plate = projectPlates[project.slug];
   // Two projects have a product capture of their own to show.
   const evidence = project.slug === "ladybug" || project.slug === "personal-ai-digest" ? project.slug : null;
   const evidenceHeading = evidence === "ladybug" ? "Inside the app" : "A sample lesson";
@@ -122,15 +120,6 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               {facts}
             </header>
           )}
-
-          {plate ? (
-            <figure className={styles.plate}>
-              <div className={styles.plateFrame}>
-                <Image src={plate.src} alt={plate.alt} fill sizes="100vw" />
-              </div>
-              <figcaption>{photoCredit}</figcaption>
-            </figure>
-          ) : null}
 
           <ScrollSections>
             {!research && preview}
