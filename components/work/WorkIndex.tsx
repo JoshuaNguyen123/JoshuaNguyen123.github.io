@@ -1,22 +1,25 @@
 import bands from "@/components/site/bands.module.css";
+import Image from "next/image";
 import type { Project } from "@/content/projects";
-import { EditReviewFigure } from "./EditReviewFigure";
 import { ProjectEvidence } from "./ProjectEvidence";
 import styles from "./WorkIndex.module.css";
 
-export type FeaturedProject = Pick<Project, "slug" | "title" | "tagline" | "discipline"> &
+export type FeaturedProject = Pick<Project, "slug" | "title" | "tagline" | "discipline" | "window"> &
   NonNullable<Project["feature"]>;
 
 /**
- * Each lead project is pictured by the thing itself. The research workspace
- * gets its review step as a working example; the other two get a capture.
+ * Each lead project is pictured by the thing itself: a capture of the app, or a
+ * page it produced.
  */
 function StoryPicture({ project }: { project: FeaturedProject }) {
-  if (project.slug === "research-agent-platform") {
+  if (project.window) {
+    const { src, alt, width, height } = project.window;
     return (
       <div className={styles.picture} data-project={project.slug}>
-        <EditReviewFigure />
-        <p className={styles.pictureNote}>The review step from the desktop app, with a demo note. Accept or reject the edit to see what reaches the file.</p>
+        <a href={`/work/${project.slug}/`} aria-label={`See the ${project.title} case study`}>
+          <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 92vw, 56vw" />
+        </a>
+        <p className={styles.pictureNote}>Review mode in the desktop app, on a demo note. Each proposed edit waits for Accept or Reject.</p>
       </div>
     );
   }

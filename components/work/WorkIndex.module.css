@@ -21,6 +21,8 @@
 /* The picture is the work itself, matted like a print so a light interface sits on the dark page. */
 .picture { background: var(--night-level-0); display: block; padding: var(--space-3); transition: background-color var(--ease); }
 a.picture:hover, a.picture:focus-visible { background: var(--night-level-1); }
+.picture > a { display: block; }
+.picture img { display: block; height: auto; width: 100%; }
 .pictureNote { color: var(--muted); font-size: var(--text-sm); line-height: 1.45; margin-top: var(--space-3); }
 .evidence { aspect-ratio: 4 / 3; min-width: 0; }
 .number { color: var(--muted); font-family: var(--font-display); font-size: var(--text-lg); margin: var(--space-4) 0 var(--space-2); }

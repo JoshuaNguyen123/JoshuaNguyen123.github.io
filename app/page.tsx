@@ -49,8 +49,8 @@ export default function Home() {
   // The line over the writing spread only shows while the note it comes from is published.
   const quotedPost = posts.find((post) => post.slug === pullQuote.slug);
   const calendar = yearCalendar();
-  const featured: FeaturedProject[] = projects.slice(0, FEATURED_PROJECTS).flatMap(({ slug, title, tagline, discipline, feature }) =>
-    feature ? [{ slug, title, tagline, discipline, ...feature }] : [],
+  const featured: FeaturedProject[] = projects.slice(0, FEATURED_PROJECTS).flatMap(({ slug, title, tagline, discipline, window, feature }) =>
+    feature ? [{ slug, title, tagline, discipline, window, ...feature }] : [],
   );
 
   return (
@@ -81,7 +81,7 @@ export default function Home() {
                 I work across the stack, from data pipelines and evaluation to the tools people use. I like problems that start out vague. I read what already exists and build a rough first version, then keep reshaping it until another person can understand it and trust it.
               </p>
               <p>I grew up in Bozeman, Montana, and it’s where I’m based for now. When I’m away from my desk, I’m usually at the gym, out hiking, or home with a book.</p>
-              <p className={styles.signature}>Joshua Nguyen</p>
+              <p className={styles.signature}>Joshua H Nguyen</p>
             </div>
           </div>
         </section>

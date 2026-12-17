@@ -11,6 +11,8 @@ export interface Project {
   feature?: { summary: string; highlights: [string, string, string] };
   /** A real product capture, kept separate from the architecture diagram. */
   preview?: { src: string; alt: string; width: number; height: number; caption: string };
+  /** A capture of the whole app window, shown on the homepage and in the case study. */
+  window?: { src: string; alt: string; width: number; height: number; caption: string };
   href: string | null;
   /** Architecture diagram under public/, e.g. "/projects/ladybug-architecture.svg". */
   image: string;
@@ -52,6 +54,11 @@ export const projects: Project[] = [
       src: "/projects/research-agent-graph.webp",
       alt: "Research Agent Platform in a demo vault: the knowledge graph's Map lens, linking research notes and concepts, with the selected concept's salience, source passages, and related nodes in the inspector",
       width: 1600, height: 1000, caption: "Knowledge graph · Demo vault · November 2026",
+    },
+    window: {
+      src: "/projects/research-review-window.webp",
+      alt: "Research Agent Platform in review mode: the note Committee minutes shows two proposed edits, each with the original sentence struck through, the corrected sentence below it, and Accept and Reject controls. The assistant panel on the right holds the request to fix the typos.",
+      width: 1280, height: 900, caption: "Review mode · Demo vault · November 2026",
     },
     href: null,
     image: diagram("research-agent-platform"),

@@ -147,7 +147,7 @@
   --text-numeral: clamp(52px, 5.4vw, 76px);
   /* Cover and magazine furniture. The masthead is sized so the name spans the
      container: 8.96 is the set width of the name in ems, tracking included. */
-  --text-signature: clamp(56px, 5.4vw, 76px);  /* the handwritten name under the note */
+  --text-signature: clamp(46px, 4.5vw, 64px);  /* the handwritten name under the note */
   --text-coverline: clamp(32px, 4.3vw, 60px);
   --text-head: clamp(44px, 6vw, 84px);        /* a band's italic heading */
   --text-story: clamp(30px, 3.2vw, 44px);     /* a story title in the issue */

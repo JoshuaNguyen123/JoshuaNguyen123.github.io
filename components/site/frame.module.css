@@ -7,6 +7,8 @@
    whitespace only: no cards, shadows, or badges. Tokens live in globals.css. */
 .main { padding-bottom: var(--band-space); }
 .figure img { display: block; height: auto; width: 100%; }
+/* A capture of a light interface needs an edge on the paper page. */
+.figure > a > img { border: 1px solid var(--line); }
 
 /* The opening band continues the header's tint. */
 .intro {
