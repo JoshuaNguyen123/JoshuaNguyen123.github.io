@@ -10,7 +10,7 @@ if (projectSlugs.length !== 7) throw new Error("Expected seven project case stud
 for (const file of ["out/index.html", "out/404.html", "out/activity/index.html", "out/admin/index.html", "out/blog/index.html", "out/blog/why-this-site-exists/index.html", "out/work/research-agent-platform/index.html", "out/work/ladybug/index.html", "out/data/activity.json", "out/og-personal.jpg", "out/apple-touch-icon.png", "out/favicon.ico", "out/projects/research-agent-platform-architecture.svg", "out/sitemap.xml"]) await access(path.join(root, file));
 const html = await readFile(path.join(root, "out", "index.html"), "utf8");
 const homeHeadline = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-for (const expected of ["Joshua Nguyen", "Selected work", "Research Agent Platform", "Ladybug", "Teach Anything"]) {
+for (const expected of ["Joshua Nguyen", "In this issue", "Research Agent Platform", "Ladybug", "Teach Anything"]) {
   if (!html.includes(expected)) throw new Error(`Static export is missing ${expected}`);
 }
 if (homeHeadline !== "Hi, I’m Josh.") throw new Error("Static export is missing the selected homepage headline");
@@ -39,7 +39,7 @@ for (const slug of projectSlugs) {
   const detail = await readFile(path.join(root, "out", "work", slug, "index.html"), "utf8");
   if (!detail.includes(`/projects/${slug}-architecture.svg`) || !detail.includes("Architecture diagram of")) throw new Error(`Missing case-study diagram: ${slug}`);
 }
-for (const photo of ["hiking-valley.jpg"]) {
+for (const photo of ["glacier-clouds.jpg"]) {
   await access(path.join(root, "out", "images", photo));
   if (!html.includes(`/images/${photo}`)) throw new Error(`Static export is missing ${photo}`);
 }

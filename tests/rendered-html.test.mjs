@@ -58,7 +58,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.deepEqual(sectionOrder, [...sectionOrder].sort((a, b) => a - b));
   // The homepage uses native case-study links and a static landscape.
   const hero = await readFile(new URL("../components/site/CinematicHero.tsx", import.meta.url), "utf8");
-  assert.match(hero, /hiking-valley\.jpg/);
+  const plates = await readFile(new URL("../content/plates.ts", import.meta.url), "utf8");
+  assert.match(hero, /src=\{coverPlate\.src\}/);
+  assert.match(plates, /coverPlate[^}]*glacier-clouds\.jpg/);
   assert.doesNotMatch(hero, /requestAnimationFrame|scrollTo\(/);
   assert.match(workIndex, /href=\{`\/work\/\$\{project\.slug\}\/`\}/);
   assert.doesNotMatch(workIndex, /preventDefault|scrollTo\(|wheel/);
