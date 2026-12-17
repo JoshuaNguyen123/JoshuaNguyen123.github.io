@@ -13,8 +13,10 @@ export interface Project {
   preview?: { src: string; alt: string; width: number; height: number; caption: string };
   /** A capture of the whole app window, shown on the homepage and in the case study. */
   window?: { src: string; alt: string; width: number; height: number; caption: string };
-  /** Captures of single screens, shown in pairs: the app pair also pictures the project on the homepage. */
-  screens?: { app: ScreenPair; record: ScreenPair };
+  /** The capture that pictures the project on the homepage, when it has no window or review capture. */
+  cover?: Screen;
+  /** Captures for the case study, each group under its own heading. One shot runs the full width; two sit side by side. */
+  screens?: ScreenGroup[];
   href: string | null;
   /** Architecture diagram under public/, e.g. "/projects/ladybug-architecture.svg". */
   image: string;
@@ -25,7 +27,14 @@ export interface Project {
 }
 
 export interface Screen { src: string; alt: string; width: number; height: number }
-export interface ScreenPair { heading: string; prose: string; caption: string; shots: [Screen, Screen] }
+export interface ScreenGroup {
+  heading: string;
+  prose: string;
+  caption: string;
+  shots: Screen[];
+  /** Placed after "What it does" rather than before it. */
+  after?: boolean;
+}
 
 export const FEATURED_PROJECTS = 3;
 
@@ -95,30 +104,44 @@ export const projects: Project[] = [
         "On Windows, it minimises the apps you list while a block runs",
       ],
     },
-    screens: {
-      app: {
+    cover: {
+      src: "/projects/deep-focus-display.webp",
+      alt: "Deep's big display during a focus block, filling a wide screen: 1:10:37 left in very large digits, the task History, Essay: body paragraphs under it, ends 12:09 PM, Pause and Finish buttons, and a progress line across the screen.",
+      width: 2880, height: 1620,
+    },
+    screens: [
+      {
         heading: "Inside the app",
         prose:
-          "On the left is the day's list, with two tasks done and the History essay picked, its ninety-minute target already on the button. On the right is that block running: the time left, the task, and when it ends. The desktop window opens at this size, 440 by 680, small enough to sit beside the work.",
-        caption: "Today and a running block · Invented sample journal · December 2026",
+          "This is Today on a full display. The list holds five tasks with their targets, two already done, and the History essay is picked, so its ninety minutes are on the button beside Begin focus. Below the list, today's focus is counted against a four-hour goal.",
+        caption: "Today · Invented sample journal · December 2026",
         shots: [
           {
-            src: "/projects/deep-today.webp",
-            alt: "Deep's Today list on Monday, December 7: five tasks with time targets, two struck through as done, the History essay selected, and a Begin focus button set to 1 hour 30 minutes. Under it, today's total reads 1 hour 10 minutes of a 4 hour goal.",
-            width: 880, height: 1360,
-          },
-          {
-            src: "/projects/deep-timer.webp",
-            alt: "A running focus block in Deep: 1:10:37 left on the History essay, ending at 12:09 PM, with Pause and Finish buttons and a progress line under them.",
-            width: 880, height: 1360,
+            src: "/projects/deep-today-wide.webp",
+            alt: "Deep's Today view on a wide screen, for Monday, December 7: five tasks with time targets, two struck through as done, the History essay selected, and a Begin focus button set to 1 hour 30 minutes, ending at 12:09 PM. Under it, today's total reads 1 hour 10 minutes of a 4 hour goal.",
+            width: 2880, height: 1620,
           },
         ],
       },
-      record: {
+      {
+        heading: "A block running",
+        prose:
+          "Begin, and everything else steps aside. In full screen a running block becomes a display you can read from across the room: the time left, the task, when it ends, and a progress line across the screen. Today's total and the clock stay in the corners.",
+        caption: "The big display during a block · Invented sample journal · December 2026",
+        shots: [
+          {
+            src: "/projects/deep-focus-display.webp",
+            alt: "Deep's big display during a focus block, filling a wide screen: 1:10:37 left in very large digits, the task History, Essay: body paragraphs under it, ends 12:09 PM, Pause and Finish buttons, and a progress line across the screen.",
+            width: 2880, height: 1620,
+          },
+        ],
+      },
+      {
         heading: "What it keeps",
+        after: true,
         prose:
           "A day, a week, or a year can be saved as an image. The card carries totals, blocks, and subjects, and never a task name or a note, so it can be shared without showing what the work was.",
-        caption: "A day's card and the year in focus · Invented sample journal",
+        caption: "A day's card and the year in focus, as the app saves them · Invented sample journal",
         shots: [
           {
             src: "/projects/deep-day-card.webp",
@@ -132,7 +155,7 @@ export const projects: Project[] = [
           },
         ],
       },
-    },
+    ],
     href: null,
     image: diagram("deep"),
     problem:

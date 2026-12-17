@@ -84,28 +84,37 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       </figure>
     </section>
   ) : null;
-  const pair = (which: "app" | "record") => {
-    const screens = project.screens?.[which];
-    if (!screens) return null;
-    return (
-      <section className={styles.section} data-section={screens.heading}>
-        <h2 className={styles.label} data-section-label>{screens.heading}</h2>
-        <div className={styles.content}>
-          <p className={styles.prose}>{screens.prose}</p>
-          <figure className={styles.figure}>
-            <div className={styles.shots}>
-              {screens.shots.map((shot) => (
-                <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" aria-label="Open this capture at full size (new tab)">
-                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 760px) 45vw, 340px" />
-                </a>
-              ))}
-            </div>
-            <figcaption>{screens.caption}. Open either image to see it at full size.</figcaption>
-          </figure>
-        </div>
-      </section>
-    );
-  };
+  const screenGroups = (after: boolean) =>
+    (project.screens ?? []).filter((group) => Boolean(group.after) === after).map((group) => {
+      const single = group.shots.length === 1;
+      const figure = (
+        <figure className={styles.figure}>
+          <div className={single ? undefined : styles.shots}>
+            {group.shots.map((shot) => (
+              <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" aria-label="Open this capture at full size (new tab)">
+                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={single ? "(max-width: 760px) 90vw, 75vw" : "(max-width: 760px) 45vw, 340px"} />
+              </a>
+            ))}
+          </div>
+          <figcaption>{group.caption}. Open {single ? "the image" : "either image"} to see it at full size.</figcaption>
+        </figure>
+      );
+      return single ? (
+        <section key={group.heading} className={`${styles.section} ${styles.wide}`} data-section={group.heading}>
+          <h2 className={styles.label} data-section-label>{group.heading}</h2>
+          <p className={styles.prose}>{group.prose}</p>
+          {figure}
+        </section>
+      ) : (
+        <section key={group.heading} className={styles.section} data-section={group.heading}>
+          <h2 className={styles.label} data-section-label>{group.heading}</h2>
+          <div className={styles.content}>
+            <p className={styles.prose}>{group.prose}</p>
+            {figure}
+          </div>
+        </section>
+      );
+    });
   // Two projects have a product capture of their own to show.
   const evidence = project.slug === "ladybug" || project.slug === "personal-ai-digest" ? project.slug : null;
   const evidenceHeading = evidence === "ladybug" ? "Inside the app" : "A sample lesson";
@@ -160,7 +169,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               </section>
             )}
             {!research && preview}
-            {pair("app")}
+            {screenGroups(false)}
             {!research && (
               <section className={styles.section} data-section="What it does">
                 <h2 className={styles.label} data-section-label>What it does</h2>
@@ -173,7 +182,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
                 <div className={styles.evidence}><ProjectEvidence slug={evidence} /></div>
               </section>
             )}
-            {pair("record")}
+            {screenGroups(true)}
 
             <section className={`${styles.section} ${styles.wide}`} data-section={architectureHeading}>
               <h2 className={styles.label} data-section-label>{architectureHeading}</h2>
