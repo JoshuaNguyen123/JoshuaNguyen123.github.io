@@ -105,8 +105,8 @@ export const projects: Project[] = [
       ],
     },
     cover: {
-      src: "/projects/deep-focus-display.webp",
-      alt: "Deep's big display during a focus block, filling a wide screen: 1:10:37 left in very large digits, the task History, Essay: body paragraphs under it, ends 12:09 PM, Pause and Finish buttons, and a progress line across the screen.",
+      src: "/projects/deep-dial.webp",
+      alt: "Deep's big display during a focus block, on a wide screen, with the Dial timer view: a clock face whose green wedge covers the time left, about three quarters of the block, above 1:10:37 in digits, the task History, Essay: body paragraphs, ends 12:09 PM, and Pause and Finish buttons.",
       width: 2880, height: 1620,
     },
     screens: [
@@ -126,12 +126,30 @@ export const projects: Project[] = [
       {
         heading: "A block running",
         prose:
-          "Begin, and everything else steps aside. In full screen a running block becomes a display you can read from across the room: the time left, the task, when it ends, and a progress line across the screen. Today's total and the clock stay in the corners.",
-        caption: "The big display during a block · Invented sample journal · December 2026",
+          "Begin, and everything else steps aside. In full screen a running block becomes a display you can read from across the room. Here the time is drawn as a dial: the coloured wedge is the time left, and it shrinks as the block runs. Under it are the digits, the task, and when the block ends, and today's total and the clock stay in the corners.",
+        caption: "The big display during a block, Dial view · Invented sample journal · December 2026",
         shots: [
           {
+            src: "/projects/deep-dial.webp",
+            alt: "Deep's big display during a focus block, on a wide screen, with the Dial timer view: a clock face whose green wedge covers the time left, about three quarters of the block, above 1:10:37 in digits, the task History, Essay: body paragraphs, ends 12:09 PM, and Pause and Finish buttons.",
+            width: 2880, height: 1620,
+          },
+        ],
+      },
+      {
+        heading: "Three ways to draw the time",
+        prose:
+          "Settings picks how the time is drawn. Besides the dial there is a thin ring around the digits that shrinks as the block runs, and plain digits over a progress line. The mini timer shows a small ring or dial to match.",
+        caption: "The same block in the Ring and Digits views · Invented sample journal",
+        shots: [
+          {
+            src: "/projects/deep-ring.webp",
+            alt: "The same block with the Ring timer view: a thin green ring around the digits 1:10:37, about three quarters full.",
+            width: 2880, height: 1620,
+          },
+          {
             src: "/projects/deep-focus-display.webp",
-            alt: "Deep's big display during a focus block, filling a wide screen: 1:10:37 left in very large digits, the task History, Essay: body paragraphs under it, ends 12:09 PM, Pause and Finish buttons, and a progress line across the screen.",
+            alt: "The same block with the Digits timer view: 1:10:37 in very large digits across the screen, over a progress line.",
             width: 2880, height: 1620,
           },
         ],

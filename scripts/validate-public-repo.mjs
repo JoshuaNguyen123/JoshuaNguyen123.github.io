@@ -33,6 +33,8 @@ const allowedPublicPaths = new Set([
   "public/projects/ladybug-simulator.webp",
   "public/projects/deep-today-wide.webp",
   "public/projects/deep-focus-display.webp",
+  "public/projects/deep-dial.webp",
+  "public/projects/deep-ring.webp",
   "public/projects/deep-day-card.webp",
   "public/projects/deep-year-card.webp",
   "public/og-personal.jpg",
