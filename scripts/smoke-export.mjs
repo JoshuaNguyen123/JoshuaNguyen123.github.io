@@ -6,11 +6,11 @@ import { verifyContactExport } from "./verify-contact-export.mjs";
 const root = process.cwd();
 const projectSource = await readFile(path.join(root, "content", "projects.ts"), "utf8");
 const projectSlugs = [...projectSource.matchAll(/slug: "([a-z0-9-]+)"/g)].map((match) => match[1]);
-if (projectSlugs.length !== 7) throw new Error("Expected seven project case studies");
-for (const file of ["out/index.html", "out/404.html", "out/activity/index.html", "out/admin/index.html", "out/blog/index.html", "out/blog/why-this-site-exists/index.html", "out/work/research-agent-platform/index.html", "out/work/ladybug/index.html", "out/data/activity.json", "out/og-personal.jpg", "out/apple-touch-icon.png", "out/favicon.ico", "out/projects/research-agent-platform-architecture.svg", "out/sitemap.xml"]) await access(path.join(root, file));
+if (projectSlugs.length !== 8) throw new Error("Expected eight project case studies");
+for (const file of ["out/index.html", "out/404.html", "out/activity/index.html", "out/admin/index.html", "out/blog/index.html", "out/blog/why-this-site-exists/index.html", "out/work/research-agent-platform/index.html", "out/work/ladybug/index.html", "out/work/deep/index.html", "out/projects/deep-today.webp", "out/projects/deep-timer.webp", "out/data/activity.json", "out/og-personal.jpg", "out/apple-touch-icon.png", "out/favicon.ico", "out/projects/research-agent-platform-architecture.svg", "out/sitemap.xml"]) await access(path.join(root, file));
 const html = await readFile(path.join(root, "out", "index.html"), "utf8");
 const homeHeadline = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-for (const expected of ["Joshua H Nguyen", "In this issue", "Research Agent Platform", "Ladybug", "Teach Anything"]) {
+for (const expected of ["Joshua H Nguyen", "In this issue", "Research Agent Platform", "Deep", "Ladybug", "Teach Anything"]) {
   if (!html.includes(expected)) throw new Error(`Static export is missing ${expected}`);
 }
 if (homeHeadline !== "Hi, I’m Josh.") throw new Error("Static export is missing the selected homepage headline");

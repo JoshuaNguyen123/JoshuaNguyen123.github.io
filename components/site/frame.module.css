@@ -22,6 +22,9 @@
 .back:hover, .back:focus-visible { color: var(--ink); }
 
 .evidence { aspect-ratio: 4 / 3; min-width: 0; }
+/* Two captures of single screens, side by side. */
+.shots { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots a { display: block; }
 
 /* Term and value pairs: a muted term, then its value. */
 .facts {

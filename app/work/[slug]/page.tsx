@@ -84,6 +84,28 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       </figure>
     </section>
   ) : null;
+  const pair = (which: "app" | "record") => {
+    const screens = project.screens?.[which];
+    if (!screens) return null;
+    return (
+      <section className={styles.section} data-section={screens.heading}>
+        <h2 className={styles.label} data-section-label>{screens.heading}</h2>
+        <div className={styles.content}>
+          <p className={styles.prose}>{screens.prose}</p>
+          <figure className={styles.figure}>
+            <div className={styles.shots}>
+              {screens.shots.map((shot) => (
+                <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" aria-label="Open this capture at full size (new tab)">
+                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 760px) 45vw, 340px" />
+                </a>
+              ))}
+            </div>
+            <figcaption>{screens.caption}. Open either image to see it at full size.</figcaption>
+          </figure>
+        </div>
+      </section>
+    );
+  };
   // Two projects have a product capture of their own to show.
   const evidence = project.slug === "ladybug" || project.slug === "personal-ai-digest" ? project.slug : null;
   const evidenceHeading = evidence === "ladybug" ? "Inside the app" : "A sample lesson";
@@ -138,6 +160,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               </section>
             )}
             {!research && preview}
+            {pair("app")}
             {!research && (
               <section className={styles.section} data-section="What it does">
                 <h2 className={styles.label} data-section-label>What it does</h2>
@@ -150,6 +173,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
                 <div className={styles.evidence}><ProjectEvidence slug={evidence} /></div>
               </section>
             )}
+            {pair("record")}
 
             <section className={`${styles.section} ${styles.wide}`} data-section={architectureHeading}>
               <h2 className={styles.label} data-section-label>{architectureHeading}</h2>

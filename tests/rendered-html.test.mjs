@@ -42,8 +42,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(projects, /Research Agent Platform/);
   const projectOrder = [
     "Research Agent Platform",
-    "Ladybug",
+    "Deep",
     "Personal AI Digest",
+    "Ladybug",
     "Teach Anything",
     "Engineering Activity Portfolio",
     "Great Outdoors Intelligence",

@@ -13,6 +13,8 @@ export interface Project {
   preview?: { src: string; alt: string; width: number; height: number; caption: string };
   /** A capture of the whole app window, shown on the homepage and in the case study. */
   window?: { src: string; alt: string; width: number; height: number; caption: string };
+  /** Captures of single screens, shown in pairs: the app pair also pictures the project on the homepage. */
+  screens?: { app: ScreenPair; record: ScreenPair };
   href: string | null;
   /** Architecture diagram under public/, e.g. "/projects/ladybug-architecture.svg". */
   image: string;
@@ -22,13 +24,16 @@ export interface Project {
   whatWasHard: string;
 }
 
+export interface Screen { src: string; alt: string; width: number; height: number }
+export interface ScreenPair { heading: string; prose: string; caption: string; shots: [Screen, Screen] }
+
 export const FEATURED_PROJECTS = 3;
 
 function diagram(slug: string): string {
   return `/projects/${slug}-architecture.svg`;
 }
 
-// Lead with the desktop review workflow, followed by two supporting projects.
+// Lead with the desktop review workflow, followed by the focus timer and the digest.
 // Every claim here should match the project's code and its diagram in
 // content/architecture/<slug>.mmd.
 export const projects: Project[] = [
@@ -72,34 +77,72 @@ export const projects: Project[] = [
       "The agent core is developed outside the app, and forking it would have meant maintaining two agents. So the core is vendored at a pinned commit, and the app reaches it only through three typed seams.",
   },
   {
-    slug: "ladybug",
+    slug: "deep",
     number: "02",
-    title: "Ladybug",
+    title: "Deep",
     description:
-      "A private photo and writing space for two people. One React app runs two ways: a deterministic simulator that shows both phones side by side with no credentials, and a connected PWA backed by Supabase, with row-level security, private storage, and realtime state. It began as a native SwiftUI and Firebase app, and the simulator and that app's backend share one package of product rules. Verification covers the migrations, a three-account connected journey, WebKit and Chromium end-to-end runs, and the iOS handoff, all on self-hosted CI.",
+      "A local focus timer and planner for Windows and the browser. You write the few things that matter today, pick one, and start the clock. The journal is SQLite, run in the page through sql.js and saved to IndexedDB, and the desktop app also writes it to a file with a copy for each of the last seven days. Under Tauri 2, a small Rust layer does what a web page cannot: the tray, the taskbar progress bar, global shortcuts, and minimising the apps you chose to block while a block runs. There is no account, no sync, and no server, and more than 1,700 tests cover it.",
     reflection:
-      "The simulator was worth building first. It runs both phones side by side with no credentials, so I found the basic product mistakes before I was paying for cloud time.",
-    discipline: "TypeScript · Swift · Supabase",
-    tagline: "A private photo and writing space for two people",
+      "The clock was the small part. The care went into everything around it: a crash on the completion screen, a laptop that sleeps through the end of a block, a backup that will not open.",
+    discipline: "TypeScript · Rust · Tauri",
+    tagline: "A focus timer for a short daily list, kept entirely on your own machine",
     feature: {
       summary:
-        "A private photo and writing space for exactly two people. One React app runs as a credential-free simulator or as a connected Supabase PWA, so the product could be proven before the cloud bill started. It began as a SwiftUI app.",
+        "A local focus timer and planner for Windows and the browser. You name the few things that matter today, pick one, and start the clock. There is no account, no sync, and no server.",
       highlights: [
-        "A simulator runs both phones side by side with no credentials",
-        "Row-level security, checked by a three-account test",
-        "Migrations, journeys, and the iOS handoff run on self-hosted CI",
+        "No account, no sync, and no server",
+        "The journal is a SQLite file, with a copy for each of the last seven days",
+        "On Windows, it minimises the apps you list while a block runs",
       ],
     },
+    screens: {
+      app: {
+        heading: "Inside the app",
+        prose:
+          "On the left is the day's list, with two tasks done and the History essay picked, its ninety-minute target already on the button. On the right is that block running: the time left, the task, and when it ends. The desktop window opens at this size, 440 by 680, small enough to sit beside the work.",
+        caption: "Today and a running block · Invented sample journal · December 2026",
+        shots: [
+          {
+            src: "/projects/deep-today.webp",
+            alt: "Deep's Today list on Monday, December 7: five tasks with time targets, two struck through as done, the History essay selected, and a Begin focus button set to 1 hour 30 minutes. Under it, today's total reads 1 hour 10 minutes of a 4 hour goal.",
+            width: 880, height: 1360,
+          },
+          {
+            src: "/projects/deep-timer.webp",
+            alt: "A running focus block in Deep: 1:10:37 left on the History essay, ending at 12:09 PM, with Pause and Finish buttons and a progress line under them.",
+            width: 880, height: 1360,
+          },
+        ],
+      },
+      record: {
+        heading: "What it keeps",
+        prose:
+          "A day, a week, or a year can be saved as an image. The card carries totals, blocks, and subjects, and never a task name or a note, so it can be shared without showing what the work was.",
+        caption: "A day's card and the year in focus · Invented sample journal",
+        shots: [
+          {
+            src: "/projects/deep-day-card.webp",
+            alt: "A day's card from Deep for Friday, December 4: 1 hour 35 minutes of focus in 3 blocks, each block placed along the day's clock, the time by subject, and a bar for each day of the week.",
+            width: 1200, height: 1500,
+          },
+          {
+            src: "/projects/deep-year-card.webp",
+            alt: "Deep's year card for 2026: 22 hours of focus on 12 days, a square for every day of the year, six facts such as the longest streak and the busiest hour, and the time by subject.",
+            width: 1200, height: 1500,
+          },
+        ],
+      },
+    },
     href: null,
-    image: diagram("ladybug"),
+    image: diagram("deep"),
     problem:
-      "A photo and writing space for two people that has to stay private and reliable on two phones at once.",
+      "A focus timer that stays out of the way: one short list, one clock, and a record that never leaves the machine.",
     whatItDoes:
-      "Ladybug is a shared space for exactly two people, with photos, short writing, and daily prompts. One React app runs in two modes, a deterministic simulator and a connected Supabase PWA, so the product could be proven before the cloud bill started. The original SwiftUI and Firebase app was its first host.",
+      "Deep is a focus timer for a short daily list. You name three to five things, pick one, and begin, and the block takes its length from the task's target. Pauses, time away from the keyboard, and switching tasks mid-block are each counted where they belong, and Insights shows when and how well you focus. Planning lives in a separate Plan tab, with a calendar, goals for the day, week, month, and year, and calendar files you import.",
     howItConnects:
-      "The simulator runs both phones side by side with no credentials and is where product mistakes get found. The connected PWA queues writes offline and sends them through Supabase RPCs, the only write path, into Postgres behind row-level security. Photos are redrawn in the browser before they reach private storage, and Realtime only hints that something changed. Self-hosted CI checks migrations, a three-account journey, WebKit and Chromium runs, and the iOS handoff.",
+      "One React app runs in the browser as an installable PWA and inside a Tauri 2 window on Windows. A Zustand store in the main window owns the tasks and the running block. SQLite runs in the page through sql.js. Each save goes to IndexedDB, and on the desktop a Rust command also writes it to a file and keeps the daily copies. Insights reads its own copy of the journal in a web worker, so years of history never hold up the window. The quick-add box is a second window that only sends requests. The main window does the writing, and each request carries an ID so a retry cannot add a task twice.",
     whatWasHard:
-      "A two-person app still has two accounts, two devices, uploads, notifications, and realtime state. I had to treat it as a small distributed system from the start, with the migrations, a three-account journey, and both browser engines checked in CI.",
+      "Not losing a block. A finished session is kept on disk before you press Save, so a crash on the completion screen brings you back to it with the note intact. A block that ends while the machine sleeps is recorded as ending when it was due. A journal that cannot be opened is copied aside and never overwritten, and blocking switches itself off five minutes after a block was due to end, even if the app has stopped responding.",
   },
   {
     slug: "personal-ai-digest",
@@ -132,8 +175,38 @@ export const projects: Project[] = [
       "The model will invent a fluent lesson if you let it. The quality gate drops any lesson whose factual paragraphs do not cite quoted evidence, and it rejects numbers the evidence does not contain.",
   },
   {
-    slug: "teach-anything",
+    slug: "ladybug",
     number: "04",
+    title: "Ladybug",
+    description:
+      "A private photo and writing space for two people. One React app runs two ways: a deterministic simulator that shows both phones side by side with no credentials, and a connected PWA backed by Supabase, with row-level security, private storage, and realtime state. It began as a native SwiftUI and Firebase app, and the simulator and that app's backend share one package of product rules. Verification covers the migrations, a three-account connected journey, WebKit and Chromium end-to-end runs, and the iOS handoff, all on self-hosted CI.",
+    reflection:
+      "The simulator was worth building first. It runs both phones side by side with no credentials, so I found the basic product mistakes before I was paying for cloud time.",
+    discipline: "TypeScript · Swift · Supabase",
+    tagline: "A private photo and writing space for two people",
+    feature: {
+      summary:
+        "A private photo and writing space for exactly two people. One React app runs as a credential-free simulator or as a connected Supabase PWA, so the product could be proven before the cloud bill started. It began as a SwiftUI app.",
+      highlights: [
+        "A simulator runs both phones side by side with no credentials",
+        "Row-level security, checked by a three-account test",
+        "Migrations, journeys, and the iOS handoff run on self-hosted CI",
+      ],
+    },
+    href: null,
+    image: diagram("ladybug"),
+    problem:
+      "A photo and writing space for two people that has to stay private and reliable on two phones at once.",
+    whatItDoes:
+      "Ladybug is a shared space for exactly two people, with photos, short writing, and daily prompts. One React app runs in two modes, a deterministic simulator and a connected Supabase PWA, so the product could be proven before the cloud bill started. The original SwiftUI and Firebase app was its first host.",
+    howItConnects:
+      "The simulator runs both phones side by side with no credentials and is where product mistakes get found. The connected PWA queues writes offline and sends them through Supabase RPCs, the only write path, into Postgres behind row-level security. Photos are redrawn in the browser before they reach private storage, and Realtime only hints that something changed. Self-hosted CI checks migrations, a three-account journey, WebKit and Chromium runs, and the iOS handoff.",
+    whatWasHard:
+      "A two-person app still has two accounts, two devices, uploads, notifications, and realtime state. I had to treat it as a small distributed system from the start, with the migrations, a three-account journey, and both browser engines checked in CI.",
+  },
+  {
+    slug: "teach-anything",
+    number: "05",
     title: "Teach Anything",
     description:
       "An adaptive learning engine that plans each session from what the learner actually remembers. It combines FSRS-6 forgetting curves, Bayesian mastery estimates, and sandboxed code exercises on top of a pure, seeded core, so the same learning state always produces the same plan, and every mastery update is kept in an append-only event log. Every question has to cite its source.",
@@ -154,7 +227,7 @@ export const projects: Project[] = [
   },
   {
     slug: "engineering-activity-portfolio",
-    number: "05",
+    number: "06",
     title: "Engineering Activity Portfolio",
     description:
       "This site. A privacy-safe collector reads local activity from the tools I work in, publishes daily counts to a live feed, and renders them as the yearly heatmaps above. Nothing about the code or the projects leaves the machine.",
@@ -175,7 +248,7 @@ export const projects: Project[] = [
   },
   {
     slug: "great-outdoors-intelligence",
-    number: "06",
+    number: "07",
     title: "Great Outdoors Intelligence",
     description:
       "Ranks Montana river reaches for fly fishing by live conditions instead of showing a wall of gauges. It pulls river gauges, FWP closures, NWS forecasts, SNOTEL snowpack, fire perimeters, and avalanche zones into one local bundle, scores reaches with deterministic rules that show their reasons, and archives FWP closures daily, because FWP keeps no history. More activities and offline trip bundles were designed but never built.",
@@ -196,7 +269,7 @@ export const projects: Project[] = [
   },
   {
     slug: "local-first-meeting-transcription",
-    number: "07",
+    number: "08",
     title: "Local-First Meeting Transcription",
     description:
       "A meeting recorder that keeps the audio on the machine and transcribes it locally. Live transcription with Vosk, a refined pass with faster-whisper after the meeting, a review queue that reconciles the two, and structured notes written from the agreed transcript by whichever Ollama-compatible model you configure. FastAPI backend, React frontend.",

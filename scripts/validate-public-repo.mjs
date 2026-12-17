@@ -31,6 +31,10 @@ const allowedPublicPaths = new Set([
   "public/projects/research-agent-graph.webp",
   "public/projects/research-review-window.webp",
   "public/projects/ladybug-simulator.webp",
+  "public/projects/deep-today.webp",
+  "public/projects/deep-timer.webp",
+  "public/projects/deep-day-card.webp",
+  "public/projects/deep-year-card.webp",
   "public/og-personal.jpg",
   "public/robots.txt",
 ]);

@@ -25,6 +25,30 @@
   margin: 0 6cqw 3cqw;
 }
 
+/* A dark app on the dark mat: the two windows sit on it directly. */
+.deep {
+  background: var(--night-level-0);
+  color: var(--night-level-4);
+}
+
+.deep .caption { margin-inline: 0; }
+
+.windows {
+  display: flex;
+  flex: 1 1 0;
+  gap: 3cqw;
+  justify-content: center;
+  min-height: 0;
+}
+
+.windows img {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  width: auto;
+}
+
 .ladybug {
   background: var(--panel);
   color: var(--body);

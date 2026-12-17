@@ -1,7 +1,23 @@
 import Image from "next/image";
+import { getProject } from "@/content/projects";
 import styles from "./ProjectEvidence.module.css";
 
-type EvidenceSlug = "ladybug" | "personal-ai-digest";
+type EvidenceSlug = "ladybug" | "personal-ai-digest" | "deep";
+
+/** Deep's two windows side by side: the day's list, and a block running. */
+function DeepCapture() {
+  const shots = getProject("deep")?.screens?.app.shots ?? [];
+  return (
+    <figure className={`${styles.frame} ${styles.deep}`}>
+      <figcaption className={styles.caption}>Deep · Invented sample journal</figcaption>
+      <div className={styles.windows}>
+        {shots.map((shot) => (
+          <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 860px) 42vw, 250px" />
+        ))}
+      </div>
+    </figure>
+  );
+}
 
 function LadybugCapture() {
   return (
@@ -36,5 +52,6 @@ function DigestExample() {
 }
 
 export function ProjectEvidence({ slug }: { slug: EvidenceSlug }) {
+  if (slug === "deep") return <DeepCapture />;
   return slug === "ladybug" ? <LadybugCapture /> : <DigestExample />;
 }

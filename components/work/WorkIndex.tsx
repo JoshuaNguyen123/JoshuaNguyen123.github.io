@@ -23,7 +23,7 @@ function StoryPicture({ project }: { project: FeaturedProject }) {
       </div>
     );
   }
-  if (project.slug === "ladybug" || project.slug === "personal-ai-digest") {
+  if (project.slug === "deep" || project.slug === "personal-ai-digest") {
     return (
       <a className={styles.picture} data-project={project.slug} href={`/work/${project.slug}/`} aria-label={`See the ${project.title} case study`}>
         <div className={styles.evidence}><ProjectEvidence slug={project.slug} /></div>
