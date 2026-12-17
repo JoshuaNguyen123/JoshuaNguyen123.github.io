@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Libre_Bodoni } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Libre_Bodoni, Mrs_Saint_Delafield } from "next/font/google";
 import { ogImage, siteDescription, siteName, siteTitle, siteUrl } from "@/content/site";
 import "./globals.css";
 
 // Libre Bodoni sets the masthead, headings and statements. Archivo is shared
 // with the Josh UI library; Plex Mono sets activity data and code.
 const bodoni = Libre_Bodoni({ variable: "--font-bodoni", subsets: ["latin"], style: ["normal", "italic"] });
+// The handwriting under the note on the homepage.
+const delafield = Mrs_Saint_Delafield({ variable: "--font-delafield", subsets: ["latin"], weight: "400" });
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
 
@@ -86,7 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
-      <body className={`${bodoni.variable} ${archivo.variable} ${plexMono.variable}`}>
+      <body className={`${bodoni.variable} ${delafield.variable} ${archivo.variable} ${plexMono.variable}`}>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
       </body>

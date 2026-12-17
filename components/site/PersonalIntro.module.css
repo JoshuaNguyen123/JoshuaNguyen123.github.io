@@ -1,20 +1,21 @@
-/* The first sentence runs on from the h1 in the cover's italic; the second is
-   a short paragraph beneath it. */
-.lead { display: inline; }
+/* The second line of the greeting, in the same italic as the h1 above it,
+   then one sentence at reading size and the way into the current project. */
 .first {
+  display: block;
   font-family: var(--font-display);
   font-size: var(--text-coverline);
   font-style: italic;
   letter-spacing: -.015em;
   line-height: 1.04;
+  text-wrap: balance;
 }
 .rest {
   color: var(--on-image-muted);
   display: block;
-  font-size: var(--text-lede);
+  font-size: var(--text-lg);
   line-height: 1.5;
   margin-top: var(--space-4);
-  max-width: 34em;
+  max-width: 30em;
 }
 .link {
   align-items: center;

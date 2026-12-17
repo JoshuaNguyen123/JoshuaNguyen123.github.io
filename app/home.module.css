@@ -19,7 +19,7 @@
 .noteTitle { color: var(--muted); font-size: var(--text-base); font-weight: 500; grid-column: 1 / -1; margin: 0; }
 .portrait img { aspect-ratio: 4 / 5; display: block; filter: grayscale(1) contrast(1.06); height: auto; object-fit: cover; object-position: center 22%; width: 100%; }
 .noteStatement { font-family: var(--font-display); font-size: var(--text-display); letter-spacing: -.015em; line-height: 1.12; }
-.signature { color: var(--ink); font-family: var(--font-display); font-size: var(--text-display); font-style: italic; }
+.signature { color: var(--ink); font-family: var(--font-signature); font-size: var(--text-signature); line-height: 1; margin-top: var(--space-2); }
 
 /* Writing: a line from a note, set over a full-bleed photograph. */
 .spread { display: grid; min-height: clamp(440px, 46vw, 660px); overflow: hidden; padding: 0; place-items: center; position: relative; }
