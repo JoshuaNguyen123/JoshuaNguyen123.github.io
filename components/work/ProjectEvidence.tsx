@@ -4,13 +4,13 @@ import styles from "./ProjectEvidence.module.css";
 
 type EvidenceSlug = "ladybug" | "personal-ai-digest" | "deep";
 
-/** Deep's big display during a block, as it fills a wide screen. */
+/** Deep's desk clock, as it fills a wide screen between blocks. */
 function DeepCapture() {
   const cover = getProject("deep")?.cover;
   if (!cover) return null;
   return (
     <figure className={`${styles.frame} ${styles.deep}`}>
-      <figcaption className={styles.caption}>A block running in Deep, on its sample journal</figcaption>
+      <figcaption className={styles.caption}>Deep’s desk clock between blocks, on its sample journal</figcaption>
       <Image className={styles.display} src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 860px) 88vw, 560px" />
     </figure>
   );

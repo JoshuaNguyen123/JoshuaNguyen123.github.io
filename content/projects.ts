@@ -105,8 +105,8 @@ export const projects: Project[] = [
       ],
     },
     cover: {
-      src: "/projects/deep-dial.webp",
-      alt: "Deep's big display during a focus block, on a wide screen, with the Dial timer view: a clock face whose green wedge covers the time left, about three quarters of the block, above 1:10:37 in digits, the task History, Essay: body paragraphs, ends 12:09 PM, and Pause and Finish buttons.",
+      src: "/projects/deep-desk-clock.webp",
+      alt: "Deep's desk clock on a wide screen, between blocks: an analog clock face reading 10:39, with Monday, December 7 under it, 1 hour 10 minutes of a 4 hour goal today, a study group at 4:00 PM, and the next task, the History essay, at 1 hour 30 minutes.",
       width: 2880, height: 1620,
     },
     screens: [
@@ -150,6 +150,20 @@ export const projects: Project[] = [
           {
             src: "/projects/deep-focus-display.webp",
             alt: "The same block with the Digits timer view: 1:10:37 in very large digits across the screen, over a progress line.",
+            width: 2880, height: 1620,
+          },
+        ],
+      },
+      {
+        heading: "Between blocks",
+        after: true,
+        prose:
+          "Left alone in full screen for two minutes between blocks, Deep becomes a desk clock: the time, the date, today's focus against the goal, and the next event and task. Any key or movement brings the app back. This is the analog face, and there is a digital one too.",
+        caption: "The desk clock, analog face · Invented sample journal · December 2026",
+        shots: [
+          {
+            src: "/projects/deep-desk-clock.webp",
+            alt: "Deep's desk clock on a wide screen, between blocks: an analog clock face reading 10:39, with Monday, December 7 under it, 1 hour 10 minutes of a 4 hour goal today, a study group at 4:00 PM, and the next task, the History essay, at 1 hour 30 minutes.",
             width: 2880, height: 1620,
           },
         ],
