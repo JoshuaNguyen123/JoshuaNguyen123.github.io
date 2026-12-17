@@ -12,8 +12,8 @@ export interface FolioSection {
 
 /**
  * The homepage's folio: a running head that travels down the page with the
- * reader. In the left margin it names the section being read and its place in
- * the issue, beside a hairline that fills as the page is read; where there is
+ * reader. In the left margin it shows the number of the section being read, a
+ * line that fills as the page is read, and the section's name; where there is
  * no margin to hold it, only the hairline shows, along the top edge. It is
  * decoration over the page's own headings, so it is hidden from assistive
  * technology, and it only reads the scroll position: native scrolling is never
@@ -53,9 +53,12 @@ export function IssueFolio({ sections }: { sections: FolioSection[] }) {
 
   return (
     <div ref={ref} className={styles.folio} aria-hidden="true" data-visible={index > 0 ? "" : undefined}>
+      <p className={styles.count}>
+        <span key={index} className={styles.numeral}>{String(index + 1).padStart(2, "0")}</span>
+        <span className={styles.total}>of {String(sections.length).padStart(2, "0")}</span>
+      </p>
       <span className={styles.track}><span className={styles.fill} /></span>
       <p className={styles.label}>
-        <span className={styles.count}>{index + 1} / {sections.length}</span>
         <span key={index} className={styles.name}>{sections[index]?.label}</span>
       </p>
     </div>

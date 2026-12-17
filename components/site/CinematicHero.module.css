@@ -43,4 +43,4 @@
     .image { animation: cover-drift linear both; animation-range: exit 0% exit 100%; animation-timeline: --cover; }
   }
 }
-@keyframes cover-drift { to { transform: translateY(24%) scale(1.05); } }
+@keyframes cover-drift { to { transform: translateY(38%) scale(1.14); } }

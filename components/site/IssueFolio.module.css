@@ -11,17 +11,17 @@
   position: fixed;
   transition: opacity 320ms ease;
   z-index: 3;
-  /* Without a margin: a hairline along the top edge. */
-  height: 2px;
+  /* Without a margin: a line along the top edge. */
+  height: 3px;
   inset: 0 0 auto 0;
 }
-.folio[data-visible] { opacity: .78; }
+.folio[data-visible] { opacity: .92; }
 .track { display: block; height: 100%; width: 100%; }
 .fill { background: currentColor; display: block; height: 100%; transform: scaleX(var(--folio-progress)); transform-origin: 0 50%; width: 100%; }
-.label { display: none; }
+.count, .label { display: none; }
 
-/* With a margin beside the column: the hairline stands upright in it, and the
-   section's name runs down the page below. */
+/* With a margin beside the column: the section's number stands at the top, the
+   line runs upright under it, and the section's name runs down the page below. */
 @media (min-width: 1360px) {
   .folio {
     align-items: center;
@@ -33,15 +33,21 @@
     transform: translateY(-50%);
     width: calc((100% - var(--container)) / 2);
   }
-  .track { background: color-mix(in srgb, currentColor 28%, transparent); height: 120px; width: 1px; }
+  .count { align-items: center; display: flex; flex-direction: column; gap: var(--space-1); line-height: 1; margin: 0; overflow: hidden; }
+  .numeral { display: block; font-family: var(--font-display); font-size: var(--text-feature); font-variant-numeric: lining-nums tabular-nums; }
+  .total { font-family: var(--font-mono); font-size: var(--text-2xs); }
+  .track { background: color-mix(in srgb, currentColor 30%, transparent); height: clamp(160px, 26svh, 240px); width: 2px; }
   .fill { transform: scaleY(var(--folio-progress)); transform-origin: 50% 0; }
-  .label { align-items: center; display: flex; font-size: var(--text-xs); gap: var(--space-3); line-height: 1; margin: 0; white-space: nowrap; writing-mode: vertical-rl; }
-  .count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-  .name { font-family: var(--font-display); font-size: var(--text-base); font-style: italic; }
+  .label { display: block; line-height: 1; margin: 0; white-space: nowrap; writing-mode: vertical-rl; }
+  .name { display: block; font-family: var(--font-display); font-size: var(--text-xl); font-style: italic; }
 }
 @media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
-  .name { animation: folio-turn 420ms ease both; }
+  .numeral { animation: folio-count 460ms cubic-bezier(.2, .7, .2, 1) both; }
+  .name { animation: folio-turn 460ms ease both; }
+}
+@keyframes folio-count {
+  from { opacity: 0; transform: translateY(70%); }
 }
 @keyframes folio-turn {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-14px); }
 }

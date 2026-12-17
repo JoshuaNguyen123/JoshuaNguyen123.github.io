@@ -39,3 +39,14 @@ a.picture:hover, a.picture:focus-visible { background: var(--night-level-1); }
   .head, .stories, .lead { grid-template-columns: minmax(0, 1fr); }
   .lead .number { margin-top: 0; }
 }
+
+/* Each picture rises into place as it enters the screen, driven by the scroll
+   position, and rests at its drawn state. Text never moves. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .picture { animation: picture-rise linear both; animation-range: entry 0% cover 32%; animation-timeline: view(); }
+  }
+}
+@keyframes picture-rise {
+  from { opacity: .15; transform: translateY(72px) scale(.96); }
+}

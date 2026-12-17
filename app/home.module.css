@@ -85,6 +85,6 @@
   }
 }
 @keyframes spread-pan {
-  from { transform: translateY(-8%) scale(1.18); }
-  to { transform: translateY(8%) scale(1.18); }
+  from { transform: translateY(-17%) scale(1.38); }
+  to { transform: translateY(17%) scale(1.38); }
 }
