@@ -19,7 +19,7 @@ function StoryPicture({ project }: { project: FeaturedProject }) {
         <a href={`/work/${project.slug}/`} aria-label={`See the ${project.title} case study`}>
           <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 92vw, 56vw" />
         </a>
-        <p className={styles.pictureNote}>Review mode in the desktop app, on a demo note. Each proposed edit waits for Accept or Reject.</p>
+        <p className={styles.pictureNote}>Review mode in the desktop app, on a demo note. Each proposed edit waits to be accepted or rejected.</p>
       </div>
     );
   }

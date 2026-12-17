@@ -57,8 +57,8 @@ export const projects: Project[] = [
     },
     window: {
       src: "/projects/research-review-window.webp",
-      alt: "Research Agent Platform in review mode: the note Committee minutes shows two proposed edits, each with the original sentence struck through, the corrected sentence below it, and Accept and Reject controls. The assistant panel on the right holds the request to fix the typos.",
-      width: 1280, height: 900, caption: "Review mode · Demo vault · November 2026",
+      alt: "Research Agent Platform in review mode, dark theme: the note Committee minutes shows two proposed edits. In each, the original sentence is struck through in red and a shorter rewrite sits below it in green, with accept and reject buttons beside it. The assistant panel on the right holds the request to tighten the note and fix the typos.",
+      width: 2880, height: 1800, caption: "Review mode · Demo vault · December 2026",
     },
     href: null,
     image: diagram("research-agent-platform"),

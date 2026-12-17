@@ -125,9 +125,9 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               <section className={`${styles.section} ${styles.wide}`} data-section="A review in the app">
                 <h2 className={styles.label} data-section-label>A review in the app</h2>
                 <p className={styles.prose}>
-                  Here the agent was asked to fix the typos in a demo note, and it proposed two edits.
-                  Each one shows the original sentence struck through with the replacement below it,
-                  and each has its own Accept and Reject.
+                  Here the agent was asked to tighten a demo note and fix its typos, and it proposed two edits.
+                  Each one shows the original sentence struck through with the rewrite below it.
+                  You can accept or reject each edit on its own, or all of them from the bar above the note.
                 </p>
                 <figure className={styles.figure}>
                   <a href={project.window.src} target="_blank" rel="noreferrer" aria-label="Open the full-size capture of review mode (new tab)">
