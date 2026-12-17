@@ -1,6 +1,8 @@
 /* Hallmark · component: architecture diagram · genre: editorial · theme: Glacier · v2.0.0 */
-/* Inline Mermaid diagram. On a phone it keeps a readable minimum width and
-   scrolls sideways instead of shrinking its text. */
+/* Inline Mermaid diagram, drawn for the night page: hairline boxes on the
+   page's own ground, with the one part the design turns on set in paper. On a
+   phone it keeps a readable minimum width and scrolls sideways instead of
+   shrinking its text. */
 .diagram {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -15,6 +17,9 @@
    visitor loads and which sets no wider than the measured text, and a label
    that still differs by a pixel stays centred instead of being cut off. */
 .diagram :global(svg), .diagram :global(svg *) { font-family: var(--font-sans) !important; }
+/* A box reads like an entry in the work index: its name in the display face,
+   one quiet line under it. */
+.diagram :global(svg .nodeLabel strong) { font-family: var(--font-display) !important; }
 .diagram :global(foreignObject) { overflow: visible; }
 .diagram :global(foreignObject > div) { display: flex !important; justify-content: center; max-width: none !important; width: 100%; }
 

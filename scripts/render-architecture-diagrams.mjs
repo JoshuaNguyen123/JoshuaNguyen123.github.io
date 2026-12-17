@@ -11,7 +11,8 @@ import { SOURCE_DIR, SOURCE_STAMP, sourceHash } from "./architecture-source.mjs"
 
 const MERMAID_CLI = "@mermaid-js/mermaid-cli@11.17.0";
 const OUTPUT_DIR = "public/projects";
-const PAPER = "#f7f8f5";
+// The night ground the diagrams sit on, on the page and when opened alone.
+const GROUND = "#0f0f0e";
 
 const requested = process.argv.slice(2);
 const slugs = requested.length
@@ -29,7 +30,7 @@ for (const slug of slugs) {
     failures += 1;
     continue;
   }
-  const args = ["-q", "-i", input, "-o", output, "-c", `${SOURCE_DIR}/mermaid.config.json`, "-b", PAPER, "-I", `${slug}-architecture`];
+  const args = ["-q", "-i", input, "-o", output, "-c", `${SOURCE_DIR}/mermaid.config.json`, "-b", GROUND, "-I", `${slug}-architecture`];
   // Through `npm run architecture:render`, run npm's own CLI with node so no
   // shell is involved. Run directly, fall back to npx (a .cmd shim on Windows,
   // which needs a shell; every argument above is a fixed, validated literal).
@@ -50,9 +51,26 @@ for (const slug of slugs) {
     failures += 1;
     continue;
   }
+  // Mermaid draws a group's title before the connections, so a connection that
+  // enters the group from above runs through the words. Lift the titles above
+  // the connections; the theme gives them a halo in the ground colour, so a
+  // line breaks where it passes behind one.
+  const titles = [];
+  let drawn = svg.replace(/<g class="cluster-label"[^>]*>[\s\S]*?<\/text><\/g><\/g>/g, (title) => {
+    titles.push(title);
+    return "";
+  });
+  if (titles.length) {
+    if ((drawn.match(/<g class="nodes">/g) ?? []).length !== 1) {
+      console.error(`${output}: expected one group of nodes to place the group titles before`);
+      failures += 1;
+      continue;
+    }
+    drawn = drawn.replace('<g class="nodes">', `<g class="cluster-labels">${titles.join("")}</g><g class="nodes">`);
+  }
   // Stamp the inputs so tests/architecture-diagrams.test.mjs can tell when a
   // source or the theme changed without the SVG being rendered again.
-  const stamped = `<!-- ${SOURCE_STAMP}${await sourceHash(slug)} -->\n${svg.trim()}\n`;
+  const stamped = `<!-- ${SOURCE_STAMP}${await sourceHash(slug)} -->\n${drawn.trim()}\n`;
   await writeFile(output, stamped);
   console.log(`wrote ${path.normalize(output)}`);
 }

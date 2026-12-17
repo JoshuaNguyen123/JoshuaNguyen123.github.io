@@ -1,45 +1,34 @@
 flowchart TB
   accTitle: Deep architecture
-  accDescr: One React app runs as a browser PWA or inside a Tauri 2 window on Windows. Its views drive a focus store in the main window, which is the only writer of the journal, a SQLite database run in the page through sql.js. Every save goes to IndexedDB, and on the desktop a Rust command also writes a file and keeps a copy for each of the last seven days. The quick-add box is a second window that only sends requests with an ID. Insights reads a copy of the journal in a web worker. The Rust layer also runs the tray, taskbar, shortcuts and links, and a blocker that minimizes listed apps while a block runs. Nothing is sent to a server.
+  accDescr: A high-level view of the focus timer. Deep is one app that runs in a browser tab or as a Windows app. Its screens (Today, Plan, and the timer) drive a focus engine that holds the task list and the running block. The engine is the only part that writes the journal, a single SQLite file kept on your machine, with a backup copy for each of the last seven days. Insights reads its own copy of the journal and never writes. On Windows, helpers run the tray, the shortcuts, and the app blocker. There is no account and no server.
 
-  subgraph app["REACT APP · BROWSER PWA OR TAURI WINDOW"]
-    views["`**Today, Plan, timer**
-    React views`"]
-    capture["`**Quick-add box**
-    second window, requests only`"]
-    store["`**Focus store**
-    Zustand · tasks, running block`"]
-    worker["`**Insights worker**
-    reads its own copy`"]
+  subgraph app["DEEP · A BROWSER TAB OR A WINDOWS APP"]
+    screens["`**Screens**
+    Today, Plan, the timer`"]
+    engine["`**Focus engine**
+    the task list and the running block`"]
+    insights["`**Insights**
+    reads a copy, never writes`"]
   end
 
-  subgraph disk["ON THIS MACHINE · NO SERVER"]
-    db[("`**Journal**
-    SQLite via sql.js`")]
-    idb[("`**IndexedDB**
-    every save`")]
-    file[("`**deep.sqlite**
-    + 7 daily copies`")]
+  subgraph machine["ON YOUR MACHINE · NO SERVER"]
+    journal[("`**Journal**
+    one SQLite file`")]
+    backups[("`**Backups**
+    one for each of the last seven days`")]
   end
 
-  subgraph native["RUST · TAURI 2 · WINDOWS ONLY"]
-    shell["`**Shell**
-    tray, taskbar, shortcuts, links`"]
-    blocker["`**Blocker**
-    minimizes listed apps`"]
-  end
+  windows["`**Windows helpers**
+  tray, shortcuts, app blocker`"]
 
-  views ==> store
-  capture -.->|request + ID| store
-  store ==>|only writer| db
-  db ==> idb
-  db -->|Rust command| file
-  worker -.->|reads a copy| db
-  store -->|running block| blocker
-  store --> shell
+  screens ==> engine
+  engine ==>|the only writer| journal
+  journal -->|every save| backups
+  insights -.->|reads a copy| journal
+  engine -->|while a block runs| windows
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
-  class db key
-  class shell,blocker side
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
+  class journal key
+  class windows side

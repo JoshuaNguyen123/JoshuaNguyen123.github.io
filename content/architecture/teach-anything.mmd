@@ -1,38 +1,31 @@
 flowchart TB
   accTitle: Teach Anything architecture
-  accDescr: A Next.js app. Pages reach stored state only through the session service, which hands the learning history to a pure, seeded learning engine built on FSRS-6 memory and Bayesian mastery estimates, and gets back the next activity and due dates. State lives in Postgres with pgvector, row-level security, and an append-only mastery log; a database trigger refuses to serve a question without a grounded source. Code exercises run in QuickJS or a network-less Docker sandbox. Every model call goes through one AI gateway to the provider the learner configures, and a course worker builds courses behind human review gates.
+  accDescr: A high-level view of the lesson planner. Inside the web app, the lesson pages talk to a session service, which is the only door to stored state. The service hands the learner's history to a learning engine and gets back what to teach next and when to review it. The learning record, a database of history, sources, and mastery, will not serve a question that has no source behind it. Every model call goes to the provider the learner sets up. A course builder drafts new courses, and a person reviews each one before it joins the record.
 
-  subgraph app["NEXT.JS APP"]
-    ui["`**Pages**
-    server actions`"]
-    svc["`**Session service**
-    only door to state`"]
+  subgraph app["TEACH ANYTHING · WEB APP"]
+    pages["`**Lessons**
+    what the learner sees`"]
+    session["`**Session service**
+    the only door to stored state`"]
     engine["`**Learning engine**
-    FSRS-6 + mastery, pure`"]
-    ai["`**AI gateway**
-    schemas, budgets, cache`"]
-    worker["`**Course worker**
-    review-gated builds`"]
+    decides what comes next, and when`"]
+    builder["`**Course builder**
+    drafts courses for a person to review`"]
   end
 
-  db[("`**Postgres + pgvector**
-  RLS, mastery event log`")]
-  sandbox["`**Sandboxes**
-  QuickJS, Docker Python`"]
+  record[("`**Learning record**
+  history, sources, mastery`")]
   model["`**Model provider**
-  learner's own key`"]
+  the learner's own key`"]
 
-  ui ==> svc
-  svc <==>|history in, plan out| engine
-  svc <-->|grounded items only| db
-  svc --> sandbox
-  svc --> ai
-  worker --> ai
-  worker --> db
-  ai --> model
+  pages ==> session
+  session <==>|history in, plan out| engine
+  session <-->|sourced questions only| record
+  session -->|questions, feedback| model
+  builder -->|reviewed courses| record
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
   class engine key
   class model ext

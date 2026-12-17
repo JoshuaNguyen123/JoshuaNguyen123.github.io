@@ -1,45 +1,38 @@
 flowchart TB
   accTitle: Great Outdoors Intelligence architecture
-  accDescr: A scheduled task or the Refresh button runs the Python producer. Cache-aware, failure-isolated collectors pull public condition feeds (river gauges, FWP closures, NWS forecasts, SNOTEL, fire perimeters, and avalanche zones) into one versioned SQLite bundle. A deterministic rule engine scores river reaches for fly fishing and writes assessments with reasons back into the bundle. A local Flask API reads only the bundle and serves a React UI that ranks reaches with their reasons and shows the conditions on a map. A separate daily script archives FWP closures, which are not kept anywhere else. Offline trip bundles were designed but never built.
+  accDescr: A high-level view of the river-conditions app. A producer runs on a schedule or when asked. Its collectors pull public condition feeds, such as river gauges, closures, weather, snowpack, and fire, and each one can fail without stopping the others. Everything lands in one versioned bundle. A rule engine scores each river reach for fly fishing and writes down its reasons. The local app reads only the bundle and shows the reaches ranked, with reasons, on a map.
 
-  sources["`**Public condition feeds**
-  gauges, FWP, NWS, SNOTEL,
-  fire, avalanche`"]
+  feeds["`**Public condition feeds**
+  gauges, closures, weather, snow, fire`"]
 
-  subgraph producer["PRODUCER · PYTHON"]
-    trigger["`**Schedule or Refresh**`"]
-    collect["`**Collectors**
-    cache-aware, isolated`"]
+  subgraph producer["PRODUCER · ON A SCHEDULE OR ON REQUEST"]
+    collectors["`**Collectors**
+    one per feed, each can fail alone`"]
     bundle[("`**Bundle**
-    SQLite + manifest`")]
+    one versioned snapshot`")]
     rules["`**Rule engine**
-    fly fishing rules, YAML`"]
+    scores each reach, with reasons`"]
   end
 
   subgraph local["LOCAL APP"]
-    api["`**Flask API**
+    api["`**API**
     reads the bundle only`"]
-    ui["`**React UI**
-    ranked reaches, reasons, map`"]
+    map["`**Ranking and map**
+    reaches, reasons, conditions`"]
   end
 
-  archive[("`**FWP closure archive**
-  daily capture`")]
-  offline["`**Offline trip bundles**
-  designed, not built`"]
+  angler(["`**Angler**
+  picks where to fish`"])
 
-  trigger --> collect
-  sources ==> collect
-  collect ==> bundle
-  bundle <==>|assessments| rules
+  feeds ==> collectors
+  collectors ==> bundle
+  bundle <==>|scores and reasons| rules
   bundle ==> api
-  api ==> ui
-  sources -.-> archive
-  bundle -.-> offline
+  api ==> map
+  map ==> angler
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
   class rules key
-  class sources ext
-  class offline side
+  class feeds,angler ext
