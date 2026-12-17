@@ -80,7 +80,7 @@ export default function Home() {
               <p>
                 I work across the stack, from data pipelines and evaluation to the tools people use. I like problems that start out vague. I read what already exists and build a rough first version, then keep reshaping it until another person can understand it and trust it.
               </p>
-              <p>I live in Bozeman, Montana. When I’m away from my desk, I’m usually at the gym, out hiking, or home with a book.</p>
+              <p>I grew up in Bozeman, Montana, and it’s where I’m based for now. When I’m away from my desk, I’m usually at the gym, out hiking, or home with a book.</p>
               <p className={styles.signature}>Joshua Nguyen</p>
             </div>
           </div>
