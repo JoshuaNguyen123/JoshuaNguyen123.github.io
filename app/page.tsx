@@ -2,6 +2,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CinematicHero } from "@/components/site/CinematicHero";
+import { IssueFolio, type FolioSection } from "@/components/site/IssueFolio";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
@@ -25,6 +26,16 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Bozeman", addressRegion: "MT", addressCountry: "US" },
   sameAs: [githubUrl, linkedInUrl].filter(Boolean),
 };
+
+/** The sections the folio names as the page is read, in page order. */
+const folioSections: FolioSection[] = [
+  { id: "top", label: "Cover" },
+  { id: "about", label: "A note from Josh" },
+  { id: "work", label: "In this issue" },
+  { id: "writing", label: "Writing" },
+  { id: "activity", label: "The record" },
+  { id: "contact", label: "Write to me" },
+];
 
 /** This year's Build Index as week columns, padded so each column starts on Sunday. */
 function yearCalendar() {
@@ -60,8 +71,9 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
 
         <CinematicHero><PersonalIntro /></CinematicHero>
+        <IssueFolio sections={folioSections} />
 
-        <section className={bands.band} id="about" aria-labelledby="about-title">
+        <section className={`${bands.band} ${bands.paper}`} id="about" aria-labelledby="about-title">
           <div className={styles.note}>
             <h2 className={styles.noteTitle} id="about-title">A note from Josh</h2>
             <div className={styles.portrait}>

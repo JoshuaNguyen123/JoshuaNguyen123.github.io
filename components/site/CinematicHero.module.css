@@ -7,7 +7,9 @@
   color: var(--on-image);
   display: flex;
   min-height: clamp(640px, 100svh, 960px);
+  overflow: hidden;
   position: relative;
+  view-timeline: --cover block;
 }
 .image { filter: brightness(.88) contrast(1.1); object-fit: cover; object-position: 50% 38%; }
 .shade { background: var(--cover-shade); inset: 0; position: absolute; }
@@ -31,3 +33,14 @@
 @media (max-width: 860px) {
   .inner { padding-bottom: var(--space-6); padding-top: clamp(240px, 36svh, 360px); }
 }
+
+/* Scroll-linked, in the stylesheet only: as the cover leaves the window the
+   photograph falls behind it. The words never move. Browsers without scroll
+   timelines, small screens, and readers who ask for less motion get the still
+   cover. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .image { animation: cover-drift linear both; animation-range: exit 0% exit 100%; animation-timeline: --cover; }
+  }
+}
+@keyframes cover-drift { to { transform: translateY(24%) scale(1.05); } }

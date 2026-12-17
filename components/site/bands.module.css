@@ -5,6 +5,8 @@
 .band { padding: var(--band-space) var(--gutter-centered); }
 /* A band that continues the one above it. */
 .flush { padding-top: 0; }
+/* Paper said outright, so anything blended over the band has a colour to blend with. */
+.paper { background: var(--paper); }
 .panel { background: var(--panel); }
 .title { font-family: var(--font-display); font-size: var(--text-head); font-style: italic; font-weight: 400; letter-spacing: -.015em; line-height: 1; margin: 0 0 clamp(36px, 5vw, 64px); }
 

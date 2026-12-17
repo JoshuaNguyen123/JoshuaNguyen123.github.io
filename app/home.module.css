@@ -22,7 +22,7 @@
 .signature { color: var(--ink); font-family: var(--font-signature); font-size: var(--text-signature); line-height: 1; margin-top: var(--space-2); white-space: nowrap; }
 
 /* Writing: a line from a note, set over a full-bleed photograph. */
-.spread { display: grid; min-height: clamp(440px, 46vw, 660px); overflow: hidden; padding: 0; place-items: center; position: relative; }
+.spread { display: grid; min-height: clamp(440px, 46vw, 660px); overflow: hidden; padding: 0; place-items: center; position: relative; view-timeline: --spread block; }
 .spreadImage { filter: brightness(.56) contrast(1.1); object-fit: cover; object-position: 50% 60%; }
 .spreadInner {
   align-items: center; display: flex; flex-direction: column; gap: var(--space-3);
@@ -73,4 +73,18 @@
   .portrait { max-width: 240px; }
   .stats { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
   .cells { gap: 2px; }
+}
+
+/* Scroll-linked, in the stylesheet only, and the same move as the cover: the
+   spread's photograph pans behind its line as the band crosses the window.
+   Without scroll timelines, on small screens, or with reduced motion, it is
+   still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .spreadImage { animation: spread-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --spread; }
+  }
+}
+@keyframes spread-pan {
+  from { transform: translateY(-8%) scale(1.18); }
+  to { transform: translateY(8%) scale(1.18); }
 }

@@ -1,0 +1,47 @@
+/* Hallmark · component: folio · genre: editorial · theme: Glacier · v2.0.0 */
+/* The folio travels with the reader. It is drawn in white and blended by
+   difference, so it reads dark on the paper bands and light on the night bands
+   and photographs without knowing which one is under it. */
+.folio {
+  --folio-progress: 0;
+  color: var(--paper-bright);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 320ms ease;
+  z-index: 3;
+  /* Without a margin: a hairline along the top edge. */
+  height: 2px;
+  inset: 0 0 auto 0;
+}
+.folio[data-visible] { opacity: .78; }
+.track { display: block; height: 100%; width: 100%; }
+.fill { background: currentColor; display: block; height: 100%; transform: scaleX(var(--folio-progress)); transform-origin: 0 50%; width: 100%; }
+.label { display: none; }
+
+/* With a margin beside the column: the hairline stands upright in it, and the
+   section's name runs down the page below. */
+@media (min-width: 1360px) {
+  .folio {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: auto;
+    inset: 50% auto auto 0;
+    transform: translateY(-50%);
+    width: calc((100% - var(--container)) / 2);
+  }
+  .track { background: color-mix(in srgb, currentColor 28%, transparent); height: 120px; width: 1px; }
+  .fill { transform: scaleY(var(--folio-progress)); transform-origin: 50% 0; }
+  .label { align-items: center; display: flex; font-size: var(--text-xs); gap: var(--space-3); line-height: 1; margin: 0; white-space: nowrap; writing-mode: vertical-rl; }
+  .count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .name { font-family: var(--font-display); font-size: var(--text-base); font-style: italic; }
+}
+@media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
+  .name { animation: folio-turn 420ms ease both; }
+}
+@keyframes folio-turn {
+  from { opacity: 0; transform: translateY(-8px); }
+}

@@ -6,7 +6,8 @@ import styles from "./CinematicHero.module.css";
 /**
  * The opening screen: one photograph, left almost bare. The site header lies
  * over its top edge and the greeting sits at the lower left. The photo credit is
- * in the footer. The picture is static: nothing here listens to scroll.
+ * in the footer. Nothing here listens to scroll: the drift as the cover leaves
+ * the window is a scroll timeline in the stylesheet.
  */
 export function CinematicHero({ children }: { children: ReactNode }) {
   return (
