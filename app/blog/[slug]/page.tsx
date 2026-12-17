@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ScrollSections } from "@/components/site/ScrollSections";
+import { PageOpening } from "@/components/site/PageOpening";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
 import { ogImage, siteName } from "@/content/site";
@@ -45,12 +46,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <>
       <SiteHeader current="writing" />
       <main className={styles.main} id="main">
-        <article>
-          <header className={styles.intro}>
+        <article className={styles.sheet}>
+          <PageOpening>
             <a className={styles.back} href="/blog/">All writing</a>
             <h1>{post.title}</h1>
             <p className={styles.lede}>{post.summary}</p>
-          </header>
+          </PageOpening>
           <ScrollSections>
             <div className={styles.section} data-section={post.title}>
               <dl className={styles.meta} data-section-label>

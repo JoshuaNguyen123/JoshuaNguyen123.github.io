@@ -359,7 +359,7 @@ export function ActivityDashboard() {
       <details className="methodology-panel">
         <summary>How this activity is measured</summary>
         <p className="index-disclaimer">Every square is one calendar day, in Mountain Time when I’m home and in local time when I travel. If a tool recorded me working that day, or a GitHub commit or pull request is credited to that tool, the day counts. Credit goes to the tool, not the model, so Cursor running a Claude model still counts as Cursor.</p>
-        <p className="index-disclaimer">Shading is relative. Each tool grades its days against its own year, so darker means busier than my usual, not busier than some fixed bar. The Build Index averages those grades into one picture. It describes observed activity, not productivity.</p>
+        <p className="index-disclaimer">Shading is relative. Each tool grades its days against its own year, so brighter means busier than my usual, not busier than some fixed bar. The Build Index averages those grades into one picture. It describes observed activity, not productivity.</p>
         <p className="index-disclaimer">Only daily counts are published. Prompts, code, filenames, and project names never leave my machine.</p>
         <p className="index-disclaimer">The exact definitions, sources, coverage windows, and shading math are in <Link href="/activity/#activity-definitions">Every metric, in depth</Link>.</p>
       </details>

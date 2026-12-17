@@ -25,20 +25,23 @@
   --hair: #dfddd6;
   --accent: #161514;
   --accent-hover: #4a4844;
-  /* Also used by the full dashboard's Build Index in lib/activity/palette.ts. */
-  --level-0: #e6e4de;
-  --level-1: #c6c3bc;
-  --level-2: #a19e97;
-  --level-3: #7b7873;
-  --level-4: #55534f;
-  --level-5: #2b2a28;
+  /* The record is always shown on a dark band, so its six steps run from a
+     quiet square to the lightest for the busiest day. Also used by the full
+     dashboard's Build Index in lib/activity/palette.ts. */
+  --level-0: #242322;
+  --level-1: #3b3a38;
+  --level-2: #575552;
+  --level-3: #7c7a76;
+  --level-4: #aba8a2;
+  --level-5: #f3f2ee;
   /* Image foregrounds stay independent of the page's paper surface. */
   --on-image: #f3f2ee;
   --on-image-muted: rgb(243 242 238 / .88);
   --on-image-soft: rgb(243 242 238 / .72);
   --landscape-base: #0f0f0e;
-  /* Night: the dark bands (homepage activity and contact, and every page's
-     footer). The .night scope below points the ordinary roles at these. */
+  /* Night: the dark bands (most of the homepage, the header and body of every
+     subpage, and the footer). The .night scope below points the ordinary roles
+     at these. */
   --night-ink: #f3f2ee;
   --night-body: #d9d7d1;
   --night-muted: #b3b0a9;
@@ -49,13 +52,18 @@
   /* The opening photograph: a little shade at the top for the header, more at
      the foot for the greeting, clear in between. */
   --cover-shade: linear-gradient(180deg, rgb(10 10 9 / .46) 0%, rgb(10 10 9 / 0) 24%, rgb(10 10 9 / 0) 50%, rgb(10 10 9 / .8) 100%);
-  /* The record on a dark band: the same six steps, lightest for the busiest day. */
-  --night-level-0: #242322;
-  --night-level-1: #3b3a38;
-  --night-level-2: #575552;
-  --night-level-3: #7c7a76;
-  --night-level-4: #aba8a2;
-  --night-level-5: #f3f2ee;
+  /* A subpage's photograph is a shorter band with the title across its middle,
+     so the shade never clears and ends on the page's own night. */
+  --plate-shade: linear-gradient(180deg, rgb(10 10 9 / .56) 0%, rgb(10 10 9 / .22) 26%, rgb(10 10 9 / .5) 62%, rgb(15 15 14 / 1) 100%);
+  --night-ink-16: rgb(243 242 238 / .2);
+  --night-ink-26: rgb(243 242 238 / .34);
+  /* The homepage's record strip and picture frames use the same six steps. */
+  --night-level-0: var(--level-0);
+  --night-level-1: var(--level-1);
+  --night-level-2: var(--level-2);
+  --night-level-3: var(--level-3);
+  --night-level-4: var(--level-4);
+  --night-level-5: var(--level-5);
   /* The edit-review figure is a picture of the desktop app, so it keeps the
      app's own colours rather than this site's roles. */
   --review-sheet: #fdfcf9;
@@ -108,17 +116,19 @@
   --success: #3f6135;
   --warn: #8a6520;
   --warn-line: #c8a86a;
-  --live: #55534f;
-  /* Okabe-Ito tool marks; shape carries identity, hue only reinforces it. */
-  --mark-index: #56b4e9;
-  --mark-github: #009e73;
-  --mark-codex: #0072b2;
-  --mark-cursor: #cc79a7;
-  --mark-claude: #d55e00;
-  --chart-github: #315e50;
-  --chart-codex: #3f7294;
-  --chart-cursor: #936684;
-  --chart-claude: #a86735;
+  --live: #aba8a2;
+  /* Tool marks and monthly bars, toned like a print rather than coloured:
+     shape carries identity, and the faint tone only reinforces it. Each is the
+     fifth step of that tool's ramp in lib/activity/palette.ts. */
+  --mark-index: #aba8a2;
+  --mark-github: #9ab3a3;
+  --mark-codex: #9aaabc;
+  --mark-cursor: #b49eb1;
+  --mark-claude: #bca597;
+  --chart-github: var(--mark-github);
+  --chart-codex: var(--mark-codex);
+  --chart-cursor: var(--mark-cursor);
+  --chart-claude: var(--mark-claude);
 
   /* Type scale. Named by role where one dominates; every size on the site is
      one of these. */
@@ -211,6 +221,7 @@ section[id] { scroll-margin-top: 28px; }
   --line: var(--night-line); --hair: var(--night-line); --rule: var(--night-input); --input-line: var(--night-input);
   --placeholder: var(--night-muted); --accent: var(--night-ink); --accent-hover: var(--night-body);
   --paper: var(--landscape-base); --paper-bright: var(--landscape-base);
+  --ink-16: var(--night-ink-16); --ink-26: var(--night-ink-26);
   --error: var(--night-error); --success: var(--night-success);
   background: var(--landscape-base); color: var(--ink);
 }
@@ -244,11 +255,16 @@ section[id] { scroll-margin-top: 28px; }
 /* ---- Header: the name set as a masthead on the left, the same five links in
    small capitals on the right, on every page. Links wrap on a phone rather
    than collapsing into a menu, so navigation is never hidden. A hairline draws
-   under a link on hover and stays under the current page. On the homepage the
-   header becomes the cover's masthead (components/site/SiteHeader.module.css). ---- */
+   under a link on hover and stays under the current page. The header is a
+   night band; where a page opens on a photograph it lies over the top of it,
+   as it does on the homepage (components/site/SiteHeader.module.css). ---- */
 .site-header {
   align-items: center; display: flex; flex-wrap: wrap; gap: 0 var(--space-5);
-  background: var(--panel); justify-content: space-between; padding: var(--space-4) var(--gutter-centered);
+  background: var(--paper); justify-content: space-between; padding: var(--space-4) var(--gutter-centered);
+}
+.site-header:has(+ main > .page-plate) {
+  --ink: var(--on-image); --muted: var(--on-image-muted);
+  background: none; color: var(--on-image); left: 0; position: absolute; right: 0; top: 0; z-index: 2;
 }
 .wordmark {
   align-items: center; display: inline-flex; font-family: var(--font-display); font-size: var(--text-h3);

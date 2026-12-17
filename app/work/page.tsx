@@ -1,7 +1,9 @@
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { PageOpening } from "@/components/site/PageOpening";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
 import { FEATURED_PROJECTS, getProjects } from "@/content/projects";
+import { indexPlates } from "@/content/plates";
 import { ogImage } from "@/content/site";
 import type { Metadata } from "next";
 
@@ -26,11 +28,11 @@ export default function WorkIndexPage() {
   return (
     <>
       <SiteHeader current="work" />
-      <main className={styles.main} id="main">
-        <header className={styles.intro}>
+      <main className={`${styles.main} night`} id="main">
+        <PageOpening plate={indexPlates.work} focus="50% 72%">
           <h1>Projects, and how each one was built.</h1>
           <p className={styles.lede}>Every project has a case study: what it does, how the pieces connect, what was hard, and what it taught me.</p>
-        </header>
+        </PageOpening>
 
         {groups.map(([heading, group], index) => (
           <section className={styles.section} key={heading} aria-labelledby={`work-group-${index}`}>

@@ -94,11 +94,20 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(workIndexPage, /<SiteFooter/);
   assert.match(workIndexPage, /id="main"/);
   for (const source of [workIndexPage, blog, article, work, notFound]) assert.match(source, /site\/frame\.module\.css"/);
-  // Subpages speak the same language: a tinted opening band, section titles on
-  // the homepage's five-to-seven split, and full-width sections where the
-  // content needs the room. The private editor keeps its own shell.
+  // Subpages speak the same language: a night header and opening band with
+  // the title in the homepage's italic, a night body (a note is read on paper,
+  // like the note on the homepage), section titles on the homepage's
+  // five-to-seven split, and full-width sections where the content needs the
+  // room. The private editor keeps its own shell.
   const frameStyles = await readFile(new URL("../components/site/frame.module.css", import.meta.url), "utf8");
-  assert.match(frameStyles, /\.intro \{[^}]*background: var\(--panel\)/);
+  const opening = await readFile(new URL("../components/site/PageOpening.tsx", import.meta.url), "utf8");
+  assert.match(header, /className=\{`site-header night/);
+  assert.match(opening, /\$\{frame\.intro\} night/);
+  assert.match(opening, /page-plate/);
+  assert.match(styles, /\.site-header:has\(\+ main > \.page-plate\) \{[^}]*position: absolute/);
+  assert.match(frameStyles, /\.intro h1 \{[^}]*font-style: italic/);
+  for (const source of [workIndexPage, blog, work, notFound]) assert.match(source, /className=\{`\$\{styles\.main\} night`\}/);
+  assert.match(article, /<PageOpening>/);
   assert.match(frameStyles, /\.section \{[^}]*grid-template-columns: minmax\(0, 5fr\) minmax\(0, 7fr\)/);
   assert.match(frameStyles, /\.label \{[^}]*font-size: var\(--text-feature\)/);
   assert.match(work, /\$\{styles\.section\} \$\{styles\.wide\}/);

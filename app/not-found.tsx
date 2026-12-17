@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className={styles.main} id="main">
+      <main className={`${styles.main} night`} id="main">
         <section className={styles.intro}>
           <p className={styles.kicker}>404</p>
           <h1>That page isn&apos;t here.</h1>

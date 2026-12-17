@@ -3,8 +3,10 @@ import { ActivityDefinitions } from "@/components/activity/ActivityDefinitions";
 import { ActivityFeedProvider } from "@/components/activity/ActivityFeedProvider";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ScrollSections } from "@/components/site/ScrollSections";
+import { PageOpening } from "@/components/site/PageOpening";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
+import { indexPlates } from "@/content/plates";
 import { ogImage } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import type { Metadata } from "next";
@@ -27,8 +29,8 @@ export default function ActivityDetail() {
   return (
     <>
       <SiteHeader current="activity" />
-      <main className={`${styles.main} ${styles.stacked}`} id="main">
-        <header className={styles.intro}>
+      <main className={`${styles.main} ${styles.stacked} night`} id="main">
+        <PageOpening plate={indexPlates.activity} focus="50% 30%">
           <h1>A record of the work behind the projects.</h1>
           <p className={styles.lede}>
             Start with the daily record, then read how each number is sourced
@@ -36,7 +38,7 @@ export default function ActivityDetail() {
             not a productivity score. Everything is reduced to daily totals
             before it’s published, so nothing private goes out.
           </p>
-        </header>
+        </PageOpening>
         <ScrollSections>
           <ActivityFeedProvider initialData={data}>
             <section className={styles.section} aria-labelledby="daily-record" data-section="Daily record">

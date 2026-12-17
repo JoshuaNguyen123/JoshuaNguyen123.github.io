@@ -123,7 +123,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
   return (
     <>
       <SiteHeader current="work" />
-      <main className={styles.main} id="main">
+      <main className={`${styles.main} night`} id="main">
         <article>
           {research ? (
             <header className={caseStyles.opening}>
