@@ -31,10 +31,10 @@ export default function ActivityDetail() {
         <header className={styles.intro}>
           <h1>A record of the work behind the projects.</h1>
           <p className={styles.lede}>
-            Explore the daily record, then the sources and definitions behind
-            each number. These are counts of observed tool activity, not a
-            productivity score. Everything is reduced to privacy-safe daily
-            aggregates before it is published.
+            Start with the daily record, then read how each number is sourced
+            and defined. These are counts of the activity my tools recorded,
+            not a productivity score. Everything is reduced to daily totals
+            before it’s published, so nothing private goes out.
           </p>
         </header>
         <ScrollSections>

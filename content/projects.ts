@@ -57,11 +57,11 @@ export const projects: Project[] = [
     discipline: "TypeScript · Electron · Desktop app",
     tagline: "Review an agent’s proposed edit before it reaches your notes",
     feature: {
-      summary: "A desktop workspace for research, connected notes, and agent-assisted editing.",
+      summary: "A desktop workspace for research, linked notes, and editing with an agent's help.",
       highlights: [
-        "Only the agent host can write to the vault",
-        "Trace a graph connection back to its source passages",
-        "Notes stay in ordinary Markdown files",
+        "Only one part of the app can write to your notes",
+        "Follow any link in the graph back to the passage it came from",
+        "Your notes stay in ordinary Markdown files",
       ],
     },
     preview: {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     href: null,
     image: diagram("research-agent-platform"),
     problem:
-      "A research agent in a desktop workspace that can hold every edit for review before a vault file changes.",
+      "A desktop research workspace where an agent's edits wait for your review before any file changes.",
     whatItDoes:
       "A desktop workspace that opens ordinary vault folders. Its knowledge graph links notes, concepts, sources, and agent runs, with Map, Atlas, and Code lenses and an inspector that shows why each node matters and which passages it came from. The agent runs inside the app, and a permission mode decides how its edits land: read only, review, where each change appears as an inline hunk to accept or reject, or auto-apply.",
     howItConnects:
@@ -90,18 +90,18 @@ export const projects: Project[] = [
     number: "02",
     title: "Deep",
     description:
-      "A local focus timer and planner for Windows and the browser. You write the few things that matter today, pick one, and start the clock. The journal is SQLite, run in the page through sql.js and saved to IndexedDB, and the desktop app also writes it to a file with a copy for each of the last seven days. Under Tauri 2, a small Rust layer does what a web page cannot: the tray, the taskbar progress bar, global shortcuts, and minimising the apps you chose to block while a block runs. There is no account, no sync, and no server, and more than 1,700 tests cover it.",
+      "A local focus timer and planner for Windows and the browser. You write down the few things that matter today, pick one, and start the clock. The journal is SQLite, run in the page through sql.js and saved to IndexedDB, and the desktop app also writes it to a file with a copy for each of the last seven days. Under Tauri 2, a small Rust layer does what a web page can't: the tray, the taskbar progress bar, global shortcuts, and minimizing the apps you've blocked while a focus block runs. There is no account, no sync, and no server, and more than 1,700 tests cover it.",
     reflection:
-      "The clock was the small part. The care went into everything around it: a crash on the completion screen, a laptop that sleeps through the end of a block, a backup that will not open.",
+      "The timer itself was the easy part. Most of the care went into what happens around it: a crash on the completion screen, a laptop that sleeps through the end of a block, a backup that won't open.",
     discipline: "TypeScript · Rust · Tauri",
     tagline: "A focus timer for a short daily list, kept entirely on your own machine",
     feature: {
       summary:
-        "A local focus timer and planner for Windows and the browser. You name the few things that matter today, pick one, and start the clock. There is no account, no sync, and no server.",
+        "A focus timer and planner for Windows and the browser. You write down the few things that matter today, pick one, and start the clock. There's no account, no sync, and no server.",
       highlights: [
         "No account, no sync, and no server",
-        "The journal is a SQLite file, with a copy for each of the last seven days",
-        "On Windows, it minimises the apps you list while a block runs",
+        "Your record is one SQLite file, with a copy kept for each of the last seven days",
+        "On Windows, it minimizes the apps you've blocked while a focus block runs",
       ],
     },
     cover: {
@@ -113,8 +113,8 @@ export const projects: Project[] = [
       {
         heading: "Inside the app",
         prose:
-          "This is Today on a full display. The list holds five tasks with their targets, two already done, and the History essay is picked, so its ninety minutes are on the button beside Begin focus. Below the list, today's focus is counted against a four-hour goal.",
-        caption: "Today · Invented sample journal · December 2026",
+          "This is the Today view on a full screen. The list has five tasks, each with a time target. Two are done and the History essay is selected, so its ninety minutes show beside the Begin focus button. Under the list, today's focus time counts toward a four-hour goal.",
+        caption: "The Today view · Sample data · December 2026",
         shots: [
           {
             src: "/projects/deep-today-wide.webp",
@@ -126,8 +126,8 @@ export const projects: Project[] = [
       {
         heading: "A block running",
         prose:
-          "Begin, and everything else steps aside. In full screen a running block becomes a display you can read from across the room. Here the time is drawn as a dial: the coloured wedge is the time left, and it shrinks as the block runs. Under it are the digits, the task, and when the block ends, and today's total and the clock stay in the corners.",
-        caption: "The big display during a block, Dial view · Invented sample journal · December 2026",
+          "Press Begin and everything else gets out of the way. In full screen, a running block turns into a display you can read from across the room. Here the time is shown as a dial. The colored wedge is the time left, and it shrinks as the block runs. Below it are the countdown, the task, and the time the block ends. Today's total and the clock stay in the corners.",
+        caption: "A running block in the Dial view · Sample data · December 2026",
         shots: [
           {
             src: "/projects/deep-dial.webp",
@@ -137,10 +137,10 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "Three ways to draw the time",
+        heading: "Three ways to show the time",
         prose:
-          "Settings picks how the time is drawn. Besides the dial there is a thin ring around the digits that shrinks as the block runs, and plain digits over a progress line. The mini timer shows a small ring or dial to match.",
-        caption: "The same block in the Ring and Digits views · Invented sample journal",
+          "You can choose how the time is shown. Besides the dial, there's a thin ring around the countdown that shrinks as the block runs, or just the digits over a progress line. The mini timer shows a small ring or dial to match.",
+        caption: "The same block in the Ring and Digits views · Sample data",
         shots: [
           {
             src: "/projects/deep-ring.webp",
@@ -158,8 +158,8 @@ export const projects: Project[] = [
         heading: "Between blocks",
         after: true,
         prose:
-          "Left alone in full screen for two minutes between blocks, Deep becomes a desk clock: the time, the date, today's focus against the goal, and the next event and task. Any key or movement brings the app back. This is the analog face, and there is a digital one too.",
-        caption: "The desk clock, analog face · Invented sample journal · December 2026",
+          "If you leave Deep in full screen for two minutes between blocks, it turns into a desk clock. It shows the time, the date, today's focus against your goal, and your next event and task. Press any key or move the mouse and the app comes back. This is the analog face. There's a digital one too.",
+        caption: "The desk clock, analog face · Sample data · December 2026",
         shots: [
           {
             src: "/projects/deep-desk-clock.webp",
@@ -172,8 +172,8 @@ export const projects: Project[] = [
         heading: "What it keeps",
         after: true,
         prose:
-          "A day, a week, or a year can be saved as an image. The card carries totals, blocks, and subjects, and never a task name or a note, so it can be shared without showing what the work was.",
-        caption: "A day's card and the year in focus, as the app saves them · Invented sample journal",
+          "You can save a day, a week, or a year as an image. The card shows totals, blocks, and subjects, but never a task name or a note, so you can share it without revealing what you were working on.",
+        caption: "A day's card and a year's card, as the app saves them · Sample data",
         shots: [
           {
             src: "/projects/deep-day-card.webp",
@@ -191,13 +191,13 @@ export const projects: Project[] = [
     href: null,
     image: diagram("deep"),
     problem:
-      "A focus timer that stays out of the way: one short list, one clock, and a record that never leaves the machine.",
+      "A focus timer that stays out of the way: one short list, one clock, and a record that never leaves your machine.",
     whatItDoes:
-      "Deep is a focus timer for a short daily list. You name three to five things, pick one, and begin, and the block takes its length from the task's target. Pauses, time away from the keyboard, and switching tasks mid-block are each counted where they belong, and Insights shows when and how well you focus. Planning lives in a separate Plan tab, with a calendar, goals for the day, week, month, and year, and calendar files you import.",
+      "Deep is a focus timer built around a short daily list. You write down three to five things, pick one, and start. The block runs for as long as that task's target. Pauses, time away from the keyboard, and switching tasks partway through are all tracked, so the record stays honest, and an Insights view shows when you focus and how well. Planning has its own tab, with a calendar, goals for the day, week, month, and year, and calendar files you can import.",
     howItConnects:
-      "One React app runs in the browser as an installable PWA and inside a Tauri 2 window on Windows. A Zustand store in the main window owns the tasks and the running block. SQLite runs in the page through sql.js. Each save goes to IndexedDB, and on the desktop a Rust command also writes it to a file and keeps the daily copies. Insights reads its own copy of the journal in a web worker, so years of history never hold up the window. The quick-add box is a second window that only sends requests. The main window does the writing, and each request carries an ID so a retry cannot add a task twice.",
+      "The same React app runs in the browser as an installable PWA and inside a Tauri 2 window on Windows. A Zustand store in the main window holds the tasks and the running block. SQLite runs in the page through sql.js. Every save goes to IndexedDB, and on the desktop a Rust command also writes it to a file and keeps the daily copies. Insights reads its own copy of the journal in a web worker, so years of history never slow the window down. The quick-add box is a second window that only sends requests. The main window does all the writing, and each request carries an ID so a retry can't add the same task twice.",
     whatWasHard:
-      "Not losing a block. A finished session is kept on disk before you press Save, so a crash on the completion screen brings you back to it with the note intact. A block that ends while the machine sleeps is recorded as ending when it was due. A journal that cannot be opened is copied aside and never overwritten, and blocking switches itself off five minutes after a block was due to end, even if the app has stopped responding.",
+      "Never losing a block. A finished session is saved to disk before you press Save, so if the app crashes on the completion screen, you come back to it with your note intact. If a block ends while the computer is asleep, it's recorded as ending when it was supposed to. If the journal can't be opened, Deep sets a copy aside and never overwrites it. And app blocking turns itself off five minutes after a block was due to end, even if Deep has stopped responding.",
   },
   {
     slug: "personal-ai-digest",
@@ -206,28 +206,28 @@ export const projects: Project[] = [
     description:
       "A retrieval pipeline that emailed me grounded technical lessons twice a day from March to September 2026. A Cloudflare Worker fired each send on time, because GitHub's own scheduler drifts by hours, and a GitHub Actions job retrieved evidence from the knowledge store, SQLite or Postgres with pgvector, for a model to draft from. A quality gate dropped any lesson whose factual paragraphs did not cite that evidence. Ingestion runs as a separate job, so a stalled ingest never stopped the mail.",
     reflection:
-      "The citation rule is why I trusted the lessons enough to study from them. Keeping ingestion and delivery apart mattered just as much, because either side could fail without stopping the other.",
+      "The citation rule is why I trusted the lessons enough to study from them. Keeping ingest and delivery apart mattered just as much, because either one could fail without stopping the other.",
     discipline: "Python · RAG · Cloudflare Workers",
     tagline: "Cited technical lessons in my inbox, twice a day from March to September",
     feature: {
       summary:
-        "A retrieval pipeline that emailed me grounded technical lessons twice a day from March to September 2026. Every factual paragraph had to cite the evidence it came from.",
+        "A pipeline that emailed me short technical lessons twice a day from March to September 2026. Every factual paragraph had to cite the source it came from.",
       highlights: [
-        "Ingest and delivery meet only at the knowledge store",
-        "Either side can fail without taking the other down",
-        "A Cloudflare Worker sent on time where GitHub's scheduler drifted by hours",
+        "Collecting sources and sending lessons are separate jobs",
+        "Either one can fail without taking the other down",
+        "A Cloudflare Worker kept the schedule, because GitHub's scheduler ran hours late",
       ],
     },
     href: null,
     image: diagram("personal-ai-digest"),
     problem:
-      "A daily technical lesson I will actually study from, grounded in sources I already trust, delivered on time without a babysitter.",
+      "A daily technical lesson I'll actually study from, built on sources I already trust and delivered on time without a babysitter.",
     whatItDoes:
-      "Twice a day, the pipeline picked three topics across algorithms, systems, and machine learning, retrieved evidence from a personal knowledge store, and emailed a short lesson for each, with a review block for spaced repetition. A model drafted each lesson from distilled evidence, and every factual paragraph had to cite it. It sent from March to September 2026.",
+      "Twice a day, the pipeline picked three topics from algorithms, systems, and machine learning. For each one it pulled evidence from my own knowledge store and emailed me a short lesson, with a review section for spaced repetition. A model drafted each lesson from that evidence, and every factual paragraph had to cite it. It ran from March to September 2026.",
     howItConnects:
-      "Ingest chunks, tags, and embeds sources into the knowledge store, SQLite or Postgres with pgvector, and stops there. On schedule, the Worker dispatches a GitHub Actions job that retrieves and distills evidence, asks Ollama Cloud for a draft, runs the citation gate, and sends what passes over SMTP. A send log committed to git keeps a retried run from mailing twice. If ingest stalls, mail still goes out from what is already indexed.",
+      "The ingest job splits sources into chunks, tags and embeds them, and saves them to the knowledge store, which is SQLite or Postgres with pgvector. That's all it does. On schedule, a Cloudflare Worker starts a GitHub Actions job that retrieves and condenses the evidence, asks Ollama Cloud for a draft, runs the citation check, and emails whatever passes over SMTP. A send log committed to git stops a retried run from mailing the same lesson twice. If ingest stalls, the mail still goes out from what's already indexed.",
     whatWasHard:
-      "The model will invent a fluent lesson if you let it. The quality gate drops any lesson whose factual paragraphs do not cite quoted evidence, and it rejects numbers the evidence does not contain.",
+      "A model will happily invent a fluent lesson if you let it. So a quality check drops any lesson whose factual paragraphs don't cite quoted evidence, and it rejects any number the evidence doesn't contain.",
   },
   {
     slug: "ladybug",
@@ -236,12 +236,12 @@ export const projects: Project[] = [
     description:
       "A private photo and writing space for two people. One React app runs two ways: a deterministic simulator that shows both phones side by side with no credentials, and a connected PWA backed by Supabase, with row-level security, private storage, and realtime state. It began as a native SwiftUI and Firebase app, and the simulator and that app's backend share one package of product rules. Verification covers the migrations, a three-account connected journey, WebKit and Chromium end-to-end runs, and the iOS handoff, all on self-hosted CI.",
     reflection:
-      "The simulator was worth building first. It runs both phones side by side with no credentials, so I found the basic product mistakes before I was paying for cloud time.",
+      "The simulator was worth building first. It shows both phones side by side with no accounts, so I found the basic product mistakes before I was paying for cloud time.",
     discipline: "TypeScript · Swift · Supabase",
     tagline: "A private photo and writing space for two people",
     feature: {
       summary:
-        "A private photo and writing space for exactly two people. One React app runs as a credential-free simulator or as a connected Supabase PWA, so the product could be proven before the cloud bill started. It began as a SwiftUI app.",
+        "A private photo and writing space for exactly two people. The same React app runs two ways: as a simulator that needs no accounts, or as a connected app on Supabase. That let me prove the product before paying for the cloud. It began as a SwiftUI app.",
       highlights: [
         "A simulator runs both phones side by side with no credentials",
         "Row-level security, checked by a three-account test",
@@ -253,11 +253,11 @@ export const projects: Project[] = [
     problem:
       "A photo and writing space for two people that has to stay private and reliable on two phones at once.",
     whatItDoes:
-      "Ladybug is a shared space for exactly two people, with photos, short writing, and daily prompts. One React app runs in two modes, a deterministic simulator and a connected Supabase PWA, so the product could be proven before the cloud bill started. The original SwiftUI and Firebase app was its first host.",
+      "Ladybug is a shared space for exactly two people, with photos, short pieces of writing, and daily prompts. The same React app runs in two modes: a simulator with fixed, repeatable data, and a connected app on Supabase. That let me prove the product before I started paying for the cloud. It began life as a SwiftUI and Firebase app.",
     howItConnects:
-      "The simulator runs both phones side by side with no credentials and is where product mistakes get found. The connected PWA queues writes offline and sends them through Supabase RPCs, the only write path, into Postgres behind row-level security. Photos are redrawn in the browser before they reach private storage, and Realtime only hints that something changed. Self-hosted CI checks migrations, a three-account journey, WebKit and Chromium runs, and the iOS handoff.",
+      "The simulator shows both phones side by side with no accounts needed, and it's where I catch product mistakes. The connected app queues writes while offline and sends them through Supabase RPCs, the only way to write, into Postgres behind row-level security. Photos are redrawn in the browser before they reach private storage, and Realtime only signals that something changed. A self-hosted CI run checks the migrations, a three-account test, WebKit and Chromium, and the iOS handoff.",
     whatWasHard:
-      "A two-person app still has two accounts, two devices, uploads, notifications, and realtime state. I had to treat it as a small distributed system from the start, with the migrations, a three-account journey, and both browser engines checked in CI.",
+      "A two-person app still has two accounts, two devices, uploads, notifications, and realtime state. I had to treat it as a small distributed system from the start, and check the migrations, a three-account test, and both browser engines in CI.",
   },
   {
     slug: "teach-anything",
@@ -274,32 +274,32 @@ export const projects: Project[] = [
     problem:
       "A lesson planner that remembers what Monday actually taught, instead of improvising a new syllabus every time someone opens the app.",
     whatItDoes:
-      "Teach Anything plans each session from the learner's memory state. It combines FSRS-6 forgetting curves, six Bayesian mastery estimates per concept, and code exercises that run in a sandbox. The engine is pure and seeded, with no clock and no I/O, so a plan can be derived again from the same state and checked. Every question has to cite its source, and the database refuses to serve one that does not.",
+      "Teach Anything plans each session from what the learner actually remembers. It combines FSRS-6 forgetting curves, six Bayesian mastery estimates per concept, and code exercises that run in a sandbox. The engine is a pure function with a fixed seed, no clock, and no I/O, so the same state always produces the same plan and I can check it. Every question has to cite its source, and the database won't serve one that doesn't.",
     howItConnects:
-      "Pages reach stored state only through a session service, which hands the learning history to the engine and stores what comes back. FSRS decides when an item is due; a priority selector decides what goes into the session, using predicted recall, readiness, prerequisites, and deadlines. Every model call goes through one gateway to the provider the learner configures, and a course worker builds new courses behind human review gates.",
+      "Pages reach stored state only through a session service, which hands the learning history to the engine and saves what comes back. FSRS decides when an item is due. A priority selector decides what goes into the session, using predicted recall, readiness, prerequisites, and deadlines. Every model call goes through one gateway to the provider the learner sets up, and a background worker builds new courses that a person has to approve.",
     whatWasHard:
-      "The schedule had to adapt to the learner, and I had to be able to prove that it did. That meant putting the memory math in a pure, deterministic core and checking it in a simulation harness.",
+      "The schedule had to adapt to the learner, and I had to be able to prove that it did. That meant putting the memory math in a pure, deterministic core and testing it in a simulation.",
   },
   {
     slug: "engineering-activity-portfolio",
     number: "06",
     title: "Engineering Activity Portfolio",
     description:
-      "This site. A privacy-safe collector reads local activity from the tools I work in, publishes daily counts to a live feed, and renders them as the yearly heatmaps above. Nothing about the code or the projects leaves the machine.",
+      "This site. A collector on my machine reads activity from the tools I work in, publishes daily counts to a live feed, and the site draws them as heatmaps. Nothing about the code or the projects leaves the machine.",
     reflection:
       "I ended up putting the privacy rules and the source of each number on the page itself, where a visitor can check them.",
     discipline: "TypeScript · Data visualization",
-    tagline: "This site's privacy-safe record of when I'm building",
+    tagline: "A public record of the days I build, with the private details left out",
     href: "https://github.com/JoshuaNguyen123/JoshuaNguyen123.github.io",
     image: diagram("engineering-activity-portfolio"),
     problem:
       "A public record of when I was building that never publishes prompts, paths, or project names.",
     whatItDoes:
-      "This site. Local collectors read activity from the tools I work in, reduce it to daily counts, and publish an aggregate feed. The homepage renders those counts as yearly heatmaps with a live refresh. The /activity page explains what each number counts and what it leaves out.",
+      "This site. Small collectors on my machine read activity from the tools I work in, boil it down to daily counts, and publish that as a feed. The homepage draws those counts as one square per day. The Activity page shows the full heatmaps and explains what each number counts and what it leaves out.",
     howItConnects:
-      "Collectors stay on the machine and emit dates and counts only. A publish step writes the public snapshot. The static site reads that snapshot, draws the heatmaps, and can poll the published feed for a newer day. Prompts, code, filenames, repositories, and raw IDs never enter the snapshot.",
+      "The collectors stay on my machine and output only dates and counts. A publish step writes the public snapshot. The static site reads that snapshot, draws the heatmaps, and can check the published feed for a newer day. Prompts, code, filenames, repository names, and raw IDs never make it into the snapshot.",
     whatWasHard:
-      "The hard part was deciding what to leave out. A feed of what I was working on would have been more interesting to look at, and it would have published prompts, paths, and project names. The site shows a calendar of observed days and explains in public how each count is made.",
+      "The hard part was deciding what to leave out. A feed of what I was working on would have been more interesting to look at, but it would also have published prompts, paths, and project names. So the site shows a calendar of the days I worked and explains publicly how each count is made.",
   },
   {
     slug: "great-outdoors-intelligence",
@@ -316,11 +316,11 @@ export const projects: Project[] = [
     problem:
       "Where to go outside in Montana today, ranked by live conditions.",
     whatItDoes:
-      "A local pipeline collects river gauges, FWP closures, NWS forecasts, SNOTEL snowpack, fire perimeters, and avalanche zones into one versioned local bundle. A rule engine scores river reaches for fly fishing from flow, water temperature, and published restrictions, and every score carries its reasons and a confidence level. Snowpack, fire, and avalanche data show as map layers. More activities and offline trip bundles were designed but never built.",
+      "A pipeline on my machine gathers river gauges, FWP closures, NWS forecasts, SNOTEL snowpack, fire perimeters, and avalanche zones into one versioned bundle. A rule engine scores stretches of river for fly fishing using flow, water temperature, and published restrictions, and every score comes with its reasons and a confidence level. Snowpack, fire, and avalanche data appear as map layers. I designed more activities and offline trip bundles but never built them.",
     howItConnects:
-      "A scheduled task or the Refresh button runs the collectors, each cache-aware and isolated so one failing source cannot sink the rest. They write a single SQLite bundle, and the rule engine writes its assessments back into it. A local Flask API reads only that bundle, never a source, and serves the React UI, which is there so a person can argue with the ranking. A separate daily script archives FWP closures.",
+      "A scheduled task or the Refresh button runs the collectors. Each one uses a cache and runs on its own, so one failing source can't take down the rest. They write a single SQLite bundle, and the rule engine writes its scores back into it. A local Flask API reads only that bundle, never a live source, and serves the React interface, which exists so you can argue with the ranking. A separate daily script archives FWP closures.",
     whatWasHard:
-      "Six live feeds are easy to put on a map and hard to use at a trailhead. Most of the work went into turning them into one ranked recommendation you can inspect, and into binding each river reach to the right gauge. A score read from the wrong gauge is worse than no score.",
+      "Six live feeds are easy to put on a map and hard to use at a trailhead. Most of the work went into turning them into one ranked recommendation you can inspect, and into matching each stretch of river to the right gauge. A score based on the wrong gauge is worse than no score.",
   },
   {
     slug: "local-first-meeting-transcription",
@@ -331,15 +331,15 @@ export const projects: Project[] = [
     reflection:
       "I expected the speech models to be most of the work. Most of it ended up in the review queue.",
     discipline: "Python · TypeScript · Speech",
-    tagline: "Local meeting transcription, with a review queue for when two passes disagree",
+    tagline: "Meetings transcribed on your own machine, with a review queue for when the two transcripts disagree",
     href: null,
     image: diagram("local-first-meeting-transcription"),
     problem:
-      "Meeting audio that never leaves the machine, and a way to deal with the fact that two local transcripts will not agree.",
+      "Meeting audio that never leaves your machine, and a way to handle the fact that two transcripts of it won't agree.",
     whatItDoes:
-      "A local recorder captures the meeting from the microphone or a shared browser tab, transcribes live with Vosk, then runs a refined pass with faster-whisper. A review queue reconciles the two transcripts. The agreed text goes to a configured Ollama-compatible model, local or hosted, which turns it into structured notes. FastAPI serves the backend; React is the review UI.",
+      "A recorder on your machine captures the meeting from the microphone or a shared browser tab. It transcribes live with Vosk, then makes a second, more careful pass with faster-whisper once the meeting ends. The two transcripts are reconciled in a review queue. The agreed text goes to an Ollama-compatible model of your choice, local or hosted, which turns it into structured notes. The backend is FastAPI and the review interface is React.",
     howItConnects:
-      "Audio stays on disk, alongside the transcripts in SQLite. The live model writes a first transcript during the meeting. Afterward a second model writes a refined transcript from the saved audio. The review queue is where those two are reconciled and a person verifies them. Only the agreed transcript leaves the recorder, and only to the notes model you point it at.",
+      "Audio stays on disk, alongside the transcripts in SQLite. The live model writes a first transcript during the meeting. Afterward, a second model writes a more careful transcript from the saved audio. In the review queue, the two are compared and a person settles the differences. Only the agreed transcript leaves the recorder, and only to the notes model you choose.",
     whatWasHard:
       "Two transcripts of the same audio disagree constantly. Handing the conflict to another model would only hide it, so the disagreements go to a review queue where a person resolves them.",
   },

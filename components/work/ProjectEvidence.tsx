@@ -10,7 +10,7 @@ function DeepCapture() {
   if (!cover) return null;
   return (
     <figure className={`${styles.frame} ${styles.deep}`}>
-      <figcaption className={styles.caption}>Deep’s desk clock between blocks, on its sample journal</figcaption>
+      <figcaption className={styles.caption}>Deep’s desk clock between blocks, with sample data</figcaption>
       <Image className={styles.display} src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 860px) 88vw, 560px" />
     </figure>
   );

@@ -209,7 +209,7 @@ test("static architecture keeps a validated public live-feed fallback without a 
   assert.match(dashboard, /Verified bundled snapshot/);
   assert.match(dashboard, /Observed activity/);
   assert.match(dashboard, /Usage evidence/);
-  assert.match(dashboard, /Every square is one calendar day: home base America\/Denver, living-local when I travel/);
+  assert.match(dashboard, /Every square is one calendar day, in Mountain Time when I’m home and in local time when I travel/);
   assert.match(dashboard, /observed activity, not productivity/);
   assert.match(dashboard, /activityTimestampFormatter/);
   // Still an explicit zone rather than the viewer's locale -- it is now taken
