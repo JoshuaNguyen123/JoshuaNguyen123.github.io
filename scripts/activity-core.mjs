@@ -58,7 +58,9 @@ export function stampTimeZone(value = process.env.ACTIVITY_TIME_ZONE ?? timeZone
 }
 
 export const TIME_ZONE = stampTimeZone();
-export const LIVING_LOCAL_DAY = `the calendar day the work happened (home base ${HOME_TIME_ZONE}; living-local when travelling)`;
+// How the day boundary is described to readers. Days are living-local: home is
+// HOME_TIME_ZONE (Mountain Time), and travel days use the zone I was in.
+export const LIVING_LOCAL_DAY = "(Mountain Time at home, local time when I travel)";
 export const PROVIDERS = ["github", "codex", "cursor", "claude-code"];
 export const SCHEMA_VERSION = 6;
 export const PRIVACY_VERSION = "aggregate-v6";
@@ -68,7 +70,7 @@ export const METRICS = {
     contributions: {
       label: "public contributions",
       unit: "contributions",
-      methodology: "Daily public contribution count from GitHub's contribution calendar.",
+      methodology: `The number of public contributions GitHub's contribution calendar shows for each day.`,
       accuracy: "observed",
     },
   },
@@ -76,13 +78,13 @@ export const METRICS = {
     activeSessions: {
       label: "active sessions",
       unit: "active-sessions",
-      methodology: `Distinct Codex sessions with an observed event on ${LIVING_LOCAL_DAY}. Annual totals are active-session-days, not lifetime sessions or token usage.`,
+      methodology: `Each separate Codex session counts once for each calendar day it was active ${LIVING_LOCAL_DAY}. The yearly total adds up those session-days. It is not a count of every session ever started, or of tokens used.`,
       accuracy: "observed",
     },
     repositoryEvidence: {
       label: "GitHub repository evidence",
       unit: "observed-usage",
-      methodology: `Binary presence on ${LIVING_LOCAL_DAY} from provider-attributed GitHub commits and pull requests. It verifies Codex activity without inventing a session count.`,
+      methodology: `A yes-or-no mark for each calendar day ${LIVING_LOCAL_DAY}, taken from GitHub commits and pull requests credited to Codex. It confirms Codex was used that day without guessing how many sessions there were.`,
       accuracy: "observed",
     },
   },
@@ -90,13 +92,13 @@ export const METRICS = {
     activeSessions: {
       label: "active sessions",
       unit: "active-sessions",
-      methodology: `Distinct local Cursor conversations observed on ${LIVING_LOCAL_DAY} from retained timestamps or installed user hooks.`,
+      methodology: `Each separate Cursor conversation counts once for each calendar day it was active ${LIVING_LOCAL_DAY}. The counts come from timestamps Cursor keeps on my machine, or from hooks I installed.`,
       accuracy: "observed",
     },
     usagePresence: {
       label: "verified usage days",
       unit: "observed-usage",
-      methodology: `Binary presence on ${LIVING_LOCAL_DAY} from Cursor's first-party usage export. It verifies activity without inferring a session count or publishing models, tokens, costs, billing kinds, or IDs.`,
+      methodology: `A yes-or-no mark for each calendar day ${LIVING_LOCAL_DAY}, taken from Cursor's own usage export. It confirms Cursor was used that day without guessing a session count, and without publishing models, tokens, costs, billing details, or IDs.`,
       accuracy: "observed",
     },
     appliedLineChanges: {
@@ -110,13 +112,13 @@ export const METRICS = {
     activeSessions: {
       label: "active sessions",
       unit: "active-sessions",
-      methodology: `Distinct local Claude Code sessions with an observed event on ${LIVING_LOCAL_DAY} from retained timestamps or installed user hooks.`,
+      methodology: `Each separate Claude Code session counts once for each calendar day it was active ${LIVING_LOCAL_DAY}. The counts come from timestamps Claude Code keeps on my machine, or from hooks I installed.`,
       accuracy: "observed",
     },
     repositoryEvidence: {
       label: "GitHub repository evidence",
       unit: "observed-usage",
-      methodology: `Binary presence on ${LIVING_LOCAL_DAY} from Claude-authored GitHub commits, Claude Code session links, and provider-attributed pull requests. It verifies activity without inventing a session count.`,
+      methodology: `A yes-or-no mark for each calendar day ${LIVING_LOCAL_DAY}, taken from GitHub commits written with Claude, Claude Code session links, and pull requests credited to Claude. It confirms activity that day without guessing how many sessions there were.`,
       accuracy: "observed",
     },
   },

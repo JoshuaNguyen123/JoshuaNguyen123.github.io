@@ -16,7 +16,7 @@
           "definition": {
             "label": "public contributions",
             "unit": "contributions",
-            "methodology": "Daily public contribution count from GitHub's contribution calendar.",
+            "methodology": "The number of public contributions GitHub's contribution calendar shows for each day.",
             "accuracy": "observed"
           },
           "source": "GitHub public contribution calendar",
@@ -1788,7 +1788,7 @@
           "definition": {
             "label": "active sessions",
             "unit": "active-sessions",
-            "methodology": "Distinct Codex sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling). Annual totals are active-session-days, not lifetime sessions or token usage.",
+            "methodology": "Each separate Codex session counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The yearly total adds up those session-days. It is not a count of every session ever started, or of tokens used.",
             "accuracy": "observed"
           },
           "source": "Local Codex session event timestamps",
@@ -3011,7 +3011,7 @@
           "definition": {
             "label": "GitHub repository evidence",
             "unit": "observed-usage",
-            "methodology": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from provider-attributed GitHub commits and pull requests. It verifies Codex activity without inventing a session count.",
+            "methodology": "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from GitHub commits and pull requests credited to Codex. It confirms Codex was used that day without guessing how many sessions there were.",
             "accuracy": "observed"
           },
           "source": "GitHub provider-attributed PR and commit dates",
@@ -3043,7 +3043,7 @@
           "definition": {
             "label": "active sessions",
             "unit": "active-sessions",
-            "methodology": "Distinct local Cursor conversations observed on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.",
+            "methodology": "Each separate Cursor conversation counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The counts come from timestamps Cursor keeps on my machine, or from hooks I installed.",
             "accuracy": "observed"
           },
           "source": "Local Cursor hooks and retained conversation timestamps",
@@ -4716,7 +4716,7 @@
           "definition": {
             "label": "verified usage days",
             "unit": "observed-usage",
-            "methodology": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Cursor's first-party usage export. It verifies activity without inferring a session count or publishing models, tokens, costs, billing kinds, or IDs.",
+            "methodology": "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from Cursor's own usage export. It confirms Cursor was used that day without guessing a session count, and without publishing models, tokens, costs, billing details, or IDs.",
             "accuracy": "observed"
           },
           "source": "Cursor usage-event export (daily presence only)",
@@ -6120,7 +6120,7 @@
           "definition": {
             "label": "active sessions",
             "unit": "active-sessions",
-            "methodology": "Distinct local Claude Code sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.",
+            "methodology": "Each separate Claude Code session counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The counts come from timestamps Claude Code keeps on my machine, or from hooks I installed.",
             "accuracy": "observed"
           },
           "source": "Local Claude Code hooks and retained session timestamps",
@@ -6873,7 +6873,7 @@
           "definition": {
             "label": "GitHub repository evidence",
             "unit": "observed-usage",
-            "methodology": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Claude-authored GitHub commits, Claude Code session links, and provider-attributed pull requests. It verifies activity without inventing a session count.",
+            "methodology": "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from GitHub commits written with Claude, Claude Code session links, and pull requests credited to Claude. It confirms activity that day without guessing how many sessions there were.",
             "accuracy": "observed"
           },
           "source": "GitHub provider-attributed PR and commit dates",
