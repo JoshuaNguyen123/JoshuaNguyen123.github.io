@@ -21,9 +21,25 @@
 .noteStatement { font-family: var(--font-display); font-size: var(--text-display); letter-spacing: -.015em; line-height: 1.12; }
 .signature { color: var(--ink); font-family: var(--font-signature); font-size: var(--text-signature); line-height: 1; margin-top: var(--space-2); white-space: nowrap; }
 
+/* Under the note: the view from a hike, full width, with no words over it. */
+/* The width is stated so the height limits below never narrow the band. */
+.view {
+  aspect-ratio: 2576 / 1180; background: var(--landscape-base); margin: 0; max-height: 960px; min-height: 300px;
+  overflow: hidden; position: relative; view-timeline: --view block; width: 100%;
+}
+.viewImage { object-fit: cover; object-position: 26% 60%; }
+
 /* Writing: a line from a note, set over a full-bleed photograph. */
 .spread { display: grid; min-height: clamp(440px, 46vw, 660px); overflow: hidden; padding: 0; place-items: center; position: relative; view-timeline: --spread block; }
-.spreadImage { filter: brightness(.56) contrast(1.1); object-fit: cover; object-position: 50% 60%; }
+.spreadImage { filter: brightness(.56) contrast(1.1); object-fit: cover; object-position: 50% 35%; }
+/* With room, two to one: the moon and the goats are both in the frame. */
+@media (min-width: 1080px) { .spread { aspect-ratio: 2 / 1; max-height: 960px; min-height: 0; width: 100%; } }
+/* On the widest screens the band is a shallower strip, so each photograph is
+   placed lower to keep its subject: the goats, and the figure on the summit. */
+@media (min-width: 3200px) {
+  .spreadImage { object-position: 50% 60%; }
+  .viewImage { object-position: 26% 70%; }
+}
 .spreadInner {
   align-items: center; display: flex; flex-direction: column; gap: var(--space-3);
   padding: var(--space-8) var(--gutter-centered); position: relative; text-align: center; width: 100%;
@@ -82,9 +98,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
     .spreadImage { animation: spread-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --spread; }
+    .viewImage { animation: view-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --view; }
   }
 }
+/* A shallow pan: these two frames are composed, so little of them is cropped. */
 @keyframes spread-pan {
-  from { transform: translateY(-17%) scale(1.38); }
-  to { transform: translateY(17%) scale(1.38); }
+  from { transform: translateY(-5%) scale(1.1); }
+  to { transform: translateY(5%) scale(1.1); }
+}
+@keyframes view-pan {
+  from { transform: translateY(-3%) scale(1.06); }
+  to { transform: translateY(3%) scale(1.06); }
 }

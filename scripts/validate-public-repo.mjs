@@ -18,6 +18,8 @@ const allowedPublicPaths = new Set([
   "public/images/hiking-goats.jpg",
   "public/images/trout-leap.webp",
   "public/images/topography.svg",
+  "public/images/summit-valley.jpg",
+  "public/images/goats-moon.jpg",
   "public/images/glacier-clouds.jpg",
   "public/images/glacier-lake-evening.jpg",
   "public/images/glacier-peaks-cloud.jpg",
