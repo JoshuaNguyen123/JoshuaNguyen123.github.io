@@ -80,6 +80,8 @@
 .channels { display: flex; flex-direction: column; font-size: var(--text-base); margin-top: var(--space-3); }
 .channels a { align-items: center; align-self: flex-start; display: inline-flex; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
 .channels a:hover { text-decoration-color: var(--ink); }
+/* The same gap under the title as the record above it. */
+.contact h2 { margin-bottom: var(--space-4); }
 .contact :global(.contact-form) { padding-top: 0; }
 
 @media (max-width: 860px) {
