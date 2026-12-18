@@ -34,7 +34,7 @@ const folioSections: FolioSection[] = [
   { id: "work", label: "In this issue" },
   { id: "writing", label: "Writing" },
   { id: "activity", label: "The record" },
-  { id: "contact", label: "Write to me" },
+  { id: "contact", label: "Contact me" },
 ];
 
 /** This year's Build Index as week columns, padded so each column starts on Sunday. */
@@ -186,7 +186,7 @@ export default function Home() {
         <section className={`${bands.band} night`} id="contact" aria-labelledby="contact-title">
           <div className={`${bands.split} ${bands.splitFlip} ${styles.contact}`}>
             <div>
-              <h2 className={bands.title} id="contact-title">Write to me.</h2>
+              <h2 className={bands.title} id="contact-title">Contact me</h2>
               <p className={bands.statement}>If you have a question about a project or want to talk about something I wrote, send me a note.</p>
               <div className={styles.channels}>
                 {linkedInUrl ? <a href={linkedInUrl} target="_blank" rel="noreferrer">Message me on LinkedIn</a> : null}

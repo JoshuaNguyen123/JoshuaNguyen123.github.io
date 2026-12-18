@@ -44,6 +44,10 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(page, /id="activity"[\s\S]*<figure className=\{styles\.view\}>\s*<Image className=\{styles\.viewImage\} src=\{goatsPlate\.src\} alt=\{goatsPlate\.alt\}[\s\S]*id="contact"/);
   assert.match(homeStyles, /\.view \{[^}]*aspect-ratio: 2 \/ 1;[^}]*width: 100%; z-index: 4;/);
   assert.match(footer, /Photographs: \{photoCredit\} Public domain\. \{ownPhotoCredit\}/);
+  // The last section is named the way the folio names it, and like the other section titles it
+  // carries no full stop.
+  assert.match(page, /id="contact-title">Contact me<\/h2>/);
+  assert.match(page, /\{ id: "contact", label: "Contact me" \}/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.
