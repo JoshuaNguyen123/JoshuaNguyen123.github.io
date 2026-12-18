@@ -49,8 +49,7 @@ function yearCalendar() {
     summary: snapshot.summaries[year],
     first: days[0]?.date,
     last: days.at(-1)?.date,
-    weeks: Math.ceil(cells.length / 7),
-    cells,
+    weeks: Array.from({ length: Math.ceil(cells.length / 7) }, (_, week) => cells.slice(week * 7, week * 7 + 7)),
   };
 }
 
@@ -149,12 +148,16 @@ export default function Home() {
               <figure className={styles.calendar}>
                 <div
                   className={styles.cells}
-                  style={{ "--weeks": calendar.weeks } as CSSProperties}
+                  style={{ "--weeks": calendar.weeks.length } as CSSProperties}
                   role="img"
                   aria-label={`Daily Build Index for ${calendar.year}, one square per day; lighter squares mean more activity.`}
                 >
-                  {calendar.cells.map((day, index) => (
-                    <span key={day?.date ?? `pad-${index}`} className={styles.cell} data-level={day ? day.level : undefined} />
+                  {calendar.weeks.map((week, column) => (
+                    <span key={column} className={styles.week} style={{ "--week": column } as CSSProperties}>
+                      {week.map((day, row) => (
+                        <span key={day?.date ?? `pad-${row}`} className={styles.cell} data-level={day ? day.level : undefined} />
+                      ))}
+                    </span>
                   ))}
                 </div>
               </figure>

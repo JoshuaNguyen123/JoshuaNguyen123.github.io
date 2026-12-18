@@ -51,6 +51,21 @@ test("public identity, editorial writing, and public social surfaces are source-
   // The record and the contact section sit one after the other, so their titles keep the same gap.
   assert.match(homeStyles, /\.record h2 \{ margin-bottom: var\(--space-4\); \}/);
   assert.match(homeStyles, /\.contact h2 \{ margin-bottom: var\(--space-4\); \}/);
+  // The folio is a contents rail: one ordinary anchor for each section, named for screen readers,
+  // hidden outright while it is unseen, and it never takes over scrolling.
+  const folio = await readFile(new URL("../components/site/IssueFolio.tsx", import.meta.url), "utf8");
+  const folioStyles = await readFile(new URL("../components/site/IssueFolio.module.css", import.meta.url), "utf8");
+  assert.match(folio, /<nav className=\{styles\.ticks\} aria-label="On this page"/);
+  assert.match(folio, /href=\{`#\$\{section\.id\}`\}/);
+  assert.match(folio, /<span className="visually-hidden">\{section\.label\}<\/span>/);
+  assert.doesNotMatch(folio, /preventDefault|scrollTo\(|scrollIntoView|wheel/);
+  assert.match(folioStyles, /\.folio \{[^}]*visibility: hidden;/);
+  assert.match(folioStyles, /\.ticks a:focus-visible \{ outline: 1px solid currentColor;/);
+  // The record's year fills in week by week with the scroll, in the stylesheet only, and stays
+  // whole where scroll timelines or motion are not available.
+  assert.match(page, /className=\{styles\.week\} style=\{\{ "--week": column \}/);
+  assert.match(homeStyles, /\.calendar \{[^}]*view-timeline: --record block;/);
+  assert.match(homeStyles, /@supports \(animation-timeline: view\(\)\) \{\s*@media \(prefers-reduced-motion: no-preference\)[\s\S]*\.week \{\s*animation: record-fill linear both; animation-timeline: --record;/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.

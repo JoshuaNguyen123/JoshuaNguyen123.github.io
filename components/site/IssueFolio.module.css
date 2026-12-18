@@ -9,45 +9,81 @@
   opacity: 0;
   pointer-events: none;
   position: fixed;
-  transition: opacity 320ms ease;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+  visibility: hidden;
   z-index: 3;
   /* Without a margin: a line along the top edge. */
   height: 3px;
   inset: 0 0 auto 0;
 }
-.folio[data-visible] { opacity: .92; }
+/* Hidden outright on the cover, so its links cannot take focus while unseen. */
+.folio[data-visible] { opacity: .92; transition: opacity 320ms ease; visibility: visible; }
 .track { display: block; height: 100%; width: 100%; }
 .fill { background: currentColor; display: block; height: 100%; transform: scaleX(var(--folio-progress)); transform-origin: 0 50%; width: 100%; }
-.count, .label { display: none; }
+.count, .label, .marker, .ticks { display: none; }
 
-/* With a margin beside the column: the section's number stands at the top, the
-   line runs upright under it, and the section's name runs down the page below. */
+/* With a margin beside the column: the section's number stands at the top, a
+   rail runs upright under it with one tick for each section and a marker at
+   the reading position, and the section's name runs down the page below. */
 @media (min-width: 1360px) {
   .folio {
+    --folio-track: clamp(180px, 30svh, 264px);
     align-items: center;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
     height: auto;
-    inset: 50% auto auto 0;
+    inset: 45% auto auto 0;
     transform: translateY(-50%);
     width: calc((100% - var(--container)) / 2);
   }
   .count { align-items: center; display: flex; flex-direction: column; gap: var(--space-1); line-height: 1; margin: 0; overflow: hidden; }
   .numeral { display: block; font-family: var(--font-display); font-size: var(--text-feature); font-variant-numeric: lining-nums tabular-nums; }
   .total { font-family: var(--font-mono); font-size: var(--text-2xs); }
-  .track { background: color-mix(in srgb, currentColor 30%, transparent); height: clamp(160px, 26svh, 240px); width: 2px; }
-  .fill { transform: scaleY(var(--folio-progress)); transform-origin: 50% 0; }
-  .label { display: block; line-height: 1; margin: 0; white-space: nowrap; writing-mode: vertical-rl; }
+
+  /* The rail is as wide as a fingertip so its ticks are easy to hit; the line itself is two pixels. */
+  .track { height: var(--folio-track); position: relative; width: 44px; }
+  .track::before { background: color-mix(in srgb, currentColor 30%, transparent); content: ""; inset: 0 auto 0 50%; margin-left: -1px; position: absolute; width: 2px; }
+  .fill { left: 50%; margin-left: -1px; position: absolute; top: 0; transform: scaleY(var(--folio-progress)); transform-origin: 50% 0; width: 2px; }
+  .marker {
+    background: currentColor; border-radius: 50%; display: block; height: 8px; left: 50%; margin: -4px 0 0 -4px; position: absolute; top: 0;
+    transform: translateY(calc(var(--folio-progress) * var(--folio-track))); width: 8px;
+  }
+
+  /* One tick for each section, each a link to it. A tick is short until its
+     section is the one being read, and full length under the pointer. */
+  .ticks { display: block; inset: 0; position: absolute; }
+  .ticks ol { display: grid; grid-template-rows: repeat(var(--folio-sections), minmax(0, 1fr)); height: 100%; list-style: none; margin: 0; padding: 0; }
+  .ticks a { display: block; height: 100%; pointer-events: auto; position: relative; }
+  .ticks a::before {
+    background: currentColor; content: ""; height: 2px; left: 50%; margin: -1px 0 0 -12px; opacity: .45; position: absolute; top: 0;
+    transform: scaleX(.34); transition: transform 180ms ease, opacity 180ms ease; width: 24px;
+  }
+  .ticks a[data-read]::before { opacity: 1; }
+  .ticks a[aria-current]::before { opacity: 1; transform: scaleX(.67); }
+  .ticks a:hover::before, .ticks a:focus-visible::before { opacity: 1; transform: scaleX(1); }
+  .ticks a:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+
+  /* The name hangs below the rail, out of the flow, so a longer or shorter name never moves the ticks. */
+  .label { display: block; line-height: 1; margin: var(--space-3) 0 0; position: absolute; top: 100%; white-space: nowrap; writing-mode: vertical-rl; }
   .name { display: block; font-family: var(--font-display); font-size: var(--text-xl); font-style: italic; }
 }
+/* The number and the name arrive from the side the reader is travelling toward. */
 @media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
   .numeral { animation: folio-count 460ms cubic-bezier(.2, .7, .2, 1) both; }
   .name { animation: folio-turn 460ms ease both; }
+  .folio[data-direction="up"] .numeral { animation-name: folio-count-back; }
+  .folio[data-direction="up"] .name { animation-name: folio-turn-back; }
 }
 @keyframes folio-count {
   from { opacity: 0; transform: translateY(70%); }
 }
+@keyframes folio-count-back {
+  from { opacity: 0; transform: translateY(-70%); }
+}
 @keyframes folio-turn {
   from { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes folio-turn-back {
+  from { opacity: 0; transform: translateY(14px); }
 }

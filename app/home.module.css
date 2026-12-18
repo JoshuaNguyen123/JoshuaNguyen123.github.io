@@ -43,11 +43,9 @@
 .record { align-items: end; }
 .record h2 { margin-bottom: var(--space-4); }
 .recordNote { color: var(--muted); font-size: var(--text-lg); line-height: 1.5; margin-bottom: var(--space-2); max-width: 24em; }
-.calendar { margin: 0; }
-.cells {
-  display: grid; gap: 3px; grid-auto-flow: column;
-  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); grid-template-rows: repeat(7, auto);
-}
+.calendar { margin: 0; view-timeline: --record block; }
+.cells { display: grid; gap: 3px; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); }
+.week { align-content: start; display: grid; gap: 3px; }
 .cell { aspect-ratio: 1; }
 .cell[data-level="0"] { background: var(--night-level-0); }
 .cell[data-level="1"] { background: var(--night-level-1); }
@@ -90,7 +88,7 @@
   .note { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 240px; }
   .stats { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
-  .cells { gap: 2px; }
+  .cells, .week { gap: 2px; }
 }
 
 /* Scroll-linked, in the stylesheet only, and the same move as the cover: the
@@ -101,6 +99,11 @@
   @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
     .spreadImage { animation: spread-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --spread; }
     .viewImage { animation: view-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --view; }
+    /* The year fills in week by week, January first, as the record comes up the window. */
+    .week {
+      animation: record-fill linear both; animation-timeline: --record;
+      animation-range: cover calc(10% + var(--week) / var(--weeks) * 38%) cover calc(16% + var(--week) / var(--weeks) * 38%);
+    }
   }
 }
 @keyframes spread-pan {
@@ -111,4 +114,7 @@
 @keyframes view-pan {
   from { transform: translateY(-3%) scale(1.06); }
   to { transform: translateY(3%) scale(1.06); }
+}
+@keyframes record-fill {
+  from { opacity: .12; transform: translateY(5px); }
 }
