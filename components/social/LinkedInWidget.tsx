@@ -15,7 +15,7 @@ export function LinkedInWidget({ posts, profileUrl }: { posts: ExternalPost[]; p
             <iframe
               key={post.postUrl}
               src={post.embedUrl}
-              title={post.title ?? "Public LinkedIn post by Joshua Nguyen"}
+              title={post.title ?? "Public LinkedIn post by Joshua H Nguyen"}
               loading="lazy"
               allowFullScreen
             />

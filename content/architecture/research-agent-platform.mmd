@@ -1,41 +1,35 @@
 flowchart TB
   accTitle: Research Agent Platform architecture
-  accDescr: An Electron desktop workspace. A sandboxed renderer draws the editor, inline review, and knowledge graph, and talks only through typed IPC to the main process, which forwards requests to the agent host. The agent host is the only process that reads or writes the vault, a plain Markdown folder that Obsidian can open too. It runs missions through the vendored agent core across three typed seams, uses local engines for voice, OCR, completion, and code sandboxes, and sends prompts to the model provider the user picks. Linear, GitHub, and research APIs are opt-in.
+  accDescr: A high-level view of the desktop app. On your machine, the workspace shows the editor, the review of proposed edits, and the knowledge graph. It sends typed requests to the agent host, which is the only part that reads or writes your notes, a folder of plain Markdown files. The host runs the research agent, which plans the work and proposes edits. Two things leave the machine: prompts go to the model you choose, and research sources are reached only if you turn them on.
 
-  subgraph app["ELECTRON APP · YOUR MACHINE"]
-    ui["`**Renderer** · sandboxed
-    editor, review, graph`"]
-    main["`**Main process**
-    windows, sealed keys`"]
+  subgraph machine["ON YOUR MACHINE"]
+    workspace["`**Workspace**
+    editor, review, knowledge graph`"]
     host["`**Agent host**
-    missions, vault, graph`"]
-    core["`**Agent core**
-    vendored, pinned commit`"]
-    engines["`**Local engines**
-    voice, OCR, completion, sandbox`"]
+    the only part that touches your notes`"]
+    agent["`**Research agent**
+    plans the work, proposes edits`"]
+    vault[("`**Your notes**
+    plain Markdown files`")]
   end
 
-  vault[("`**Vault**
-  plain Markdown, Obsidian-compatible`")]
-
-  subgraph net["LEAVES THE MACHINE"]
-    model["`**Model provider**
-    Ollama, Anthropic, OpenRouter`"]
-    services["`**Linear, GitHub**
-    research APIs · opt-in`"]
+  subgraph out["LEAVES YOUR MACHINE"]
+    model["`**Model you choose**
+    local or hosted`"]
+    sources["`**Research sources**
+    opt-in`"]
   end
 
-  ui <==>|typed IPC| main
-  main <==>|forwarded| host
-  host <==>|3 typed seams| core
-  host ==>|atomic writes| vault
-  host --> engines
-  host -->|prompts, context| model
-  host -.->|tool calls| services
+  workspace <==>|typed requests| host
+  host <==>|missions| agent
+  host ==>|accepted edits| vault
+  host -->|prompts| model
+  host -.->|lookups| sources
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
   class host key
-  class model,services ext
-  style net fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4
+  class model ext
+  class sources side
+  style out stroke-dasharray:6 4

@@ -1,4 +1,11 @@
+/* A capture keeps its own light sheet on any band, so it takes the review
+   figure's inks rather than the band's roles. */
 .frame {
+  --ink: var(--review-ink);
+  --body: var(--review-button-ink);
+  --muted: var(--review-meta);
+  --line: var(--review-edge);
+  --paper-bright: var(--review-sheet);
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -18,9 +25,23 @@
   margin: 0 6cqw 3cqw;
 }
 
+/* A dark app on the dark mat: the capture sits on it directly, at its own shape. */
+.deep {
+  background: var(--night-level-0);
+  color: var(--night-level-4);
+}
+
+.deep .caption { margin-inline: 0; }
+
+.display {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
 .ladybug {
-  background: #e8e1d6;
-  color: #432f27;
+  background: var(--panel);
+  color: var(--body);
 }
 
 .ladybug .simulator {
@@ -33,22 +54,22 @@
 }
 
 .digest {
-  background: #dee6e7;
-  color: #283f47;
+  background: var(--panel);
+  color: var(--body);
 }
 
 .letter {
   align-self: center;
-  background: #fcfcf9;
-  border: 1px solid #b7c7c7;
-  border-top: 3px solid #32585e;
+  background: var(--paper-bright);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
   padding: 3.2cqw 4.5cqw;
   width: 85%;
 }
 
 .masthead {
-  border-bottom: 1px solid #c2ccca;
-  color: #31555b;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: clamp(10px, 2.1cqw, 13px);
   line-height: 1.3;
@@ -56,22 +77,22 @@
 }
 
 .subject {
-  color: #233b42;
+  color: var(--ink);
   font: 500 clamp(20px, 5cqw, 35px)/1.1 Georgia, "Times New Roman", serif;
   letter-spacing: -.04em;
   margin: 2.35cqw 0 1.75cqw;
 }
 
 .lesson {
-  color: #31464b;
+  color: var(--body);
   font-size: clamp(12px, 2.6cqw, 18px);
   line-height: 1.45;
 }
 
 .citation {
   align-items: baseline;
-  border-top: 1px solid #c2ccca;
-  color: #465d62;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   display: flex;
   font-size: clamp(10px, 1.95cqw, 13px);
   gap: 1.2cqw;

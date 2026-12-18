@@ -1,42 +1,39 @@
 flowchart TB
   accTitle: Engineering Activity Portfolio architecture
-  accDescr: On this machine, an hourly collector reads local hooks and logs from Claude Code, Codex, and Cursor plus the public GitHub contribution calendar, and reduces them to dates and counts. Prompts, code, filenames, and repository names never leave the machine. The validated snapshot is published to a public activity feed in the repository. GitHub Actions runs the tests and privacy check, builds the static export, and deploys it to GitHub Pages. Visitors' browsers load the static site and poll the feed for a newer day. The contact form and blog editor go through a Cloudflare Worker.
+  accDescr: A high-level view of how the activity record reaches this site. On my machine, a collector reads what my coding tools recorded, adds the public GitHub contribution calendar, and keeps only dates and counts. Prompts, code, and names never leave the machine. The daily totals are published as a public feed. Automated checks, including a privacy check, run before the site is built and published as static pages. A visitor's browser loads the site, and the feed hands it a newer day when there is one.
 
-  subgraph machine["THIS MACHINE · PROMPTS, CODE, NAMES STAY HERE"]
+  subgraph machine["MY MACHINE · PROMPTS, CODE, AND NAMES STAY HERE"]
     tools["`**Coding tools**
     Claude Code, Codex, Cursor`"]
-    collector["`**Hourly collector**
-    dates + counts only`"]
+    collector["`**Collector**
+    keeps dates and counts only`"]
   end
 
   calendar["`**GitHub calendar**
   public contributions`"]
 
-  subgraph github["GITHUB"]
-    feed[("`**activity.json**
-    public feed`")]
-    actions["`**Actions**
-    tests, privacy check, build`"]
-    pages["`**Pages**
-    static export`"]
+  subgraph public["PUBLIC"]
+    feed[("`**Activity feed**
+    daily totals`")]
+    checks["`**Checks and build**
+    tests, privacy check`"]
+    site["`**This site**
+    static pages`"]
   end
 
-  browser(["`**Visitor's browser**`"])
-  worker["`**Cloudflare Worker**
-  contact form, blog editor`"]
+  visitor(["`**Visitor**
+  reads the record`"])
 
-  tools -->|hooks, local logs| collector
+  tools -->|local records| collector
   calendar --> collector
-  collector ==>|validated snapshot| feed
-  feed ==> actions
-  actions ==> pages
-  pages ==> browser
-  browser -.->|polls for a newer day| feed
-  browser -.-> worker
+  collector ==>|daily totals| feed
+  feed ==> checks
+  checks ==> site
+  site ==> visitor
+  feed -.->|a newer day, when there is one| visitor
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
   class collector key
-  class calendar,browser ext
-  class worker side
+  class calendar,visitor ext

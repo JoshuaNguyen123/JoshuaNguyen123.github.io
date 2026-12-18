@@ -230,7 +230,7 @@ export function ContactForm() {
           {status === "sending" ? "Sending" : "Send message"}
         </button>
         <p role="status" aria-live="polite" className={status === "error" ? "is-error" : undefined}>
-          {isConfigured ? message : "This preview cannot send messages. You can reach me on LinkedIn above."}
+          {isConfigured ? message : "The form isn’t connected on this copy of the site. Please message me on LinkedIn instead."}
         </p>
       </div>
     </form>

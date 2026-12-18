@@ -10,22 +10,35 @@ import { activityProviders } from "./types";
 
 const definitions = {
   github: {
-    contributions: { label: "public contributions", unit: "contributions", methodology: "Daily public contribution count from GitHub's contribution calendar.", accuracy: "observed" },
+    contributions: { label: "public contributions", unit: "contributions", methodology: "The number of public contributions GitHub's contribution calendar shows for each day.", accuracy: "observed" },
   },
   codex: {
-    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Distinct Codex sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling). Annual totals are active-session-days, not lifetime sessions or token usage.", accuracy: "observed" },
-    repositoryEvidence: { label: "GitHub repository evidence", unit: "observed-usage", methodology: "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from provider-attributed GitHub commits and pull requests. It verifies Codex activity without inventing a session count.", accuracy: "observed" },
+    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Each separate Codex session counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The yearly total adds up those session-days. It is not a count of every session ever started, or of tokens used.", accuracy: "observed" },
+    repositoryEvidence: { label: "GitHub repository evidence", unit: "observed-usage", methodology: "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from GitHub commits and pull requests credited to Codex. It confirms Codex was used that day without guessing how many sessions there were.", accuracy: "observed" },
   },
   cursor: {
-    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Distinct local Cursor conversations observed on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.", accuracy: "observed" },
-    usagePresence: { label: "verified usage days", unit: "observed-usage", methodology: "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Cursor's first-party usage export. It verifies activity without inferring a session count or publishing models, tokens, costs, billing kinds, or IDs.", accuracy: "observed" },
+    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Each separate Cursor conversation counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The counts come from timestamps Cursor keeps on my machine, or from hooks I installed.", accuracy: "observed" },
+    usagePresence: { label: "verified usage days", unit: "observed-usage", methodology: "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from Cursor's own usage export. It confirms Cursor was used that day without guessing a session count, and without publishing models, tokens, costs, billing details, or IDs.", accuracy: "observed" },
     appliedLineChanges: { label: "applied AI line changes", unit: "applied-ai-line-changes", methodology: "Daily additions plus deletions captured directly by local Cursor Agent or Tab edit hooks. Historical database tracking records are not line changes and are never included.", accuracy: "observed" },
   },
   "claude-code": {
-    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Distinct local Claude Code sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.", accuracy: "observed" },
-    repositoryEvidence: { label: "GitHub repository evidence", unit: "observed-usage", methodology: "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Claude-authored GitHub commits, Claude Code session links, and provider-attributed pull requests. It verifies activity without inventing a session count.", accuracy: "observed" },
+    activeSessions: { label: "active sessions", unit: "active-sessions", methodology: "Each separate Claude Code session counts once for each calendar day it was active (Mountain Time at home, local time when I travel). The counts come from timestamps Claude Code keeps on my machine, or from hooks I installed.", accuracy: "observed" },
+    repositoryEvidence: { label: "GitHub repository evidence", unit: "observed-usage", methodology: "A yes-or-no mark for each calendar day (Mountain Time at home, local time when I travel), taken from GitHub commits written with Claude, Claude Code session links, and pull requests credited to Claude. It confirms activity that day without guessing how many sessions there were.", accuracy: "observed" },
   },
 } as const;
+
+/** The wording each definition carried before it was rewritten in plain English.
+ * A feed published before that rewrite still validates; the page shows the
+ * current wording either way. */
+const earlierMethodology: Record<string, string> = {
+  "github.contributions": "Daily public contribution count from GitHub's contribution calendar.",
+  "codex.activeSessions": "Distinct Codex sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling). Annual totals are active-session-days, not lifetime sessions or token usage.",
+  "codex.repositoryEvidence": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from provider-attributed GitHub commits and pull requests. It verifies Codex activity without inventing a session count.",
+  "cursor.activeSessions": "Distinct local Cursor conversations observed on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.",
+  "cursor.usagePresence": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Cursor's first-party usage export. It verifies activity without inferring a session count or publishing models, tokens, costs, billing kinds, or IDs.",
+  "claude-code.activeSessions": "Distinct local Claude Code sessions with an observed event on the calendar day the work happened (home base America/Denver; living-local when travelling) from retained timestamps or installed user hooks.",
+  "claude-code.repositoryEvidence": "Binary presence on the calendar day the work happened (home base America/Denver; living-local when travelling) from Claude-authored GitHub commits, Claude Code session links, and provider-attributed pull requests. It verifies activity without inventing a session count.",
+};
 
 const retiredCursorLineDefinition: ProviderMetricDefinition = {
   label: "applied AI line changes",
@@ -120,7 +133,9 @@ function parseMetric(provider: ActivityProvider, metricId: string, input: unknow
   const definition = record(value.definition);
   const coverage = record(value.coverage);
   const days = parseDays(value.days);
+  const earlier = earlierMethodology[`${provider}.${metricId}`];
   const definitionMatches = definition && (sameDefinition(definition, expected)
+    || earlier !== undefined && sameDefinition(definition, { ...expected, methodology: earlier })
     || provider === "cursor" && metricId === "appliedLineChanges" && sameDefinition(definition, retiredCursorLineDefinition));
   if (!definitionMatches || !coverage || !hasExactKeys(coverage, ["start", "end"]) || !days) return null;
   const coverageValid = coverage.start === null && coverage.end === null
@@ -129,7 +144,8 @@ function parseMetric(provider: ActivityProvider, metricId: string, input: unknow
   if (value.status === "unavailable" && (coverage.start !== null || days.length)) return null;
   return {
     status: value.status as MetricActivitySnapshot["status"],
-    definition: { ...expected, methodology: typeof definition.methodology === "string" ? definition.methodology : expected.methodology },
+    // A feed carrying the earlier wording is shown in the current wording.
+    definition: { ...expected, methodology: typeof definition.methodology === "string" && sameDefinition(definition, expected) ? definition.methodology : expected.methodology },
     source: value.source,
     coverage: { start: coverage.start as string | null, end: coverage.end as string | null },
     lastSyncedAt: value.lastSyncedAt as string | null,

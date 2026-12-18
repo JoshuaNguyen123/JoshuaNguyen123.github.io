@@ -1,40 +1,32 @@
 flowchart TB
   accTitle: Local-First Meeting Transcription architecture
-  accDescr: A React UI streams microphone or shared-tab audio to a local FastAPI backend. Vosk writes a live transcript during the meeting and faster-whisper writes a refined one from the saved audio afterward. A review queue reconciles the two, and a person verifies or edits the result. Audio, transcripts, and exports stay in local SQLite and on disk. Only the agreed transcript is sent to the configured Ollama-compatible notes model, which returns structured notes.
+  accDescr: A high-level view of the transcription app. Everything up to the notes runs on your machine. Capture records the microphone or a shared tab and saves the audio locally. A fast transcript is written during the meeting and a slower, more careful one afterward from the saved audio. Where the two disagree, a review queue asks you to decide. Only the transcript you agreed to is sent to the notes model you configured, which returns structured notes.
 
-  subgraph browser["BROWSER · REACT"]
-    ui["`**Meeting UI**
-    live, review, export`"]
-  end
-
-  subgraph machine["THIS MACHINE · FASTAPI"]
+  subgraph machine["ON YOUR MACHINE"]
     capture["`**Capture**
-    mic or shared tab`"]
-    live["`**Live pass**
-    Vosk, during`"]
-    refined["`**Refined pass**
-    faster-whisper, after`"]
+    microphone or a shared tab`"]
+    audio[("`**Saved audio**
+    kept locally`")]
+    live["`**Live transcript**
+    fast, during the meeting`"]
+    refined["`**Refined transcript**
+    slower, afterward`"]
     review["`**Review queue**
-    reconcile both`"]
-    store[("`**SQLite + disk**
-    audio, transcripts`")]
+    where the two disagree, you decide`"]
   end
 
   notes["`**Notes model**
-  Ollama-compatible endpoint,
-  returns structured notes`"]
+  gets the agreed transcript only`"]
 
-  ui ==>|audio| capture
   capture ==> live
-  capture --> store
-  store --> refined
+  capture --> audio
+  audio --> refined
   live ==> review
   refined ==> review
-  ui -->|verify, edit| review
   review ==>|agreed transcript| notes
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
   class review key
   class notes ext

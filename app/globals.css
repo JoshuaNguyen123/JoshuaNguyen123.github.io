@@ -1,45 +1,90 @@
-/* Alpine palette: soft chalk, slate type, and one evergreen accent.
-   The landscape, editorial pages, diagrams and activity share these roles.
+/* Hallmark · redesign: full · genre: editorial · theme: Glacier, by request (the owner picked the black-and-white cover) · hero: one photograph, greeting at the foot · nav: one bar, laid over the photograph on the homepage · footer: one line and the photo credit · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · reworded "Selected work" to "In this issue" · 54 names the label, and the page is now set as a magazine issue */
+/* Hallmark · reworded "About" to "A note from Josh" · 54 names the label, and the section is now an editor's note */
+/* Hallmark · reworded "Activity" to "The record" · 54 names the label, and the heading now says what the squares are */
+/* Hallmark · reworded "Contact" to "Write to me." · 54 names the label, and the heading is now the invitation itself */
+/* Hallmark · dropped "Why this site exists" as a homepage heading · it is now the source line under the quote in the writing spread */
+/* Hallmark · dropped hiking-valley.jpg, hiking-goats.jpg · the owner asked for different photographs */
+/* Hallmark · dropped ladybug-simulator.webp from the homepage · it moved to the Ladybug case study with the sample lesson */
+/* Glacier palette: black and white, set like a printed nature magazine. Warm
+   paper for reading pages, near-black for the cover and the dark bands, and
+   no accent hue: links are ink with a rule under them.
+   The cover, editorial pages, diagrams and activity share these roles.
    Activity identity and intensity remain independently encoded.
    Page layout lives in one CSS module, components/site/frame.module.css, that
    the homepage and every subpage share; this file holds tokens, shared chrome,
    and the global classes that components and rendered markdown use. */
 :root {
-  --ink: #192c32;
-  --body: #3e5054;
-  --muted: #526460;
-  --faint: #5c6d67;
-  --paper: #f7f8f5;
-  --panel: #edf1ed;
-  --line: #dbe2dc;
-  --hair: #e3e8e2;
-  --accent: #315e55;
-  --accent-hover: #234a43;
-  /* Also used by the full dashboard's Build Index in lib/activity/palette.ts. */
-  --level-0: #e5ece7;
-  --level-1: #bfcec6;
-  --level-2: #94ac9e;
-  --level-3: #6b8a79;
-  --level-4: #446a58;
-  --level-5: #234b3b;
+  --ink: #161514;
+  --body: #3a3936;
+  --muted: #5c5a56;
+  --faint: #676560;
+  --paper: #f3f2ee;
+  --panel: #e9e7e1;
+  --line: #d6d3cc;
+  --hair: #dfddd6;
+  --accent: #161514;
+  --accent-hover: #4a4844;
+  /* The record is always shown on a dark band, so its six steps run from a
+     quiet square to the lightest for the busiest day. Also used by the full
+     dashboard's Build Index in lib/activity/palette.ts. */
+  --level-0: #242322;
+  --level-1: #3b3a38;
+  --level-2: #575552;
+  --level-3: #7c7a76;
+  --level-4: #aba8a2;
+  --level-5: #f3f2ee;
   /* Image foregrounds stay independent of the page's paper surface. */
-  --on-image: #f7f8f5;
-  --on-image-muted: rgb(247 248 245 / .88);
-  --on-image-soft: rgb(247 248 245 / .72);
-  --on-image-rule: rgb(247 248 245 / .6);
-  --landscape-base: #10292c;
-  /* Night: the dark bands (homepage activity and contact, and every page's
-     footer). The .night scope below points the ordinary roles at these. */
-  --night-ink: #f7f8f5;
-  --night-body: #dfe7e2;
-  --night-muted: #c3d0ca;
-  --night-line: #44615f;
-  --night-input: #8fa39b;
+  --on-image: #f3f2ee;
+  --on-image-muted: rgb(243 242 238 / .88);
+  --on-image-soft: rgb(243 242 238 / .72);
+  --landscape-base: #0f0f0e;
+  /* Night: the dark bands (most of the homepage, the header and body of every
+     subpage, and the footer). The .night scope below points the ordinary roles
+     at these. */
+  --night-ink: #f3f2ee;
+  --night-body: #d9d7d1;
+  --night-muted: #b3b0a9;
+  --night-line: #3a3936;
+  --night-input: #8a8781;
   --night-error: #f3b9ad;
   --night-success: #b9dcae;
-  --landscape-side-shade: linear-gradient(90deg, rgb(16 41 44 / .3), rgb(16 41 44 / .08) 65%, transparent);
-  --landscape-shade: var(--landscape-side-shade), linear-gradient(180deg, rgb(16 41 44 / .4) 0%, rgb(16 41 44 / .1) 25%, rgb(16 41 44 / .5) 55%, rgb(16 41 44 / .8) 100%);
-  --landscape-shade-mobile: var(--landscape-side-shade), linear-gradient(180deg, rgb(16 41 44 / .4) 0%, rgb(16 41 44 / .1) 25%, rgb(16 41 44 / .66) 55%, rgb(16 41 44 / .8) 100%);
+  /* The opening photograph: a little shade at the top for the header, more at
+     the foot for the greeting, clear in between. */
+  --cover-shade: linear-gradient(180deg, rgb(10 10 9 / .46) 0%, rgb(10 10 9 / 0) 24%, rgb(10 10 9 / 0) 50%, rgb(10 10 9 / .8) 100%);
+  /* A subpage's photograph is a shorter band with the title across its middle,
+     so the shade never clears and ends on the page's own night. */
+  --plate-shade: linear-gradient(180deg, rgb(10 10 9 / .56) 0%, rgb(10 10 9 / .22) 26%, rgb(10 10 9 / .5) 62%, rgb(15 15 14 / 1) 100%);
+  --night-ink-16: rgb(243 242 238 / .2);
+  --night-ink-26: rgb(243 242 238 / .34);
+  /* The homepage's record strip and picture frames use the same six steps. */
+  --night-level-0: var(--level-0);
+  --night-level-1: var(--level-1);
+  --night-level-2: var(--level-2);
+  --night-level-3: var(--level-3);
+  --night-level-4: var(--level-4);
+  --night-level-5: var(--level-5);
+  /* The edit-review figure is a picture of the desktop app, so it keeps the
+     app's own colours rather than this site's roles. */
+  --review-sheet: #fdfcf9;
+  --review-edge: #d8d7cf;
+  --review-ink: #252622;
+  --review-bar: #f4f3ee;
+  --review-bar-edge: #dbdad2;
+  --review-meta: #585a50;
+  --review-rule: #e5e4dc;
+  --review-title: #242520;
+  --review-mark: #77786c;
+  --review-added-rule: #387449;
+  --review-removed: #aa392c;
+  --review-added-fill: #e6f0e6;
+  --review-added: #235c39;
+  --review-button: #f6f5ef;
+  --review-button-edge: #d4d4cb;
+  --review-button-ink: #33362e;
+  --review-button-hover: #e9e9df;
+  --review-button-hover-edge: #a9ad9e;
+  --review-focus: #376340;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -54,34 +99,36 @@
   --studio-title: 22px;
   --studio-display: 34px;
   --gutter: 20px;
-  --container: 1200px;
+  --container: 1248px;
   --label-column: clamp(150px, 20vw, 260px);
   --gutter-centered: max(var(--gutter), calc((100% - var(--container)) / 2));
   --measure: 660px;
 
   /* Secondary colours. Keep the six --level-* ramp values above as literal
      hex: tests/palette.test.mjs checks their contrast and dashboard agreement. */
-  --rule: #b6c3ba;          /* quiet underline under secondary links */
+  --rule: #b9b6ae;          /* quiet underline under secondary links */
   --paper-bright: #ffffff;  /* writing sheet, text on ink */
-  --input-line: #7c8f83;
-  --placeholder: #606f68;
-  --ink-16: rgba(25, 44, 50, .16);
-  --ink-26: rgba(25, 44, 50, .26);
+  --input-line: #86837d;
+  --placeholder: #66635f;
+  --ink-16: rgba(22, 21, 20, .16);
+  --ink-26: rgba(22, 21, 20, .26);
   --error: #8a2f1f;
   --success: #3f6135;
   --warn: #8a6520;
   --warn-line: #c8a86a;
-  --live: #4a7a5c;
-  /* Okabe-Ito tool marks; shape carries identity, hue only reinforces it. */
-  --mark-index: #56b4e9;
-  --mark-github: #009e73;
-  --mark-codex: #0072b2;
-  --mark-cursor: #cc79a7;
-  --mark-claude: #d55e00;
-  --chart-github: #315e50;
-  --chart-codex: #3f7294;
-  --chart-cursor: #936684;
-  --chart-claude: #a86735;
+  --live: #aba8a2;
+  /* Tool marks and monthly bars, toned like a print rather than coloured:
+     shape carries identity, and the faint tone only reinforces it. Each is the
+     fifth step of that tool's ramp in lib/activity/palette.ts. */
+  --mark-index: #aba8a2;
+  --mark-github: #9ab3a3;
+  --mark-codex: #9aaabc;
+  --mark-cursor: #b49eb1;
+  --mark-claude: #bca597;
+  --chart-github: var(--mark-github);
+  --chart-codex: var(--mark-codex);
+  --chart-cursor: var(--mark-cursor);
+  --chart-claude: var(--mark-claude);
 
   /* Type scale. Named by role where one dominates; every size on the site is
      one of these. */
@@ -95,7 +142,6 @@
   --text-xl: 20px;
   --text-body: 17px;      /* project and story copy */
   --text-lede: clamp(17px, 1.8vw, 20px);      /* intros */
-  --text-wordmark: clamp(23px, 3.3vw, 40px);
   --text-h3-sm: 21px;
   --text-h3: 23px;
   --text-h2-sm: 25px;
@@ -108,7 +154,14 @@
   --text-band: clamp(38px, 4.4vw, 60px);
   --text-feature: clamp(27px, 2.7vw, 38px);
   --text-statement: clamp(20px, 1.9vw, 26px);
-  --text-numeral: clamp(60px, 6.8vw, 96px);
+  --text-numeral: clamp(52px, 5.4vw, 76px);
+  /* Cover and magazine furniture. The masthead is sized so the name spans the
+     container: 8.96 is the set width of the name in ems, tracking included. */
+  --text-signature: clamp(46px, 4.5vw, 64px);  /* the handwritten name under the note */
+  --text-coverline: clamp(32px, 4.3vw, 60px);
+  --text-head: clamp(44px, 6vw, 84px);        /* a band's italic heading */
+  --text-story: clamp(30px, 3.2vw, 44px);     /* a story title in the issue */
+  --text-quote: clamp(30px, 4.6vw, 64px);
   --band-space: clamp(72px, 8.4vw, 120px);
   --split-gap: clamp(32px, 5vw, 72px);
   --ease: 180ms ease;
@@ -121,21 +174,27 @@
 * { box-sizing: border-box; }
 html { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
 body {
-  /* next/font defines its variables on body. One grotesk for UI and prose;
-     Plex Mono for data, code, and the short meta lines above titles. */
+  /* next/font defines its variables on body. Libre Bodoni for the masthead,
+     headings and statements; one grotesk for UI and prose; Plex Mono for data
+     and code. */
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni 72", "Bodoni MT", Didot, Georgia, serif;
+  --font-signature: var(--font-delafield), "Snell Roundhand", "Apple Chancery", cursive;
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, Consolas, monospace;
   background: var(--paper);
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-sans);
   isolation: isolate;
   margin: 0;
   max-width: 100%;
+  min-height: 100svh;
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 100%; min-width: 0; }
+main { flex: 1 0 auto; max-width: 100%; min-width: 0; }
 p { margin: 0; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -162,6 +221,7 @@ section[id] { scroll-margin-top: 28px; }
   --line: var(--night-line); --hair: var(--night-line); --rule: var(--night-input); --input-line: var(--night-input);
   --placeholder: var(--night-muted); --accent: var(--night-ink); --accent-hover: var(--night-body);
   --paper: var(--landscape-base); --paper-bright: var(--landscape-base);
+  --ink-16: var(--night-ink-16); --ink-26: var(--night-ink-26);
   --error: var(--night-error); --success: var(--night-success);
   background: var(--landscape-base); color: var(--ink);
 }
@@ -175,8 +235,7 @@ section[id] { scroll-margin-top: 28px; }
 .primary-button:hover { background: var(--body); border-color: var(--body); }
 .quiet-button { background: transparent; border-color: var(--hair); color: var(--ink); }
 .quiet-button:hover { border-color: var(--ink); }
-.primary-button:disabled, .quiet-button:disabled { cursor: default; opacity: .55; }
-.primary-button:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.primary-button:disabled, .quiet-button:disabled { background: transparent; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
 .primary-link {
   align-items: center; border-bottom: 1px solid var(--rule); display: inline-flex;
   font-size: var(--text-base); font-weight: 500; gap: 12px; padding: 0 0 3px;
@@ -193,18 +252,27 @@ section[id] { scroll-margin-top: 28px; }
 }
 .skip-link:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; top: 12px; }
 
-/* ---- Header: name left, the same five text links right, on every page.
-   Links wrap on a phone rather than collapsing into a menu, so navigation is
-   never hidden. A hairline draws under a link on hover and stays under the
-   current page. ---- */
+/* ---- Header: the name set as a masthead on the left, the same five links in
+   small capitals on the right, on every page. Links wrap on a phone rather
+   than collapsing into a menu, so navigation is never hidden. A hairline draws
+   under a link on hover and stays under the current page. The header is a
+   night band; where a page opens on a photograph it lies over the top of it,
+   as it does on the homepage (components/site/SiteHeader.module.css). ---- */
 .site-header {
   align-items: center; display: flex; flex-wrap: wrap; gap: 0 var(--space-5);
-  background: var(--panel); justify-content: space-between; padding: var(--space-4) var(--gutter-centered);
+  background: var(--paper); justify-content: space-between; padding: var(--space-4) var(--gutter-centered);
 }
-.wordmark { align-items: center; display: inline-flex; font-size: var(--text-base); font-weight: 600; letter-spacing: -.01em; min-height: 44px; }
+.site-header:has(+ main > .page-plate) {
+  --ink: var(--on-image); --muted: var(--on-image-muted);
+  background: none; color: var(--on-image); left: 0; position: absolute; right: 0; top: 0; z-index: 2;
+}
+.wordmark {
+  align-items: center; display: inline-flex; font-family: var(--font-display); font-size: var(--text-h3);
+  letter-spacing: .05em; min-height: 44px; text-transform: uppercase;
+}
 .site-header > nav {
-  color: var(--muted); display: flex; flex-wrap: wrap; font-size: var(--studio-meta);
-  gap: 0 clamp(var(--space-3), 4vw, var(--space-4));
+  color: var(--muted); display: flex; flex-wrap: wrap; font-size: var(--text-ui); font-weight: 500;
+  gap: 0 clamp(var(--space-3), 3vw, var(--space-5));
 }
 .site-header > nav a { align-items: center; display: inline-flex; min-height: 44px; position: relative; }
 .site-header > nav a::after {
@@ -227,6 +295,7 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 .site-footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .site-footer-links a { align-items: center; display: inline-flex; min-height: 44px; }
 .site-footer-links a:hover, .site-footer-links a:focus-visible { color: var(--ink); }
+.site-footer-credit { flex-basis: 100%; font-size: var(--text-xs); line-height: 1.5; margin-top: var(--space-3); }
 
 /* ---- Project tile: ProjectTile renders a diagram, or a typographic card until one exists ---- */
 .project-tile {
@@ -248,7 +317,7 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
    line of meta), so a single entry never leaves an empty column. ---- */
 .writing-list { border-bottom: 1px solid var(--line); min-width: 0; }
 .writing-list > a { border-top: 1px solid var(--line); display: block; padding: 22px 0 26px; }
-.writing-list h3 { font-size: var(--text-h2-sm); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 var(--space-2); }
+.writing-list h3 { font-family: var(--font-display); font-size: var(--text-feature); font-weight: 400; letter-spacing: -.01em; line-height: 1.15; margin: 0 0 var(--space-2); }
 .writing-list > a:hover h3, .writing-list > a:focus-visible h3 { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
 .writing-list p { color: var(--body); font-size: var(--studio-body); line-height: 1.6; max-width: 62ch; }
 .writing-meta { color: var(--muted); display: block; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.5; margin-top: 12px; }
@@ -258,15 +327,16 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 .article-body > :first-child { margin-top: 0; }
 .article-body p { margin: 1.1em 0; }
 .article-body h2, .article-body h3, .article-body h4 { color: var(--ink); font-weight: 500; }
-.article-body h2 { font-size: var(--text-h2-sm); letter-spacing: -.015em; line-height: 1.25; margin: 1.9em 0 .5em; }
-.article-body h3 { font-size: var(--text-h3-sm); margin: 1.6em 0 .4em; }
+.article-body h2, .article-body h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.article-body h2 { font-size: var(--text-feature); line-height: 1.15; margin: 1.5em 0 .4em; }
+.article-body h3 { font-size: var(--text-h2-sm); line-height: 1.2; margin: 1.6em 0 .4em; }
 .article-body h4 { font-size: var(--text-lg); margin: 1.4em 0 .3em; }
 .article-body a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .article-body a:hover { color: var(--accent-hover); }
 .article-body strong { color: var(--ink); font-weight: 600; }
 .article-body blockquote { border-left: 2px solid var(--line); color: var(--ink); font-size: var(--text-xl); line-height: 1.55; margin: 1.8em 0; padding-left: var(--space-4); }
 .article-body pre { background: var(--panel); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; overflow-x: auto; padding: var(--space-4); }
-.article-body :not(pre) > code { background: var(--panel); font-family: var(--font-mono); font-size: .85em; padding: 1px 4px; }
+.article-body :not(pre) > code { background: var(--panel); font-family: var(--font-mono); font-size: .85em; padding: 1px var(--space-1); }
 .article-body img { height: auto; max-width: 100%; }
 .article-body hr { border: 0; border-top: 1px solid var(--line); margin: 2.6em 0; }
 .article-body ul, .article-body ol { margin: 1.1em 0; padding-left: 1.4em; }
@@ -304,10 +374,10 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 }
 .summary-metric, .activity-definition-summary article { border-top: 1px solid var(--line); padding-top: var(--space-2); }
 .summary-metric strong, .activity-definition-summary strong {
-  display: block; font-size: var(--text-stat-sm); font-variant-numeric: tabular-nums; font-weight: 400; letter-spacing: -.03em;
+  display: block; font-family: var(--font-display); font-size: var(--text-stat-sm); font-variant-numeric: tabular-nums; font-weight: 400; letter-spacing: -.01em; line-height: 1.1;
 }
 .summary-metric span, .activity-definition-summary span { color: var(--muted); display: block; font-size: var(--text-sm); line-height: 1.45; margin-top: 6px; }
-.summary-metric small, .activity-definition-summary small { color: var(--faint); display: block; font-size: var(--text-xs); line-height: 1.45; margin-top: 4px; }
+.summary-metric small, .activity-definition-summary small { color: var(--faint); display: block; font-size: var(--text-xs); line-height: 1.45; margin-top: var(--space-1); }
 
 .activity-workspace { max-width: 100%; min-width: 0; }
 .activity-view-selector { border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-bottom: var(--space-4); }
@@ -365,7 +435,7 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
 }
 .month-row span, .weekday-labels span { color: var(--faint); font-family: var(--font-mono); font-size: var(--text-xs); }
 .month-row span { overflow: visible; white-space: nowrap; }
-.heatmap-body { display: flex; gap: 8px; min-width: 0; }
+.heatmap-body { display: flex; gap: var(--space-2); min-width: 0; }
 .weekday-labels { display: grid; flex: 0 0 32px; gap: 3px; grid-template-rows: repeat(7, 1fr); }
 .weekday-labels span { align-items: center; display: flex; }
 .week-grid { display: grid; flex: 1; gap: 3px; grid-template-columns: repeat(var(--week-count), minmax(0, 1fr)); min-width: 0; }
@@ -376,13 +446,14 @@ main:has(> .night:last-child) + .site-footer .site-footer-inner { border-top: 1p
   padding: 0; width: 100%;
 }
 .daily-calendar--month .heatmap-cell { display: grid; max-height: none; place-items: center; }
-.heatmap-day-number { background: var(--paper-bright); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.2; padding: 2px 4px; }
-button.heatmap-cell { cursor: pointer; transition: box-shadow .12s ease, transform .12s ease; }
+.heatmap-day-number { background: var(--paper-bright); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.2; padding: 2px var(--space-1); }
+button.heatmap-cell { cursor: pointer; transition: transform .12s ease; }
 /* The ring follows the selected date across every grid, including days a tool
    has no coverage for, so the comparison never loses one column. */
-button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-selected {
-  box-shadow: inset 0 0 0 1px var(--ink-16), 0 0 0 2px var(--ink); outline: 0; transform: scale(1.18); z-index: 1;
+button.heatmap-cell:hover, .heatmap-cell.is-selected {
+  box-shadow: inset 0 0 0 1px var(--ink-16), 0 0 0 2px var(--ink); transform: scale(1.18); z-index: 1;
 }
+button.heatmap-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; transform: scale(1.18); z-index: 1; }
 .heatmap-cell--outside { background: transparent; box-shadow: none; }
 /* No source coverage is marked by PATTERN, not hue, so it survives any kind of
    colour blindness and never reads as a genuine zero. */
@@ -410,7 +481,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
   background: var(--level-1);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--level-5) 58%, transparent);
 }
-.activity-legend span:first-child { margin-right: 4px; }
+.activity-legend span:first-child { margin-right: var(--space-1); }
 .calendar-help { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; margin-top: var(--space-2); }
 
 /* ---- Day detail: a plain bordered panel anchored to the square you pressed ---- */
@@ -424,16 +495,16 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 }
 .day-detail-close:hover, .day-detail-close:focus-visible { opacity: 1; }
 .detail-kicker { color: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs); }
-.day-detail h3 { font-size: var(--text-body); font-weight: 500; margin: 8px 30px 10px 0; }
-.activity-level { align-items: center; color: var(--muted); display: flex; font-size: var(--text-sm); gap: 8px; margin-bottom: 14px; }
+.day-detail h3 { font-size: var(--text-body); font-weight: 500; margin: var(--space-2) 30px 10px 0; }
+.activity-level { align-items: center; color: var(--muted); display: flex; font-size: var(--text-sm); gap: var(--space-2); margin-bottom: 14px; }
 .activity-level span { background: var(--level-0); border-radius: 2px; flex: 0 0 auto; height: 11px; width: 11px; }
 .activity-level--1 span { background: var(--level-1); } .activity-level--2 span { background: var(--level-2); }
 .activity-level--3 span { background: var(--level-3); } .activity-level--4 span { background: var(--level-4); }
 .activity-level--5 span { background: var(--level-5); }
 .day-detail dl { display: grid; margin: 0; }
-.day-detail dl > div { align-items: baseline; display: flex; gap: 14px; justify-content: space-between; padding: 8px 0; }
+.day-detail dl > div { align-items: baseline; display: flex; gap: 14px; justify-content: space-between; padding: var(--space-2) 0; }
 .day-detail dl > div + div { border-top: 1px solid var(--line); }
-.day-detail dt { align-items: center; color: var(--muted); display: flex; flex: 0 0 auto; font-size: var(--text-sm); gap: 8px; }
+.day-detail dt { align-items: center; color: var(--muted); display: flex; flex: 0 0 auto; font-size: var(--text-sm); gap: var(--space-2); }
 .day-detail dd { font-size: var(--text-sm); margin: 0; text-align: right; }
 .day-detail small { color: var(--faint); display: block; font-size: var(--text-xs); margin-top: 3px; }
 .detail-note { border-top: 1px solid var(--line); color: var(--faint); font-size: var(--text-xs); line-height: 1.55; margin: 12px 0 0; padding-top: 10px; }
@@ -496,7 +567,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 .source-coverage thead th { color: var(--muted); }
 .source-coverage tbody th { font-weight: 500; }
 .source-coverage td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.source-coverage th small { color: var(--muted); display: block; font-size: var(--text-xs); font-weight: 400; margin-top: 4px; }
+.source-coverage th small { color: var(--muted); display: block; font-size: var(--text-xs); font-weight: 400; margin-top: var(--space-1); }
 
 .activity-more { align-items: baseline; display: flex; flex-wrap: wrap; font-size: var(--text-sm); gap: var(--space-2) var(--space-5); justify-content: space-between; }
 .activity-more p { color: var(--muted); line-height: 1.6; max-width: 62ch; }
@@ -525,21 +596,21 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 .metric-retirement-note { border-left: 2px solid var(--line); color: var(--body); font-size: var(--text-sm); line-height: 1.65; max-width: 62ch; padding-left: var(--space-3); }
 
 /* ---- Contact ---- */
-.contact-form { min-width: 0; padding-top: 4px; }
+.contact-form { min-width: 0; padding-top: var(--space-1); }
 .contact-fields { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
 .contact-form label { display: block; }
 .contact-form > label { margin-top: 26px; }
 .contact-form label span { color: var(--muted); display: block; font-size: var(--text-sm); font-weight: 500; }
 .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
   background: transparent; border: 0; border-bottom: 1px solid var(--input-line); color: var(--ink);
-  font-size: var(--text-body); padding: 8px 0 10px; width: 100%;
+  font-size: var(--text-body); padding: var(--space-2) 0 10px; width: 100%;
 }
 .contact-form textarea { resize: vertical; }
 /* Underline fields: focus thickens the rule to 2px instead of drawing a box. */
 .contact-form input:focus-visible, .contact-form textarea:focus-visible { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); outline: 0; }
 .contact-honeypot { display: none; }
 .contact-form .h-captcha { margin: 26px 0 0; }
-.contact-submit { align-items: center; display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; }
+.contact-submit { align-items: center; display: flex; flex-wrap: wrap; gap: 20px; margin-top: var(--space-4); }
 .contact-submit p { color: var(--body); font-size: var(--text-md); margin: 0; }
 .contact-submit p.is-error { color: var(--error); }
 
@@ -547,13 +618,13 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 .admin-line-title, .admin-sheet-preview h1 { font-size: var(--text-display); font-weight: 400; letter-spacing: -.022em; }
 .admin-shell { margin: 0 auto; max-width: 1280px; min-height: 100vh; padding: 0 var(--gutter) 80px; }
 .admin-masthead { align-items: baseline; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 34px 0 22px; }
-.admin-masthead > a { border-bottom: 1px solid var(--rule); display: inline-block; font-size: var(--text-wordmark); font-weight: 500; padding-bottom: 2px; }
+.admin-masthead > a { border-bottom: 1px solid transparent; display: inline-block; font-family: var(--font-display); font-size: var(--text-h3); letter-spacing: .05em; padding-bottom: 2px; text-transform: uppercase; }
 .admin-masthead > a:hover, .admin-masthead > a:focus-visible { border-color: var(--ink); }
 .admin-masthead > span { color: var(--muted); font-size: var(--text-sm); }
-.admin-auth { margin: clamp(64px, 10vw, 140px) auto; max-width: 640px; }
-.admin-auth h1 { font-size: var(--text-display-lg); font-weight: 400; letter-spacing: -.025em; margin: 18px 0; }
+.admin-auth { margin: clamp(var(--space-7), 10vw, 140px) auto; max-width: 640px; }
+.admin-auth h1 { font-family: var(--font-display); font-size: var(--text-display-lg); font-weight: 400; letter-spacing: -.02em; line-height: 1.08; margin: 18px 0; }
 .admin-auth > p { color: var(--body); font-size: var(--text-lede); line-height: 1.65; margin-bottom: 30px; }
-.admin-auth code { background: var(--hair); font-family: var(--font-mono); font-size: .8em; padding: 2px 4px; }
+.admin-auth code { background: var(--hair); font-family: var(--font-mono); font-size: .8em; padding: 2px var(--space-1); }
 .admin-editor { padding-top: 34px; }
 .admin-layout { display: grid; gap: 56px; grid-template-columns: 236px minmax(0, 1fr); }
 
@@ -569,11 +640,11 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
   padding: 11px 0; text-align: left; width: 100%;
 }
 .admin-post-item:hover .admin-post-item-title, .admin-post-item:focus-visible .admin-post-item-title { color: var(--ink); }
-.admin-post-item.is-active { border-left: 2px solid var(--ink); margin-left: -10px; padding-left: 8px; }
+.admin-post-item.is-active { border-left: 2px solid var(--ink); margin-left: -10px; padding-left: var(--space-2); }
 .admin-post-item-title { color: var(--body); display: block; font-size: var(--text-base); line-height: 1.35; }
 .admin-post-item.is-active .admin-post-item-title { color: var(--ink); font-weight: 500; }
 .admin-post-item-meta { color: var(--faint); display: block; font-size: var(--text-2xs); margin-top: 3px; }
-.admin-sidebar-foot { border-top: 1px solid var(--hair); margin-top: 32px; padding-top: 16px; }
+.admin-sidebar-foot { border-top: 1px solid var(--hair); margin-top: var(--space-5); padding-top: var(--space-3); }
 
 .admin-quiet-link {
   background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--muted); cursor: pointer;
@@ -585,7 +656,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 .admin-state-actions { display: flex; gap: 18px; margin-left: auto; }
 .admin-badge {
   border: 1px solid var(--line); color: var(--muted);
-  font-size: var(--text-2xs); font-weight: 550; letter-spacing: .07em; padding: 4px 9px; text-transform: uppercase;
+  font-size: var(--text-xs); font-weight: 550; padding: var(--space-1) 9px;
 }
 .admin-badge.is-draft { border-color: var(--warn-line); color: var(--warn); }
 .admin-badge.is-live { background: var(--ink); border-color: var(--ink); color: var(--paper-bright); }
@@ -593,7 +664,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 
 /* The writing surface deliberately reuses the published article's typography so
    that editing reads as typing onto the page rather than filling in a form. */
-.admin-sheet { background: var(--paper-bright); border: 1px solid var(--hair); padding: clamp(32px, 4vw, 64px) clamp(24px, 4vw, 60px) 72px; }
+.admin-sheet { background: var(--paper-bright); border: 1px solid var(--hair); padding: clamp(var(--space-5), 4vw, var(--space-7)) clamp(var(--space-4), 4vw, 60px) 72px; }
 .admin-sheet-write, .admin-sheet-preview { margin: 0 auto; max-width: 660px; }
 .admin-line {
   background: none; border: 0; color: var(--ink); display: block; padding: 0;
@@ -603,14 +674,14 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 .admin-line::placeholder { color: var(--placeholder); }
 .admin-line-tags {
   color: var(--faint); font-size: var(--text-xs); font-weight: 550;
-  letter-spacing: .09em; margin-bottom: 18px; text-transform: uppercase;
+  margin-bottom: 18px;
 }
 .admin-line-title { line-height: 1.14; margin-bottom: 20px; overflow: hidden; }
 .admin-line-standfirst {
   color: var(--body); font-size: var(--text-lede);
   line-height: 1.64; margin-bottom: 20px; overflow: hidden;
 }
-.admin-sheet-byline { border-bottom: 1px solid var(--hair); margin-bottom: 40px; padding-bottom: 24px; }
+.admin-sheet-byline { border-bottom: 1px solid var(--hair); margin-bottom: 40px; padding-bottom: var(--space-4); }
 .admin-line-date {
   color: var(--muted); font-size: var(--text-sm); width: auto;
 }
@@ -619,18 +690,18 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
 }
 .admin-sheet-preview h1 { line-height: 1.14; margin: 18px 0 20px; }
 .admin-sheet-standfirst { color: var(--body); font-size: var(--text-lede); line-height: 1.64; margin-bottom: 20px; }
-.admin-preview-frame { background: none; border: 0; margin-top: 8px; min-height: 460px; width: 100%; }
+.admin-preview-frame { background: none; border: 0; margin-top: var(--space-2); min-height: 460px; width: 100%; }
 
-.admin-issues { border-left: 2px solid var(--warn-line); margin-top: 26px; padding: 2px 0 2px 16px; }
-.admin-issues ul { color: var(--body); font-size: var(--text-sm); line-height: 1.7; margin: 8px 0 0; padding-left: 18px; }
+.admin-issues { border-left: 2px solid var(--warn-line); margin-top: 26px; padding: 2px 0 2px var(--space-3); }
+.admin-issues ul { color: var(--body); font-size: var(--text-sm); line-height: 1.7; margin: var(--space-2) 0 0; padding-left: 18px; }
 
-.admin-settings { border-bottom: 1px solid var(--hair); border-top: 1px solid var(--hair); margin-top: 26px; padding: 16px 0; }
+.admin-settings { border-bottom: 1px solid var(--hair); border-top: 1px solid var(--hair); margin-top: 26px; padding: var(--space-3) 0; }
 .admin-settings summary { color: var(--muted); cursor: pointer; font-size: var(--text-sm); }
 .admin-settings label { display: block; margin-top: 18px; }
 .admin-settings input { background: var(--paper-bright); border: 1px solid var(--hair); border-radius: 0; color: var(--ink); font: inherit; padding: 10px 12px; width: 100%; }
 .admin-settings input:focus-visible { border-color: var(--ink); outline: 0; }
 .admin-settings input:disabled { background: var(--panel); color: var(--muted); }
-.admin-field-label { color: var(--muted); display: flex; font-size: var(--text-sm); gap: 10px; justify-content: space-between; margin-bottom: 8px; }
+.admin-field-label { color: var(--muted); display: flex; font-size: var(--text-sm); gap: 10px; justify-content: space-between; margin-bottom: var(--space-2); }
 .admin-field-label small, .admin-field-note { color: var(--faint); font-size: var(--text-xs); }
 .admin-field-note { display: block; margin-top: 6px; }
 
@@ -655,7 +726,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
   .heatmap-body { gap: 0; }
   .day-detail { left: 50%; width: min(292px, 100%); }
   .admin-masthead { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .admin-layout { gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  .admin-layout { gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
   .admin-sidebar { position: static; }
   .admin-sheet { padding: 28px 20px 56px; }
   .admin-actions { align-items: stretch; flex-direction: column; }
@@ -672,7 +743,7 @@ button.heatmap-cell:hover, button.heatmap-cell:focus-visible, .heatmap-cell.is-s
   .site-header { gap: 0; padding-bottom: var(--space-3); padding-top: var(--space-3); }
 }
 /* All five links stay on one row down to the narrowest phones. */
-@media (max-width: 380px) { .site-header > nav { font-size: var(--text-md); gap: 0 12px; } }
+@media (max-width: 380px) { .site-header > nav { font-size: var(--text-sm); gap: 0 var(--space-2); } }
 @media (min-width: 768px) { :root { --gutter: 48px; } }
 @media (min-width: 960px) { :root { --studio-display: 56px; } }
 @media (min-width: 1200px) { :root { --gutter: 64px; } }

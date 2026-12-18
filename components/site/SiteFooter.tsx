@@ -1,6 +1,7 @@
+import { photoCredit } from "@/content/plates";
 import { githubUrl, linkedInUrl, navLinks, resumeUrl, siteName } from "@/content/site";
 
-/** The footer repeats the header's links, then the places to find me elsewhere. */
+/** The footer repeats the header's links, then the places to find me elsewhere, then the photo credit. */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -12,6 +13,7 @@ export function SiteFooter() {
           {linkedInUrl ? <a href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn</a> : null}
           {resumeUrl ? <a href={resumeUrl} target="_blank" rel="noreferrer">Resume</a> : null}
         </nav>
+        <p className="site-footer-credit">Photographs: {photoCredit} Public domain.</p>
       </div>
     </footer>
   );

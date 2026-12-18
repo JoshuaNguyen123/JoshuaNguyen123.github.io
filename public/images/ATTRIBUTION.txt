@@ -5,3 +5,8 @@ https://creativecommons.org/licenses/by/4.0/
 SVG extracted unchanged from the official pattern source. Any future display recoloring, scaling, cropping or opacity adjustments should be identified as adaptations. Preserve attribution in implementation.
 
 Display adaptation: rendered as a cropped corner background at reduced opacity (2.5 to 3.5 percent). SVG paths remain unchanged.
+
+Glacier photographs (glacier-*.jpg) by Ansel Adams, from "Ansel Adams Photographs of National Parks and Monuments", 1941 to 1942, taken for the National Park Service in Glacier National Park, Montana.
+Source: U.S. National Archives and Records Administration, Records of the National Park Service, series 79-AA-E, by way of Wikimedia Commons.
+License: public domain. The photographs were made as work for the United States government.
+Display adaptation: resized, cropped by the page layout, and darkened where text is set over them. The pairing of a photograph with a project is editorial; none of them depicts the project.

@@ -1,5 +1,5 @@
 // Renders public/og-personal.jpg, the 1200x630 card that link previews show.
-// Reuses the exported homepage's split hero, mountain photograph, and type.
+// Reuses the exported homepage's opening screen: name, photograph, and type.
 // Usage: npm run build, then npm run og:render. The image is committed.
 // Needs Playwright with Chromium, which is not a project dependency:
 //   npm install --no-save playwright && npx playwright install chromium
@@ -33,28 +33,22 @@ try {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: "networkidle" });
 
-  // Keep the exact homepage photograph, typefaces and headline. A social
-  // thumbnail has room for the opening sentence of the introduction.
+  // The card is the opening screen with the name set larger: a thumbnail has
+  // room for the name, the photograph, and the two lines of the greeting.
   await page.evaluate(async () => {
     const intro = document.querySelector("[data-hero-copy] p");
     const photo = document.querySelector("#top img");
-    if (!intro?.textContent?.trim() || !photo) throw new Error("The homepage hero is missing its introduction or photograph");
-    const sentences = new Intl.Segmenter("en", { granularity: "sentence" }).segment(intro.textContent.trim());
-    intro.textContent = sentences[Symbol.iterator]().next().value.segment.trim();
+    if (!intro?.textContent?.trim() || !photo) throw new Error("The homepage cover is missing its introduction or photograph");
     await photo.decode();
   });
   await page.addStyleTag({ content: `
     html, body { overflow: hidden; }
-    .site-header { height: 96px; padding: 0 56px; }
-    .site-header .wordmark { font-size: 28px; }
-    .site-header nav, .site-footer, [data-hero-copy] a, #top ~ * { display: none; }
-    #top {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
-      height: 480px; margin: 0 56px;
-    }
-    #top [data-hero-copy] { padding: 0 30px 0 0; }
-    #top h1 { font-size: 88px; margin-bottom: 28px; }
-    #top p { font-size: 36px; line-height: 1.2; max-width: 19ch; }
+    .site-header nav, .site-footer, #top ~ *, [data-hero-copy] a, [data-hero-copy] ~ *, [data-hero-copy] p span + span { display: none; }
+    .site-header { padding-top: 36px; }
+    .site-header .wordmark { font-size: 40px; }
+    #top { height: ${HEIGHT}px; min-height: 0; }
+    #top > div:last-child { padding-bottom: 60px; padding-top: 0; }
+    #top h1, [data-hero-copy] p span { font-size: 72px; }
   ` });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: OUTPUT, type: "jpeg", quality: 88 });

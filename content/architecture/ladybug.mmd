@@ -1,44 +1,37 @@
 flowchart TB
   accTitle: Ladybug architecture
-  accDescr: One React PWA with a simulator mode, which runs both phones side by side with browser-local state and no account, and a connected mode installed on two phones. Connected writes queue offline, then go through Supabase RPCs, the only write path, into Postgres guarded by row-level security; photos are redrawn in the browser and stored privately. Realtime sends a hint back and Edge Functions deliver push notifications. Shared product rules keep the PWA and the earlier SwiftUI and Firebase app consistent. Self-hosted CI checks migrations, a three-account journey, and WebKit and Chromium runs.
+  accDescr: A high-level view of the two-person app. Ladybug is one web app that runs two ways. The simulator shows both phones side by side in a browser with no accounts. The connected app is installed on each person's phone and keeps working offline. When it is online, every change goes through a small set of write rules, the only way data changes, into a private database that only the two of them can read. Photos go to private storage, and the cloud sends live updates and notifications back to both phones, so each person sees what the other just posted.
 
-  subgraph pwa["REACT PWA · ONE CODEBASE"]
-    sim["`**Simulator mode**
-    two phones, no account`"]
-    app["`**Connected mode**
-    installed on two phones`"]
-    queue["`**Offline queue**
-    IndexedDB`"]
+  subgraph app["LADYBUG · ONE WEB APP, TWO WAYS TO RUN IT"]
+    sim["`**Simulator**
+    both phones side by side, no accounts`"]
+    phones["`**Connected app**
+    on each person's phone, works offline`"]
   end
 
-  subgraph supa["SUPABASE"]
-    db[("`**Postgres**
-    RLS + RPCs, Realtime`")]
-    storage[("`**Private storage**
-    redrawn JPEGs`")]
-    fns["`**Edge Functions**
-    push, support, places`"]
+  subgraph cloud["THE CLOUD · PRIVATE TO TWO PEOPLE"]
+    rules["`**Write rules**
+    the only way data changes`"]
+    db[("`**Private database**
+    only the two of you can read it`")]
+    photos[("`**Photo storage**
+    private, never public links`")]
+    notify["`**Updates and notifications**
+    sent back to both phones`"]
   end
 
-  rules["`**Shared rules**
-  shared/domain`"]
-  ios["`**SwiftUI app**
-  Firebase · earlier host`"]
-  ci["`**Self-hosted CI**
-  migrations, 3 accounts, e2e`"]
+  shared["`**Shared product rules**
+  one definition for both ways`"]
 
-  app ==> queue
-  queue ==>|RPC: only write path| db
-  app -->|photos| storage
-  db -.->|realtime hint| app
-  db --> fns
-  rules -.-> sim
-  rules -.-> ios
-  ci -.-> db
-  ci -.-> app
+  shared -.-> sim
+  shared -.-> phones
+  phones ==>|every change| rules
+  rules ==> db
+  phones -->|photos| photos
+  db --> notify
 
-  classDef key fill:#e6eee9,stroke:#315e55,stroke-width:2.5px,color:#192c32
-  classDef ext fill:#f7f8f5,stroke:#7c8f83,color:#192c32
-  classDef side fill:#f7f8f5,stroke:#b6c3ba,stroke-dasharray:6 4,color:#526460
-  class db key
-  class ios,ci side
+  classDef key fill:#f3f2ee,stroke:#f3f2ee,stroke-width:1px,color:#161514
+  classDef ext fill:#0f0f0e,stroke:#7c7a76,color:#f3f2ee
+  classDef side fill:#0f0f0e,stroke:#575552,stroke-dasharray:6 4,color:#b3b0a9
+  class rules key
+  class shared side

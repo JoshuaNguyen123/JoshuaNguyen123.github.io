@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { EditReviewFigure } from "@/components/work/EditReviewFigure";
 import caseStyles from "./research.module.css";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
+import { ProjectEvidence } from "@/components/work/ProjectEvidence";
 import { ScrollSections } from "@/components/site/ScrollSections";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
@@ -83,12 +84,46 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       </figure>
     </section>
   ) : null;
+  const screenGroups = (after: boolean) =>
+    (project.screens ?? []).filter((group) => Boolean(group.after) === after).map((group) => {
+      const single = group.shots.length === 1;
+      const figure = (
+        <figure className={styles.figure}>
+          <div className={single ? undefined : styles.shots}>
+            {group.shots.map((shot) => (
+              <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" aria-label="Open this capture at full size (new tab)">
+                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={single ? "(max-width: 760px) 90vw, 75vw" : "(max-width: 760px) 45vw, 340px"} />
+              </a>
+            ))}
+          </div>
+          <figcaption>{group.caption}. Open {single ? "the image" : "either image"} to see it at full size.</figcaption>
+        </figure>
+      );
+      return single ? (
+        <section key={group.heading} className={`${styles.section} ${styles.wide}`} data-section={group.heading}>
+          <h2 className={styles.label} data-section-label>{group.heading}</h2>
+          <p className={styles.prose}>{group.prose}</p>
+          {figure}
+        </section>
+      ) : (
+        <section key={group.heading} className={styles.section} data-section={group.heading}>
+          <h2 className={styles.label} data-section-label>{group.heading}</h2>
+          <div className={styles.content}>
+            <p className={styles.prose}>{group.prose}</p>
+            {figure}
+          </div>
+        </section>
+      );
+    });
+  // Two projects have a product capture of their own to show.
+  const evidence = project.slug === "ladybug" || project.slug === "personal-ai-digest" ? project.slug : null;
+  const evidenceHeading = evidence === "ladybug" ? "Inside the app" : "A sample lesson";
   const architectureHeading = research ? "Who can write to the vault?" : "Architecture";
 
   return (
     <>
       <SiteHeader current="work" />
-      <main className={styles.main} id="main">
+      <main className={`${styles.main} night`} id="main">
         <article>
           {research ? (
             <header className={caseStyles.opening}>
@@ -110,7 +145,6 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           ) : (
             <header className={styles.intro}>
               <a className={styles.back} href="/work/">All work</a>
-              <p className={styles.kicker}>Case study</p>
               <h1>{project.title}</h1>
               <p className={styles.lede}>{project.problem}</p>
               {facts}
@@ -118,13 +152,37 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           )}
 
           <ScrollSections>
+            {project.window && (
+              <section className={`${styles.section} ${styles.wide}`} data-section="A review in the app">
+                <h2 className={styles.label} data-section-label>A review in the app</h2>
+                <p className={styles.prose}>
+                  Here the agent was asked to tighten a demo note and fix its typos, and it proposed two edits.
+                  Each one shows the original sentence struck through with the rewrite below it.
+                  You can accept or reject each edit on its own, or all of them from the bar above the note.
+                </p>
+                <figure className={styles.figure}>
+                  <a href={project.window.src} target="_blank" rel="noreferrer" aria-label="Open the full-size capture of review mode (new tab)">
+                    <Image src={project.window.src} alt={project.window.alt} width={project.window.width} height={project.window.height} sizes="(max-width: 760px) 90vw, 75vw" />
+                  </a>
+                  <figcaption>{project.window.caption}. Open the image to see it at full size.</figcaption>
+                </figure>
+              </section>
+            )}
             {!research && preview}
+            {screenGroups(false)}
             {!research && (
               <section className={styles.section} data-section="What it does">
                 <h2 className={styles.label} data-section-label>What it does</h2>
                 <p className={styles.prose}>{project.whatItDoes}</p>
               </section>
             )}
+            {evidence && (
+              <section className={styles.section} data-section={evidenceHeading}>
+                <h2 className={styles.label} data-section-label>{evidenceHeading}</h2>
+                <div className={styles.evidence}><ProjectEvidence slug={evidence} /></div>
+              </section>
+            )}
+            {screenGroups(true)}
 
             <section className={`${styles.section} ${styles.wide}`} data-section={architectureHeading}>
               <h2 className={styles.label} data-section-label>{architectureHeading}</h2>

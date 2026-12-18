@@ -6,6 +6,7 @@ import { applyHistoryBackfill } from "./local-exporter.mjs";
 import { validateHistoryBackfill } from "./history-backfill-core.mjs";
 import { mergePublishedHistory } from "./activity-published-history.mjs";
 import {
+  adoptCurrentDefinitions,
   assembleSnapshot,
   createMetricSeries,
   enumerateDates,
@@ -95,7 +96,9 @@ async function getGitHubProvider(start, end) {
     return provider;
   }
   if (!existsSync(cacheFile)) return unavailableProvider("github");
-  return upgradeProvider("github", await loadJson(cacheFile));
+  // The cache stores each metric's wording as it was when the cache was written.
+  // The wording is code, not data, so the current text replaces it before validation.
+  return upgradeProvider("github", adoptCurrentDefinitions(await loadJson(cacheFile), "github"));
 }
 
 async function getLocalProviders() {
@@ -114,7 +117,7 @@ async function getLocalProviders() {
     || value.schemaVersion === 5 && value.privacyVersion === "aggregate-v5"
     || value.schemaVersion === SCHEMA_VERSION && value.privacyVersion === PRIVACY_VERSION;
   if (!supported || !isTimeZone(value.timeZone)) throw new Error("Local activity snapshot schema is invalid");
-  const providers = Object.fromEntries(["codex", "cursor", "claude-code"].map((provider) => [provider, upgradeProvider(provider, value.providers[provider])]));
+  const providers = Object.fromEntries(["codex", "cursor", "claude-code"].map((provider) => [provider, upgradeProvider(provider, adoptCurrentDefinitions(value.providers[provider], provider))]));
   // The committed local snapshot already includes the backfill as of the last
   // local export; re-applying it here picks up anything the build-time Cursor
   // API fetch just added. The merge is a per-date max, so it is idempotent.

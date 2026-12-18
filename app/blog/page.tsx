@@ -1,13 +1,15 @@
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { PageOpening } from "@/components/site/PageOpening";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "@/components/site/frame.module.css";
+import { indexPlates } from "@/content/plates";
 import { ogImage } from "@/content/site";
 import { getPublishedPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 import type { Metadata } from "next";
 
 const title = "Writing";
-const description = "Joshua Nguyen writes about AI systems, research, and software.";
+const description = "Joshua H Nguyen writes about AI systems, research, and software.";
 
 export const metadata: Metadata = {
   title,
@@ -24,12 +26,11 @@ export default function BlogIndex() {
   return (
     <>
       <SiteHeader current="writing" />
-      <main className={styles.main} id="main">
-        <header className={styles.intro}>
-          <p className={styles.kicker}>Writing</p>
+      <main className={`${styles.main} night`} id="main">
+        <PageOpening plate={indexPlates.writing} focus="50% 34%">
           <h1>Notes from the build.</h1>
           <p className={styles.lede}>A running record of what worked and why the &ldquo;quick fix&rdquo; now has its own folder.</p>
-        </header>
+        </PageOpening>
 
         {years.length ? years.map((year) => (
           <section className={styles.section} key={year} aria-labelledby={`year-${year}`}>

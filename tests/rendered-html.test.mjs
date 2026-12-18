@@ -22,11 +22,12 @@ test("public identity, editorial writing, and public social surfaces are source-
   const summaryCards = await readFile(new URL("../lib/activity/summary-cards.ts", import.meta.url), "utf8");
   const definitions = await readFile(new URL("../components/activity/ActivityDefinitions.tsx", import.meta.url), "utf8");
   // The name renders in the shared header; the page carries it as structured data.
-  assert.match(site, /siteName = "Joshua Nguyen"/);
+  assert.match(site, /siteName = "Joshua H Nguyen"/);
   assert.match(page, /name: siteName/);
   const personalIntro = await readFile(new URL("../components/site/PersonalIntro.tsx", import.meta.url), "utf8");
-  // The introduction is first-person prose that links the current project.
-  assert.match(personalIntro, /I build AI tools in Bozeman, Montana/);
+  // The introduction is first-person prose: the job, the wider interests, and a link to the current project.
+  assert.match(personalIntro, /I’m a forward-deployed engineer\./);
+  assert.match(personalIntro, /generalist at heart/);
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
@@ -42,8 +43,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(projects, /Research Agent Platform/);
   const projectOrder = [
     "Research Agent Platform",
-    "Ladybug",
+    "Deep",
     "Personal AI Digest",
+    "Ladybug",
     "Teach Anything",
     "Engineering Activity Portfolio",
     "Great Outdoors Intelligence",
@@ -58,7 +60,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.deepEqual(sectionOrder, [...sectionOrder].sort((a, b) => a - b));
   // The homepage uses native case-study links and a static landscape.
   const hero = await readFile(new URL("../components/site/CinematicHero.tsx", import.meta.url), "utf8");
-  assert.match(hero, /hiking-valley\.jpg/);
+  const plates = await readFile(new URL("../content/plates.ts", import.meta.url), "utf8");
+  assert.match(hero, /src=\{coverPlate\.src\}/);
+  assert.match(plates, /coverPlate[^}]*glacier-clouds\.jpg/);
   assert.doesNotMatch(hero, /requestAnimationFrame|scrollTo\(/);
   assert.match(workIndex, /href=\{`\/work\/\$\{project\.slug\}\/`\}/);
   assert.doesNotMatch(workIndex, /preventDefault|scrollTo\(|wheel/);
@@ -91,11 +95,20 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(workIndexPage, /<SiteFooter/);
   assert.match(workIndexPage, /id="main"/);
   for (const source of [workIndexPage, blog, article, work, notFound]) assert.match(source, /site\/frame\.module\.css"/);
-  // Subpages speak the same language: a tinted opening band, section titles on
-  // the homepage's five-to-seven split, and full-width sections where the
-  // content needs the room. The private editor keeps its own shell.
+  // Subpages speak the same language: a night header and opening band with
+  // the title in the homepage's italic, a night body (a note is read on paper,
+  // like the note on the homepage), section titles on the homepage's
+  // five-to-seven split, and full-width sections where the content needs the
+  // room. The private editor keeps its own shell.
   const frameStyles = await readFile(new URL("../components/site/frame.module.css", import.meta.url), "utf8");
-  assert.match(frameStyles, /\.intro \{[^}]*background: var\(--panel\)/);
+  const opening = await readFile(new URL("../components/site/PageOpening.tsx", import.meta.url), "utf8");
+  assert.match(header, /className=\{`site-header night/);
+  assert.match(opening, /\$\{frame\.intro\} night/);
+  assert.match(opening, /page-plate/);
+  assert.match(styles, /\.site-header:has\(\+ main > \.page-plate\) \{[^}]*position: absolute/);
+  assert.match(frameStyles, /\.intro h1 \{[^}]*font-style: italic/);
+  for (const source of [workIndexPage, blog, work, notFound]) assert.match(source, /className=\{`\$\{styles\.main\} night`\}/);
+  assert.match(article, /<PageOpening>/);
   assert.match(frameStyles, /\.section \{[^}]*grid-template-columns: minmax\(0, 5fr\) minmax\(0, 7fr\)/);
   assert.match(frameStyles, /\.label \{[^}]*font-size: var\(--text-feature\)/);
   assert.match(work, /\$\{styles\.section\} \$\{styles\.wide\}/);
@@ -206,7 +219,7 @@ test("static architecture keeps a validated public live-feed fallback without a 
   assert.match(dashboard, /Verified bundled snapshot/);
   assert.match(dashboard, /Observed activity/);
   assert.match(dashboard, /Usage evidence/);
-  assert.match(dashboard, /Every square is one calendar day: home base America\/Denver, living-local when I travel/);
+  assert.match(dashboard, /Every square is one calendar day, in Mountain Time when I’m home and in local time when I travel/);
   assert.match(dashboard, /observed activity, not productivity/);
   assert.match(dashboard, /activityTimestampFormatter/);
   // Still an explicit zone rather than the viewer's locale -- it is now taken

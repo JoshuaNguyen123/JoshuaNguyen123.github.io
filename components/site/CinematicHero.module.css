@@ -1,33 +1,46 @@
-.hero {
-  align-items: stretch;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  margin: 0 var(--gutter-centered);
-  border-block: 1px solid var(--rule);
-}
-.copy {
-  align-self: center;
-  padding: clamp(36px, 4vw, 64px) clamp(28px, 4.5vw, 72px) clamp(36px, 4vw, 64px) 0;
-}
-.copy h1 {
-  font-size: clamp(58px, 6.4vw, 96px);
-  font-weight: 450;
-  letter-spacing: -.065em;
-  line-height: 1;
-  margin: 0 0 var(--space-4);
-}
-.landscape {
-  min-height: clamp(280px, 26vw, 375px);
+/* Hallmark · component: cover · genre: editorial · theme: Glacier · v2.0.0 */
+/* The opening screen is the photograph. It fills the first screen and carries
+   only the greeting, set on the shared container at the foot, so the header
+   above never collides with it. */
+.cover {
+  background: var(--landscape-base);
+  color: var(--on-image);
+  display: flex;
+  min-height: clamp(640px, 100svh, 960px);
+  overflow: hidden;
   position: relative;
+  view-timeline: --cover block;
 }
-.image {
-  object-fit: cover;
-  object-position: 50% 57%;
+.image { filter: brightness(.88) contrast(1.1); object-fit: cover; object-position: 50% 38%; }
+.shade { background: var(--cover-shade); inset: 0; position: absolute; }
+.inner {
+  align-self: flex-end;
+  padding: clamp(280px, 42svh, 420px) var(--gutter-centered) var(--space-7);
+  position: relative;
+  width: 100%;
 }
-@media (max-width: 700px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .copy { padding: 24px 0 16px; }
-  .copy h1 { font-size: clamp(50px, 12vw, 72px); margin-bottom: 12px; }
-  .landscape { min-height: 0; aspect-ratio: 3.45; }
-  .image { object-position: 50% 64%; }
+.copy { min-width: 0; }
+.copy h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-coverline);
+  font-style: italic;
+  font-synthesis: none;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.04;
+  margin: 0;
 }
+@media (max-width: 860px) {
+  .inner { padding-bottom: var(--space-6); padding-top: clamp(240px, 36svh, 360px); }
+}
+
+/* Scroll-linked, in the stylesheet only: as the cover leaves the window the
+   photograph falls behind it. The words never move. Browsers without scroll
+   timelines, small screens, and readers who ask for less motion get the still
+   cover. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .image { animation: cover-drift linear both; animation-range: exit 0% exit 100%; animation-timeline: --cover; }
+  }
+}
+@keyframes cover-drift { to { transform: translateY(38%) scale(1.14); } }

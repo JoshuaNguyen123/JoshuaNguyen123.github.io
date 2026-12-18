@@ -1,0 +1,27 @@
+/* Hallmark · component: page opening · genre: editorial · theme: Glacier · v2.0.0 */
+/* An index page opens on a photograph, cropped to a band rather than a full
+   screen so the list below is in view. The title sits at the foot on the
+   shared container, where the shade is deepest. */
+.plate {
+  --ink: var(--on-image);
+  --body: var(--on-image-muted);
+  --muted: var(--on-image-soft);
+  justify-content: flex-end;
+  min-height: clamp(460px, 66svh, 700px);
+  overflow: hidden;
+  padding-top: clamp(180px, 28svh, 280px);
+  position: relative;
+  view-timeline: --plate block;
+}
+.image { filter: brightness(.86) contrast(1.1); object-fit: cover; }
+.shade { background: var(--plate-shade); inset: 0; position: absolute; }
+.copy { display: flex; flex-direction: column; gap: var(--space-4); position: relative; }
+
+/* The same drift as the homepage cover, a little shallower: the photograph
+   falls behind as the band leaves the window, and the words stay put. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .image { animation: plate-drift linear both; animation-range: exit 0% exit 100%; animation-timeline: --plate; }
+  }
+}
+@keyframes plate-drift { to { transform: translateY(30%) scale(1.1); } }

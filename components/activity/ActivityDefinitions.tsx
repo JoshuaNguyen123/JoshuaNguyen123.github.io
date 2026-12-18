@@ -28,10 +28,10 @@ const timestampFormatter = (timeZone: string) => new Intl.DateTimeFormat("en-US"
 });
 
 const limitations: Record<ActivityProvider, string> = {
-  github: "A contribution is a public GitHub calendar event. It is not a measure of hours, difficulty, or code quality.",
-  codex: "A session active on two dates contributes one session-day to each date. GitHub repository evidence verifies only the date and provider; it does not create a session count.",
-  cursor: "Session counts come from retained conversation timestamps. Usage evidence only confirms that Cursor was used on a date; it never invents a session count.",
-  "claude-code": "Retained transcripts and hooks produce session counts. Provider-attributed GitHub evidence verifies only the date; Cursor activity using a Claude model remains Cursor activity.",
+  github: "A contribution is one event on GitHub's public calendar. It says nothing about hours, difficulty, or code quality.",
+  codex: "A session that runs across two dates counts as one session-day on each. GitHub evidence only confirms the date and the tool. It never adds to the session count.",
+  cursor: "Session counts come from the conversation timestamps Cursor keeps. Usage evidence only confirms that Cursor was used on a date. It never adds to the session count.",
+  "claude-code": "Session counts come from saved transcripts and hooks. GitHub evidence credited to Claude only confirms the date. Using a Claude model inside Cursor still counts as Cursor.",
 };
 
 function formatDay(value: string): string {
@@ -121,9 +121,9 @@ export function ActivityDefinitions() {
         <div className={styles.content}>
           <p className={styles.statement}>How a day earns its shade.</p>
           <dl className="activity-glossary">
-            <div><dt>Each tool grades its own days</dt><dd>I take every day this year with any activity in that tool and line them up, quietest to busiest. The bottom quarter gets the lightest shade, the next quarter the second, and so on. Only the top tenth earns the darkest. A day at zero stays light gray. A day verified only by Cursor usage data or provider-attributed GitHub evidence always uses the lightest shade, because I know the tool was active but not how many sessions occurred.</dd></div>
-            <div><dt>The Build Index is just the average</dt><dd>Every covered tool hands each day a grade from 0 to 5, and the Build Index averages them. That average, scaled to 100, is the percentage in the tooltip. Any activity at all keeps a square visible, so a light day never disappears.</dd></div>
-            <div><dt>Darker means busier than my own usual</dt><dd>Because every tool is graded on its own curve, the same shade in two heatmaps does not mean the same amount of work. Absolute thresholds would leave a naturally light tool permanently pale and a heavy one permanently dark, and the rhythm, which is what this page exists to show, would vanish.</dd></div>
+            <div><dt>Each tool grades its own days</dt><dd>I take every day this year with any activity in that tool and line them up, quietest to busiest. The bottom quarter gets the dimmest shade, the next quarter the second, and so on. Only the top tenth earns the brightest. A day at zero stays a dark square. A day verified only by Cursor usage data or provider-attributed GitHub evidence always uses the dimmest shade, because I know the tool was active but not how many sessions occurred.</dd></div>
+            <div><dt>The Build Index is just the average</dt><dd>Every covered tool hands each day a grade from 0 to 5, and the Build Index averages them. That average, scaled to 100, is the percentage in the tooltip. Any activity at all keeps a square visible, so a quiet day never disappears.</dd></div>
+            <div><dt>Brighter means busier than my own usual</dt><dd>Because every tool is graded on its own curve, the same shade in two heatmaps does not mean the same amount of work. Absolute thresholds would leave a tool I use lightly permanently dim and one I use heavily permanently bright, and the rhythm, which is what this page exists to show, would vanish.</dd></div>
             <div><dt>Shades can settle as the year fills in</dt><dd>The curve is recomputed from the whole year every time the feed publishes, so a spring day that once looked heavy can read a little more ordinary by autumn if the fall turns out busier. The counts underneath never change. Only the comparison does.</dd></div>
           </dl>
         </div>
@@ -134,10 +134,10 @@ export function ActivityDefinitions() {
         <div className={styles.content}>
           <p className={styles.statement}>Four terms this page uses throughout.</p>
           <dl className="activity-glossary">
-            <div><dt>Session-day</dt><dd>One distinct tool session observed on the calendar day the work happened (home base America/Denver; living-local when travelling). The same session can count again if it remains active on another date.</dd></div>
-            <div><dt>Observed day</dt><dd>A date where at least one covered source recorded activity. First-party Cursor usage or provider-attributed GitHub evidence can verify a date without creating a session count.</dd></div>
+            <div><dt>Session-day</dt><dd>One tool session, counted on the calendar day the work happened (Mountain Time at home, local time when I travel). A session that stays active into another date counts again there.</dd></div>
+            <div><dt>Observed day</dt><dd>A date when at least one source with coverage recorded activity. Cursor&apos;s own usage export, or GitHub work credited to a tool, can confirm a date without adding a session count.</dd></div>
             <div><dt>Zero vs. no coverage</dt><dd>Zero means the collector covered that date and found nothing. A hatched day means the source did not cover that date, so the value is unknown.</dd></div>
-            <div><dt>Build Index</dt><dd>An equal-weight blend of each covered tool&apos;s relative daily intensity. Use it to see the pattern of the year. It cannot compare productivity or output.</dd></div>
+            <div><dt>Build Index</dt><dd>An equal blend of how busy each tool&apos;s day was compared with that tool&apos;s own year. Use it to see the shape of the year. It can&apos;t compare productivity or output.</dd></div>
           </dl>
         </div>
       </section>
@@ -153,7 +153,7 @@ export function ActivityDefinitions() {
               <section className="metric-method" key={metric.definition.unit}>
                 <h3>{metric.definition.label}</h3>
                 <p>{metric.definition.methodology}</p>
-                <p className="metric-limit"><strong>Does not mean:</strong> {limitations[provider]}</p>
+                <p className="metric-limit"><strong>Keep in mind:</strong> {limitations[provider]}</p>
                 <dl className="tool-provenance">
                   <div><dt>Status</dt><dd>{metric.status === "available" ? "Observed within coverage" : metric.status === "stale" ? "Last verified data retained" : "Unavailable"}</dd></div>
                   <div><dt>{year} total</dt><dd>{metric.status === "unavailable" ? "Unavailable" : total(metric, year).toLocaleString("en-US")}</dd></div>
@@ -164,7 +164,7 @@ export function ActivityDefinitions() {
               </section>
             ))}
             {provider === "cursor" ? (
-              <p className="metric-retirement-note"><strong>Why there is no line-change total:</strong> Cursor&apos;s retained tracking database records code hashes, not additions and deletions. That historical number has been removed. A line-change metric will return only after direct edit hooks produce verifiable line diffs.</p>
+              <p className="metric-retirement-note"><strong>Why there is no line-change total:</strong> Cursor&apos;s tracking database stores code hashes, not lines added and removed, so I took that old number down. A line-change count will come back only once edit hooks can produce line diffs I can verify.</p>
             ) : null}
           </div>
         </section>

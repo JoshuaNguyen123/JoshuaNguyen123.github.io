@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import styles from "./EditReviewFigure.module.css";
 
-const original = "We did not recieve the budget report in time.";
-const proposed = "We did not receive the budget report in time.";
+const original = "We did not recieve the budget report in time, so the vote was postponed untill next month.";
+const proposed = "The budget report arrived late, so the vote moves to next month.";
 
 type Decision = "pending" | "accepted" | "rejected";
 

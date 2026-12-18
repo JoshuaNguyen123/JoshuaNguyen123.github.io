@@ -1,1 +1,13 @@
-header.home { background: var(--paper); }
+/* On the homepage the header lies over the top of the photograph, so its
+   ordinary roles point at the image foreground instead of the page's ink. */
+header.home {
+  --ink: var(--on-image);
+  --muted: var(--on-image-muted);
+  background: none;
+  color: var(--on-image);
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
