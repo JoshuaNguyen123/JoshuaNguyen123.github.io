@@ -78,10 +78,10 @@ export default function Home() {
             <h2 className={styles.noteTitle} id="about-title">A note from Josh</h2>
             <div className={styles.portrait}>
               <Image
-                src="/joshua-nguyen.jpg"
-                alt="Joshua H Nguyen outdoors by the water, wearing glasses, a cap, and a fleece jacket"
-                width={800}
-                height={1000}
+                src="/images/summit-portrait.jpg"
+                alt="Joshua H Nguyen sitting on a rocky summit in a cap and a down jacket, looking out over a valley and distant ranges"
+                width={1000}
+                height={1250}
                 sizes="(max-width: 860px) 240px, 25vw"
               />
             </div>

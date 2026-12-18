@@ -31,6 +31,12 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
+  // The note's portrait is my own summit photograph, shown in its tinted colour: the one colour
+  // picture on the page, so nothing may turn it back to grey.
+  const homeStyles = await readFile(new URL("../app/home.module.css", import.meta.url), "utf8");
+  assert.match(page, /src="\/images\/summit-portrait\.jpg"/);
+  assert.match(page, /width=\{1000\}\s+height=\{1250\}/);
+  assert.doesNotMatch(homeStyles.match(/\.portrait img \{[^}]*\}/)[0], /grayscale/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.
