@@ -28,6 +28,7 @@ const allowedPublicPaths = new Set([
   "public/images/glacier-lake-sky.jpg",
   "public/images/glacier-ferns.jpg",
   "public/images/summit-portrait.jpg",
+  "public/images/goats-moon.jpg",
   "public/images/attribution.txt",
   "public/projects/research-agent-graph.webp",
   "public/projects/research-review-window.webp",

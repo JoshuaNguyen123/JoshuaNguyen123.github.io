@@ -60,6 +60,23 @@
 .stats dt { color: var(--muted); font-size: var(--text-ui); line-height: 1.4; }
 .stats dd { font-family: var(--font-display); font-size: var(--text-numeral); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; line-height: 1; margin: 0; }
 
+/* Between the record and contact: a photograph of my own, full width, with no
+   words over it. Two to one keeps the moon and the goats in the frame. The
+   width is stated so the height limits never narrow the band. It passes over
+   the folio, which is blended for black and white and would turn brown on a
+   colour picture. */
+.view {
+  aspect-ratio: 2 / 1; background: var(--landscape-base); margin: 0; max-height: 1080px; min-height: 300px;
+  overflow: hidden; position: relative; view-timeline: --view block; width: 100%; z-index: 4;
+}
+.viewImage { object-fit: cover; object-position: 58% 50%; }
+/* On the widest screens two to one would be taller than the window, so the band
+   is a shallower strip and the photograph sits lower to keep the goats. */
+@media (min-width: 3200px) {
+  .view { max-height: 900px; }
+  .viewImage { object-position: 58% 78%; }
+}
+
 /* Contact: the invitation and the ways to reach me beside the form. */
 .channels { display: flex; flex-direction: column; font-size: var(--text-base); margin-top: var(--space-3); }
 .channels a { align-items: center; align-self: flex-start; display: inline-flex; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
@@ -82,9 +99,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
     .spreadImage { animation: spread-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --spread; }
+    .viewImage { animation: view-pan linear both; animation-range: entry 0% exit 100%; animation-timeline: --view; }
   }
 }
 @keyframes spread-pan {
   from { transform: translateY(-17%) scale(1.38); }
   to { transform: translateY(17%) scale(1.38); }
+}
+/* A shallow pan: this frame is composed, so little of it is cropped. */
+@keyframes view-pan {
+  from { transform: translateY(-3%) scale(1.06); }
+  to { transform: translateY(3%) scale(1.06); }
 }

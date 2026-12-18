@@ -6,7 +6,7 @@ import { IssueFolio, type FolioSection } from "@/components/site/IssueFolio";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
-import { spreadPlate } from "@/content/plates";
+import { goatsPlate, spreadPlate } from "@/content/plates";
 import { githubUrl, linkedInUrl, pullQuote, resumeUrl, siteName, siteUrl } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import { getPublishedPosts } from "@/lib/blog";
@@ -177,6 +177,11 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Between the record and the contact section: mountain goats from a hike, full width, with no words over them. */}
+        <figure className={styles.view}>
+          <Image className={styles.viewImage} src={goatsPlate.src} alt={goatsPlate.alt} fill sizes="100vw" />
+        </figure>
 
         <section className={`${bands.band} night`} id="contact" aria-labelledby="contact-title">
           <div className={`${bands.split} ${bands.splitFlip} ${styles.contact}`}>

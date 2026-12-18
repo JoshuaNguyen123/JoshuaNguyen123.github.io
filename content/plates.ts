@@ -1,8 +1,10 @@
 /**
- * The photographs. All are Ansel Adams's pictures of Glacier National Park,
- * Montana, made for the U.S. Department of the Interior in the early 1940s and
- * held by the National Archives. They are in the public domain; the credit is
- * kept beside each one anyway. See public/images/ATTRIBUTION.txt.
+ * The photographs. The glacier-* files are Ansel Adams's pictures of Glacier
+ * National Park, Montana, made for the U.S. Department of the Interior in the
+ * early 1940s and held by the National Archives. They are in the public domain;
+ * the credit is kept beside each one anyway. The portrait in the note and the
+ * mountain goats are my own, tinted like a colour print of the same years. See
+ * public/images/ATTRIBUTION.txt.
  */
 export interface Plate {
   src: string;
@@ -12,6 +14,8 @@ export interface Plate {
 }
 
 export const photoCredit = "Glacier National Park, Montana. Ansel Adams, early 1940s. U.S. National Archives.";
+/** The line after the credit, for the two photographs that are mine. */
+export const ownPhotoCredit = "The portrait and the mountain goats are my own.";
 
 export const coverPlate: Plate = {
   src: "/images/glacier-clouds.jpg",
@@ -25,6 +29,14 @@ export const spreadPlate: Plate = {
   width: 1700,
   height: 1304,
   alt: "Evening over a long mountain lake, with dark ridges under heavy cloud",
+};
+
+/** My own photograph, set full width between the record and the contact section on the homepage. */
+export const goatsPlate: Plate = {
+  src: "/images/goats-moon.jpg",
+  width: 2016,
+  height: 1070,
+  alt: "Mountain goats grazing on a rocky ridge at sunset under a half moon, with ranges in the distance",
 };
 
 /** The photograph each index page opens on. The pairing is editorial, not literal. */

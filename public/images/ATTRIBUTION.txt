@@ -11,5 +11,5 @@ Source: U.S. National Archives and Records Administration, Records of the Nation
 License: public domain. The photographs were made as work for the United States government.
 Display adaptation: resized, cropped by the page layout, and darkened where text is set over them. The pairing of a photograph with a project is editorial; none of them depicts the project.
 
-Summit portrait (summit-portrait.jpg): the site owner's own photograph of themself on a summit.
-Display adaptation: cropped to the sitter, a second person retouched out of the background, and the colour thinned and warmed to look like a mid-century colour print. The file carries no camera or location metadata.
+Summit portrait and mountain goats (summit-portrait.jpg, goats-moon.jpg): the site owner's own photographs.
+Display adaptation: cropped, and the colour thinned and warmed to look like a mid-century colour print. In summit-portrait.jpg a second person was retouched out of the background. Neither file carries camera or location metadata.

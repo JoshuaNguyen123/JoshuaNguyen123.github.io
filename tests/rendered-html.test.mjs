@@ -31,12 +31,19 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
-  // The note's portrait is my own summit photograph, shown in its tinted colour: the one colour
-  // picture on the page, so nothing may turn it back to grey.
+  // The note's portrait is my own summit photograph, shown in its tinted colour, so nothing may
+  // turn it back to grey.
   const homeStyles = await readFile(new URL("../app/home.module.css", import.meta.url), "utf8");
   assert.match(page, /src="\/images\/summit-portrait\.jpg"/);
   assert.match(page, /width=\{1000\}\s+height=\{1250\}/);
   assert.doesNotMatch(homeStyles.match(/\.portrait img \{[^}]*\}/)[0], /grayscale/);
+  // The other photograph of mine, the mountain goats, runs full width between the record and the
+  // contact section with no words over it, and the footer says which pictures are mine.
+  const ownPlates = await readFile(new URL("../content/plates.ts", import.meta.url), "utf8");
+  assert.match(ownPlates, /goatsPlate[^}]*goats-moon\.jpg/);
+  assert.match(page, /id="activity"[\s\S]*<figure className=\{styles\.view\}>\s*<Image className=\{styles\.viewImage\} src=\{goatsPlate\.src\} alt=\{goatsPlate\.alt\}[\s\S]*id="contact"/);
+  assert.match(homeStyles, /\.view \{[^}]*aspect-ratio: 2 \/ 1;[^}]*width: 100%; z-index: 4;/);
+  assert.match(footer, /Photographs: \{photoCredit\} Public domain\. \{ownPhotoCredit\}/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.
