@@ -6,7 +6,8 @@
   background: var(--landscape-base);
   color: var(--on-image);
   display: flex;
-  min-height: clamp(640px, 100svh, 960px);
+  /* The cover is always the whole first screen, however tall the window. */
+  min-height: max(520px, 100svh);
   overflow: hidden;
   position: relative;
   view-timeline: --cover block;
@@ -15,7 +16,8 @@
 .shade { background: var(--cover-shade); inset: 0; position: absolute; }
 .inner {
   align-self: flex-end;
-  padding: clamp(280px, 42svh, 420px) var(--gutter-centered) var(--space-7);
+  /* The top padding only has to clear the header: the copy sits at the foot. */
+  padding: clamp(128px, 20svh, 420px) var(--gutter-centered) var(--space-7);
   position: relative;
   width: 100%;
 }
@@ -31,7 +33,7 @@
   margin: 0;
 }
 @media (max-width: 860px) {
-  .inner { padding-bottom: var(--space-6); padding-top: clamp(240px, 36svh, 360px); }
+  .inner { padding-bottom: var(--space-6); padding-top: clamp(148px, 24svh, 360px); }
 }
 
 /* Scroll-linked, in the stylesheet only: as the cover leaves the window the

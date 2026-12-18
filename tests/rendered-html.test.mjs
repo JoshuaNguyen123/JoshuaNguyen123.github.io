@@ -126,6 +126,14 @@ test("public identity, editorial writing, and public social surfaces are source-
   for (const source of [page, workIndex]) assert.match(source, /site\/bands\.module\.css"/);
   assert.match(page, /<CinematicHero><PersonalIntro \/><\/CinematicHero>/);
   assert.match(hero, /<h1[^>]*>Hi, I’m Josh\.<\/h1>\s*\{children\}/);
+  // The cover fills the window on every screen. On very wide screens the page is
+  // drawn larger, but the cover's own box is left out so its height stays exact.
+  const heroStyles = await readFile(new URL("../components/site/CinematicHero.module.css", import.meta.url), "utf8");
+  assert.match(heroStyles, /\.cover \{[^}]*min-height: max\(520px, 100svh\);/);
+  assert.match(hero, /data-full-bleed=""/);
+  assert.match(hero, /className=\{styles\.inner\} data-scaled=""/);
+  assert.match(styles, /@media \(min-width: 2200px\) and \(min-height: 900px\) \{ :root \{ --page-zoom: 1\.1; \} \}/);
+  assert.match(styles, /main:has\(> \[data-full-bleed\]\) > :not\(\[data-full-bleed\]\),\n\[data-full-bleed\] > \[data-scaled\] \{ zoom: var\(--page-zoom\); \}/);
   assert.match(styles, /\.night, \.site-footer \{[^}]*--ink: var\(--night-ink\)/);
   for (const id of ["activity", "contact"]) assert.match(page, new RegExp(`className=\\{\`\\$\\{bands\\.band\\} night\`\\} id="${id}"`));
   for (const source of [page, blog, article, work, notFound]) {
