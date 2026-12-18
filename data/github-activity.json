@@ -5,7 +5,7 @@
       "definition": {
         "label": "public contributions",
         "unit": "contributions",
-        "methodology": "Daily public contribution count from GitHub's contribution calendar.",
+        "methodology": "The number of public contributions GitHub's contribution calendar shows for each day.",
         "accuracy": "observed"
       },
       "source": "GitHub public contribution calendar",

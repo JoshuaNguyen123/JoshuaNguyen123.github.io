@@ -13,6 +13,7 @@ import {
   stampTimeZone,
   normalizeLevels,
   unavailableProvider,
+  upgradeProvider,
   upgradeSnapshot,
   validateSnapshot,
 } from "../scripts/activity-core.mjs";
@@ -148,6 +149,18 @@ test("trusted published snapshots can adopt current display definitions without 
   assert.deepEqual(adopted.providers.github.metrics.contributions.days, base.providers.github.metrics.contributions.days);
   assert.equal(adopted.providers.github.metrics.contributions.definition.methodology, base.providers.github.metrics.contributions.definition.methodology);
   assert.doesNotThrow(() => upgradeSnapshot(adopted));
+});
+
+test("a committed provider cache with earlier wording still loads under the current definitions", () => {
+  // Cloned so the edit below changes this copy, not the shared definition.
+  const cached = structuredClone(provider("github", "contributions", [{ date: "2026-01-01", value: 3 }]));
+  const current = cached.metrics.contributions.definition.methodology;
+  cached.metrics.contributions.definition.methodology = "Earlier approved wording.";
+
+  assert.throws(() => upgradeProvider("github", cached), /non-allowlisted definition/);
+  const adopted = upgradeProvider("github", adoptCurrentDefinitions(cached, "github"));
+  assert.equal(adopted.metrics.contributions.definition.methodology, current);
+  assert.deepEqual(adopted.metrics.contributions.days, [{ date: "2026-01-01", value: 3 }]);
 });
 
 test("aggregate-v4 snapshots upgrade compatibly with unavailable usage presence", () => {
