@@ -2,7 +2,7 @@
 /* Hallmark · reworded "Selected work" to "In this issue" · 54 names the label, and the page is now set as a magazine issue */
 /* Hallmark · reworded "About" to "A note from Josh" · 54 names the label, and the section is now an editor's note */
 /* Hallmark · reworded "Activity" to "The record" · 54 names the label, and the heading now says what the squares are */
-/* Hallmark · reworded "Contact" to "Write to me." · 54 names the label, and the heading is now the invitation itself */
+/* Hallmark · reworded "Contact" to "Contact me" · 54 names the label, and the heading is now the invitation itself */
 /* Hallmark · dropped "Why this site exists" as a homepage heading · it is now the source line under the quote in the writing spread */
 /* Hallmark · dropped hiking-valley.jpg, hiking-goats.jpg · the owner asked for different photographs */
 /* Hallmark · dropped ladybug-simulator.webp from the homepage · it moved to the Ladybug case study with the sample lesson */
@@ -170,6 +170,23 @@
      light for viewers whose OS is in dark mode. */
   color-scheme: light;
 }
+
+/* ---- Large desktop and ultrawide screens. Left alone, the 1248px column and
+   its type would shrink to a strip down the middle of a wide window. Above
+   2200px the page is drawn larger instead, in three steps, so it keeps the
+   proportions it has on an ordinary desktop. The height conditions keep a
+   short, wide window from being scaled past what fits. The scale goes on the
+   header, the footer, and the content, never on a full-bleed cover's own box,
+   so the cover's height still measures the real window. ---- */
+:root { --page-zoom: 1; }
+@media (min-width: 2200px) and (min-height: 900px) { :root { --page-zoom: 1.1; } }
+@media (min-width: 2500px) and (min-height: 1000px) { :root { --page-zoom: 1.2; } }
+@media (min-width: 3200px) and (min-height: 1200px) { :root { --page-zoom: 1.35; } }
+.site-header,
+.site-footer,
+main:not(:has(> [data-full-bleed])),
+main:has(> [data-full-bleed]) > :not([data-full-bleed]),
+[data-full-bleed] > [data-scaled] { zoom: var(--page-zoom); }
 
 * { box-sizing: border-box; }
 html { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }

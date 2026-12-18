@@ -10,3 +10,6 @@ Glacier photographs (glacier-*.jpg) by Ansel Adams, from "Ansel Adams Photograph
 Source: U.S. National Archives and Records Administration, Records of the National Park Service, series 79-AA-E, by way of Wikimedia Commons.
 License: public domain. The photographs were made as work for the United States government.
 Display adaptation: resized, cropped by the page layout, and darkened where text is set over them. The pairing of a photograph with a project is editorial; none of them depicts the project.
+
+Summit portrait and mountain goats (summit-portrait.jpg, goats-moon.jpg): the site owner's own photographs.
+Display adaptation: cropped and converted to black and white. In summit-portrait.jpg a second person was retouched out of the background. Neither file carries camera or location metadata.

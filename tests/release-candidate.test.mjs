@@ -68,6 +68,14 @@ test("a frozen release reconciles to Git history and rejects changed calendar co
     snapshot.providers.github.metrics.contributions.coverage.start = "2025-01-01";
     const file = path.join(directory, "changed.json");
     await writeFile(file, JSON.stringify(snapshot));
+    // A snapshot published with earlier wording for a metric still audits clean:
+    // the publisher's checkout can trail this one, and only the wording differs.
+    const reworded = JSON.parse(await readFile("public/data/activity.json", "utf8"));
+    reworded.providers.github.metrics.contributions.definition.methodology = "Earlier approved wording.";
+    const rewordedFile = path.join(directory, "reworded.json");
+    await writeFile(rewordedFile, JSON.stringify(reworded));
+    const earlier = spawnSync(process.execPath, ["scripts/audit-activity.mjs", rewordedFile, "--published-snapshot"], { encoding: "utf8", windowsHide: true });
+    assert.equal(earlier.status, 0, earlier.stderr);
     const bad = spawnSync(process.execPath, ["scripts/audit-activity.mjs", file, "--published-snapshot"], { encoding: "utf8", windowsHide: true });
     assert.notEqual(bad.status, 0);
     assert.match(bad.stderr, /coverage/);

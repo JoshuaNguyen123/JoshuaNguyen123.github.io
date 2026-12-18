@@ -6,7 +6,7 @@ import { IssueFolio, type FolioSection } from "@/components/site/IssueFolio";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
-import { spreadPlate } from "@/content/plates";
+import { goatsPlate, spreadPlate } from "@/content/plates";
 import { githubUrl, linkedInUrl, pullQuote, resumeUrl, siteName, siteUrl } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import { getPublishedPosts } from "@/lib/blog";
@@ -34,7 +34,7 @@ const folioSections: FolioSection[] = [
   { id: "work", label: "In this issue" },
   { id: "writing", label: "Writing" },
   { id: "activity", label: "The record" },
-  { id: "contact", label: "Write to me" },
+  { id: "contact", label: "Contact me" },
 ];
 
 /** This year's Build Index as week columns, padded so each column starts on Sunday. */
@@ -78,10 +78,10 @@ export default function Home() {
             <h2 className={styles.noteTitle} id="about-title">A note from Josh</h2>
             <div className={styles.portrait}>
               <Image
-                src="/joshua-nguyen.jpg"
-                alt="Joshua H Nguyen outdoors by the water, wearing glasses, a cap, and a fleece jacket"
-                width={800}
-                height={1000}
+                src="/images/summit-portrait.jpg"
+                alt="Joshua H Nguyen sitting on a rocky summit in a cap and a down jacket, looking out over a valley and distant ranges"
+                width={1000}
+                height={1250}
                 sizes="(max-width: 860px) 240px, 25vw"
               />
             </div>
@@ -178,10 +178,15 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Between the record and the contact section: mountain goats from a hike, full width, with no words over them. */}
+        <figure className={styles.view}>
+          <Image className={styles.viewImage} src={goatsPlate.src} alt={goatsPlate.alt} fill sizes="100vw" />
+        </figure>
+
         <section className={`${bands.band} night`} id="contact" aria-labelledby="contact-title">
           <div className={`${bands.split} ${bands.splitFlip} ${styles.contact}`}>
             <div>
-              <h2 className={bands.title} id="contact-title">Write to me.</h2>
+              <h2 className={bands.title} id="contact-title">Contact me</h2>
               <p className={bands.statement}>If you have a question about a project or want to talk about something I wrote, send me a note.</p>
               <div className={styles.channels}>
                 {linkedInUrl ? <a href={linkedInUrl} target="_blank" rel="noreferrer">Message me on LinkedIn</a> : null}

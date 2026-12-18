@@ -31,6 +31,23 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
+  // The note's portrait is my own summit photograph. The file is already black and white, so the
+  // stylesheet adds no filter of its own.
+  const homeStyles = await readFile(new URL("../app/home.module.css", import.meta.url), "utf8");
+  assert.match(page, /src="\/images\/summit-portrait\.jpg"/);
+  assert.match(page, /width=\{1000\}\s+height=\{1250\}/);
+  assert.doesNotMatch(homeStyles.match(/\.portrait img \{[^}]*\}/)[0], /grayscale/);
+  // The other photograph of mine, the mountain goats, runs full width between the record and the
+  // contact section with no words over it, and the footer says which pictures are mine.
+  const ownPlates = await readFile(new URL("../content/plates.ts", import.meta.url), "utf8");
+  assert.match(ownPlates, /goatsPlate[^}]*goats-moon\.jpg/);
+  assert.match(page, /id="activity"[\s\S]*<figure className=\{styles\.view\}>\s*<Image className=\{styles\.viewImage\} src=\{goatsPlate\.src\} alt=\{goatsPlate\.alt\}[\s\S]*id="contact"/);
+  assert.match(homeStyles, /\.view \{[^}]*aspect-ratio: 2 \/ 1;[^}]*width: 100%; z-index: 4;/);
+  assert.match(footer, /Photographs: \{photoCredit\} Public domain\. \{ownPhotoCredit\}/);
+  // The last section is named the way the folio names it, and like the other section titles it
+  // carries no full stop.
+  assert.match(page, /id="contact-title">Contact me<\/h2>/);
+  assert.match(page, /\{ id: "contact", label: "Contact me" \}/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.
@@ -126,6 +143,14 @@ test("public identity, editorial writing, and public social surfaces are source-
   for (const source of [page, workIndex]) assert.match(source, /site\/bands\.module\.css"/);
   assert.match(page, /<CinematicHero><PersonalIntro \/><\/CinematicHero>/);
   assert.match(hero, /<h1[^>]*>Hi, I’m Josh\.<\/h1>\s*\{children\}/);
+  // The cover fills the window on every screen. On very wide screens the page is
+  // drawn larger, but the cover's own box is left out so its height stays exact.
+  const heroStyles = await readFile(new URL("../components/site/CinematicHero.module.css", import.meta.url), "utf8");
+  assert.match(heroStyles, /\.cover \{[^}]*min-height: max\(520px, 100svh\);/);
+  assert.match(hero, /data-full-bleed=""/);
+  assert.match(hero, /className=\{styles\.inner\} data-scaled=""/);
+  assert.match(styles, /@media \(min-width: 2200px\) and \(min-height: 900px\) \{ :root \{ --page-zoom: 1\.1; \} \}/);
+  assert.match(styles, /main:has\(> \[data-full-bleed\]\) > :not\(\[data-full-bleed\]\),\n\[data-full-bleed\] > \[data-scaled\] \{ zoom: var\(--page-zoom\); \}/);
   assert.match(styles, /\.night, \.site-footer \{[^}]*--ink: var\(--night-ink\)/);
   for (const id of ["activity", "contact"]) assert.match(page, new RegExp(`className=\\{\`\\$\\{bands\\.band\\} night\`\\} id="${id}"`));
   for (const source of [page, blog, article, work, notFound]) {

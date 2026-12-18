@@ -9,7 +9,10 @@ import { applyHistoryBackfill } from "./local-exporter.mjs";
 const root = process.cwd();
 const publishedSnapshotMode = process.argv.includes("--published-snapshot");
 const publicFile = path.resolve(process.argv.slice(2).find((argument) => !argument.startsWith("--")) ?? path.join(root, "public", "data", "activity.json"));
-const snapshot = validateSnapshot(JSON.parse(await readFile(publicFile, "utf8")));
+// The publisher writes each metric's wording as its own checkout has it, which can
+// trail the wording here. The wording is code, not data, so the current text
+// replaces it before validation. Everything else in the snapshot is still checked.
+const snapshot = validateSnapshot(adoptCurrentDefinitions(JSON.parse(await readFile(publicFile, "utf8"))));
 const github = JSON.parse(await readFile(path.join(root, "data", "github-activity.json"), "utf8"));
 const local = JSON.parse(await readFile(path.join(root, "data", "local-activity.json"), "utf8"));
 const historyBackfill = validateHistoryBackfill(JSON.parse(await readFile(path.join(root, "data", "history-backfill.json"), "utf8")));
