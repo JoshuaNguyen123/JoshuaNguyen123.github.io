@@ -48,6 +48,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   // carries no full stop.
   assert.match(page, /id="contact-title">Contact me<\/h2>/);
   assert.match(page, /\{ id: "contact", label: "Contact me" \}/);
+  // The record and the contact section sit one after the other, so their titles keep the same gap.
+  assert.match(homeStyles, /\.record h2 \{ margin-bottom: var\(--space-4\); \}/);
+  assert.match(homeStyles, /\.contact h2 \{ margin-bottom: var\(--space-4\); \}/);
   assert.match(projects, /a small distributed system/);
   assert.match(projects, /Tuesday's lesson to depend on what Monday showed/);
   // Copy is written plainly: no em dashes anywhere in the home page source.
