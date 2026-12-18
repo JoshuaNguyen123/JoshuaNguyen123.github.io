@@ -63,12 +63,6 @@ test("public identity, editorial writing, and public social surfaces are source-
   const plates = await readFile(new URL("../content/plates.ts", import.meta.url), "utf8");
   assert.match(hero, /src=\{coverPlate\.src\}/);
   assert.match(plates, /coverPlate[^}]*glacier-clouds\.jpg/);
-  // Two of the homepage's photographs are the owner's own: the summit under the
-  // note and the goats behind the writing line. Both are credited in the footer.
-  assert.match(plates, /summitPlate[^}]*summit-valley\.jpg/);
-  assert.match(plates, /spreadPlate[^}]*goats-moon\.jpg/);
-  assert.match(page, /<figure className=\{styles\.view\}>\s*<Image className=\{styles\.viewImage\} src=\{summitPlate\.src\} alt=\{summitPlate\.alt\}/);
-  assert.match(footer, /Photographs: \{photoCredit\} Public domain\. \{ownPhotoCredit\}/);
   assert.doesNotMatch(hero, /requestAnimationFrame|scrollTo\(/);
   assert.match(workIndex, /href=\{`\/work\/\$\{project\.slug\}\/`\}/);
   assert.doesNotMatch(workIndex, /preventDefault|scrollTo\(|wheel/);

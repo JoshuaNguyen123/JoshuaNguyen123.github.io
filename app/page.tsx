@@ -6,7 +6,7 @@ import { IssueFolio, type FolioSection } from "@/components/site/IssueFolio";
 import { PersonalIntro } from "@/components/site/PersonalIntro";
 import { WorkIndex, type FeaturedProject } from "@/components/work/WorkIndex";
 import { FEATURED_PROJECTS, projects } from "@/content/projects";
-import { spreadPlate, summitPlate } from "@/content/plates";
+import { spreadPlate } from "@/content/plates";
 import { githubUrl, linkedInUrl, pullQuote, resumeUrl, siteName, siteUrl } from "@/content/site";
 import { loadActivitySnapshot } from "@/lib/activity/load";
 import { getPublishedPosts } from "@/lib/blog";
@@ -97,11 +97,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* The view from a hike, full width and with no words over it. */}
-        <figure className={styles.view}>
-          <Image className={styles.viewImage} src={summitPlate.src} alt={summitPlate.alt} fill sizes="100vw" />
-        </figure>
 
         <WorkIndex projects={featured} />
 
