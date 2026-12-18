@@ -25,8 +25,9 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(site, /siteName = "Joshua H Nguyen"/);
   assert.match(page, /name: siteName/);
   const personalIntro = await readFile(new URL("../components/site/PersonalIntro.tsx", import.meta.url), "utf8");
-  // The introduction is first-person prose that links the current project.
-  assert.match(personalIntro, /I build AI tools\./);
+  // The introduction is first-person prose: the job, the wider interests, and a link to the current project.
+  assert.match(personalIntro, /I’m a forward-deployed engineer\./);
+  assert.match(personalIntro, /generalist at heart/);
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
