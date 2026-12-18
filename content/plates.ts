@@ -3,7 +3,7 @@
  * National Park, Montana, made for the U.S. Department of the Interior in the
  * early 1940s and held by the National Archives. They are in the public domain;
  * the credit is kept beside each one anyway. The portrait in the note and the
- * mountain goats are my own, tinted like a colour print of the same years. See
+ * mountain goats are my own, converted to black and white to sit beside them. See
  * public/images/ATTRIBUTION.txt.
  */
 export interface Plate {

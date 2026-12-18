@@ -31,8 +31,8 @@ test("public identity, editorial writing, and public social surfaces are source-
   assert.match(personalIntro, /href="\/work\/research-agent-platform\/#edit-review"/);
   const workIndex = await readFile(new URL("../components/work/WorkIndex.tsx", import.meta.url), "utf8");
   assert.match(page, /I work across the stack/);
-  // The note's portrait is my own summit photograph, shown in its tinted colour, so nothing may
-  // turn it back to grey.
+  // The note's portrait is my own summit photograph. The file is already black and white, so the
+  // stylesheet adds no filter of its own.
   const homeStyles = await readFile(new URL("../app/home.module.css", import.meta.url), "utf8");
   assert.match(page, /src="\/images\/summit-portrait\.jpg"/);
   assert.match(page, /width=\{1000\}\s+height=\{1250\}/);

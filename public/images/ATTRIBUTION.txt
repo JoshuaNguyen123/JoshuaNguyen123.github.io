@@ -12,4 +12,4 @@ License: public domain. The photographs were made as work for the United States 
 Display adaptation: resized, cropped by the page layout, and darkened where text is set over them. The pairing of a photograph with a project is editorial; none of them depicts the project.
 
 Summit portrait and mountain goats (summit-portrait.jpg, goats-moon.jpg): the site owner's own photographs.
-Display adaptation: cropped, and the colour thinned and warmed to look like a mid-century colour print. In summit-portrait.jpg a second person was retouched out of the background. Neither file carries camera or location metadata.
+Display adaptation: cropped and converted to black and white. In summit-portrait.jpg a second person was retouched out of the background. Neither file carries camera or location metadata.

@@ -63,8 +63,7 @@
 /* Between the record and contact: a photograph of my own, full width, with no
    words over it. Two to one keeps the moon and the goats in the frame. The
    width is stated so the height limits never narrow the band. It passes over
-   the folio, which is blended for black and white and would turn brown on a
-   colour picture. */
+   the folio, whose blend goes faint against this picture's mid-grey sky. */
 .view {
   aspect-ratio: 2 / 1; background: var(--landscape-base); margin: 0; max-height: 1080px; min-height: 300px;
   overflow: hidden; position: relative; view-timeline: --view block; width: 100%; z-index: 4;
