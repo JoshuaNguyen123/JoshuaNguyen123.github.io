@@ -2,7 +2,7 @@
   "schemaVersion": 6,
   "privacyVersion": "aggregate-v6",
   "mode": "observed",
-  "generatedAt": "2026-12-26T15:59:09.445Z",
+  "generatedAt": "2026-12-26T16:59:09.921Z",
   "timeZone": "America/Denver",
   "range": {
     "start": "2026-01-01",
@@ -24,8 +24,8 @@
             "start": "2026-01-01",
             "end": "2026-12-26"
           },
-          "lastSyncedAt": "2026-12-26T15:59:08.603Z",
-          "lastAttemptedAt": "2026-12-26T15:59:08.603Z",
+          "lastSyncedAt": "2026-12-26T16:59:08.824Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.824Z",
           "days": [
             {
               "date": "2026-01-01",
@@ -1819,13 +1819,13 @@
             },
             {
               "date": "2026-12-25",
-              "value": 82,
+              "value": 86,
               "level": 4
             },
             {
               "date": "2026-12-26",
-              "value": 8,
-              "level": 1
+              "value": 33,
+              "level": 3
             }
           ]
         }
@@ -1846,8 +1846,8 @@
             "start": "2026-04-20",
             "end": "2026-12-26"
           },
-          "lastSyncedAt": "2026-12-26T15:56:52.882Z",
-          "lastAttemptedAt": "2026-12-26T15:56:52.882Z",
+          "lastSyncedAt": "2026-12-26T16:56:53.945Z",
+          "lastAttemptedAt": "2026-12-26T16:56:53.945Z",
           "days": [
             {
               "date": "2026-04-20",
@@ -3119,8 +3119,8 @@
             "start": "2026-04-07",
             "end": "2026-04-08"
           },
-          "lastSyncedAt": "2026-12-26T15:59:08.545Z",
-          "lastAttemptedAt": "2026-12-26T15:59:08.545Z",
+          "lastSyncedAt": "2026-12-26T16:59:08.696Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.696Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -3151,8 +3151,8 @@
             "start": "2026-01-20",
             "end": "2026-12-26"
           },
-          "lastSyncedAt": "2026-12-26T15:59:08.590Z",
-          "lastAttemptedAt": "2026-12-26T15:59:08.590Z",
+          "lastSyncedAt": "2026-12-26T16:59:08.804Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.804Z",
           "days": [
             {
               "date": "2026-01-20",
@@ -4874,8 +4874,8 @@
             "start": "2026-01-02",
             "end": "2026-10-01"
           },
-          "lastSyncedAt": "2026-12-26T15:56:52.884Z",
-          "lastAttemptedAt": "2026-12-26T15:56:52.884Z",
+          "lastSyncedAt": "2026-12-26T16:56:53.945Z",
+          "lastAttemptedAt": "2026-12-26T16:56:53.945Z",
           "days": [
             {
               "date": "2026-01-02",
@@ -6258,7 +6258,7 @@
             "end": null
           },
           "lastSyncedAt": null,
-          "lastAttemptedAt": "2026-12-26T15:59:08.590Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.804Z",
           "days": []
         }
       }
@@ -6278,8 +6278,8 @@
             "start": "2026-07-23",
             "end": "2026-12-26"
           },
-          "lastSyncedAt": "2026-12-26T15:59:08.590Z",
-          "lastAttemptedAt": "2026-12-26T15:59:08.590Z",
+          "lastSyncedAt": "2026-12-26T16:59:08.804Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.804Z",
           "days": [
             {
               "date": "2026-07-23",
@@ -7081,8 +7081,8 @@
             "start": "2026-04-07",
             "end": "2026-04-28"
           },
-          "lastSyncedAt": "2026-12-26T15:59:08.548Z",
-          "lastAttemptedAt": "2026-12-26T15:59:08.548Z",
+          "lastSyncedAt": "2026-12-26T16:59:08.706Z",
+          "lastAttemptedAt": "2026-12-26T16:59:08.706Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -9001,14 +9001,14 @@
       },
       {
         "date": "2026-12-26",
-        "value": 15,
+        "value": 25,
         "level": 1
       }
     ]
   },
   "summaries": {
     "2026": {
-      "contributions": 7839,
+      "contributions": 7868,
       "codexActiveSessionDays": 1915,
       "cursorActiveSessionDays": 1199,
       "cursorAppliedAiLineChanges": 0,
