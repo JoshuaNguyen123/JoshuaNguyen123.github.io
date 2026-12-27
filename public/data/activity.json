@@ -2,7 +2,7 @@
   "schemaVersion": 6,
   "privacyVersion": "aggregate-v6",
   "mode": "observed",
-  "generatedAt": "2026-12-27T19:57:58.623Z",
+  "generatedAt": "2026-12-27T21:00:51.613Z",
   "timeZone": "America/Denver",
   "range": {
     "start": "2026-01-01",
@@ -24,8 +24,8 @@
             "start": "2026-01-01",
             "end": "2026-12-27"
           },
-          "lastSyncedAt": "2026-12-27T19:57:57.631Z",
-          "lastAttemptedAt": "2026-12-27T19:57:57.631Z",
+          "lastSyncedAt": "2026-12-27T21:00:50.571Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.571Z",
           "days": [
             {
               "date": "2026-01-01",
@@ -1829,7 +1829,7 @@
             },
             {
               "date": "2026-12-27",
-              "value": 28,
+              "value": 30,
               "level": 3
             }
           ]
@@ -1851,8 +1851,8 @@
             "start": "2026-04-20",
             "end": "2026-12-27"
           },
-          "lastSyncedAt": "2026-12-27T19:56:52.740Z",
-          "lastAttemptedAt": "2026-12-27T19:56:52.740Z",
+          "lastSyncedAt": "2026-12-27T20:56:58.644Z",
+          "lastAttemptedAt": "2026-12-27T20:56:58.644Z",
           "days": [
             {
               "date": "2026-04-20",
@@ -3129,8 +3129,8 @@
             "start": "2026-04-07",
             "end": "2026-04-08"
           },
-          "lastSyncedAt": "2026-12-27T19:57:57.585Z",
-          "lastAttemptedAt": "2026-12-27T19:57:57.585Z",
+          "lastSyncedAt": "2026-12-27T21:00:50.215Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.215Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -3161,8 +3161,8 @@
             "start": "2026-01-20",
             "end": "2026-12-27"
           },
-          "lastSyncedAt": "2026-12-27T19:57:57.619Z",
-          "lastAttemptedAt": "2026-12-27T19:57:57.619Z",
+          "lastSyncedAt": "2026-12-27T21:00:50.549Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.549Z",
           "days": [
             {
               "date": "2026-01-20",
@@ -4889,8 +4889,8 @@
             "start": "2026-01-02",
             "end": "2026-10-01"
           },
-          "lastSyncedAt": "2026-12-27T19:56:52.741Z",
-          "lastAttemptedAt": "2026-12-27T19:56:52.741Z",
+          "lastSyncedAt": "2026-12-27T20:56:58.646Z",
+          "lastAttemptedAt": "2026-12-27T20:56:58.646Z",
           "days": [
             {
               "date": "2026-01-02",
@@ -6273,7 +6273,7 @@
             "end": null
           },
           "lastSyncedAt": null,
-          "lastAttemptedAt": "2026-12-27T19:57:57.619Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.549Z",
           "days": []
         }
       }
@@ -6293,8 +6293,8 @@
             "start": "2026-07-23",
             "end": "2026-12-27"
           },
-          "lastSyncedAt": "2026-12-27T19:57:57.619Z",
-          "lastAttemptedAt": "2026-12-27T19:57:57.619Z",
+          "lastSyncedAt": "2026-12-27T21:00:50.549Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.549Z",
           "days": [
             {
               "date": "2026-07-23",
@@ -7083,7 +7083,7 @@
             },
             {
               "date": "2026-12-27",
-              "value": 4,
+              "value": 6,
               "level": 2
             }
           ]
@@ -7101,8 +7101,8 @@
             "start": "2026-04-07",
             "end": "2026-04-28"
           },
-          "lastSyncedAt": "2026-12-27T19:57:57.587Z",
-          "lastAttemptedAt": "2026-12-27T19:57:57.587Z",
+          "lastSyncedAt": "2026-12-27T21:00:50.233Z",
+          "lastAttemptedAt": "2026-12-27T21:00:50.233Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -9033,11 +9033,11 @@
   },
   "summaries": {
     "2026": {
-      "contributions": 7943,
+      "contributions": 7945,
       "codexActiveSessionDays": 1923,
       "cursorActiveSessionDays": 1199,
       "cursorAppliedAiLineChanges": 0,
-      "claudeActiveSessionDays": 1445,
+      "claudeActiveSessionDays": 1447,
       "activeDays": 264,
       "longestStreak": 143
     }
