@@ -2,11 +2,11 @@
   "schemaVersion": 6,
   "privacyVersion": "aggregate-v6",
   "mode": "observed",
-  "generatedAt": "2026-12-29T06:57:28.145Z",
+  "generatedAt": "2026-12-29T07:57:27.303Z",
   "timeZone": "America/Denver",
   "range": {
     "start": "2026-01-01",
-    "end": "2026-12-28"
+    "end": "2026-12-29"
   },
   "providers": {
     "github": {
@@ -22,10 +22,10 @@
           "source": "GitHub public contribution calendar",
           "coverage": {
             "start": "2026-01-01",
-            "end": "2026-12-28"
+            "end": "2026-12-29"
           },
-          "lastSyncedAt": "2026-12-29T06:57:27.243Z",
-          "lastAttemptedAt": "2026-12-29T06:57:27.243Z",
+          "lastSyncedAt": "2026-12-29T07:57:25.493Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.493Z",
           "days": [
             {
               "date": "2026-01-01",
@@ -555,7 +555,7 @@
             {
               "date": "2026-04-16",
               "value": 10,
-              "level": 1
+              "level": 2
             },
             {
               "date": "2026-04-17",
@@ -995,7 +995,7 @@
             {
               "date": "2026-07-13",
               "value": 40,
-              "level": 3
+              "level": 4
             },
             {
               "date": "2026-07-14",
@@ -1415,7 +1415,7 @@
             {
               "date": "2026-10-05",
               "value": 10,
-              "level": 1
+              "level": 2
             },
             {
               "date": "2026-10-06",
@@ -1525,7 +1525,7 @@
             {
               "date": "2026-10-27",
               "value": 40,
-              "level": 3
+              "level": 4
             },
             {
               "date": "2026-10-28",
@@ -1834,8 +1834,13 @@
             },
             {
               "date": "2026-12-28",
-              "value": 37,
+              "value": 38,
               "level": 3
+            },
+            {
+              "date": "2026-12-29",
+              "value": 1,
+              "level": 1
             }
           ]
         }
@@ -1856,8 +1861,8 @@
             "start": "2026-04-20",
             "end": "2026-12-27"
           },
-          "lastSyncedAt": "2026-12-29T06:56:50.205Z",
-          "lastAttemptedAt": "2026-12-29T06:56:50.205Z",
+          "lastSyncedAt": "2026-12-29T07:56:50.104Z",
+          "lastAttemptedAt": "2026-12-29T07:56:50.104Z",
           "days": [
             {
               "date": "2026-04-20",
@@ -3134,8 +3139,8 @@
             "start": "2026-04-07",
             "end": "2026-04-08"
           },
-          "lastSyncedAt": "2026-12-29T06:57:27.230Z",
-          "lastAttemptedAt": "2026-12-29T06:57:27.230Z",
+          "lastSyncedAt": "2026-12-29T07:57:25.476Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.476Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -3164,10 +3169,10 @@
           "source": "Local Cursor hooks and retained conversation timestamps",
           "coverage": {
             "start": "2026-01-20",
-            "end": "2026-12-28"
+            "end": "2026-12-29"
           },
-          "lastSyncedAt": "2026-12-29T06:57:27.239Z",
-          "lastAttemptedAt": "2026-12-29T06:57:27.239Z",
+          "lastSyncedAt": "2026-12-29T07:57:25.490Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.490Z",
           "days": [
             {
               "date": "2026-01-20",
@@ -4883,6 +4888,11 @@
               "date": "2026-12-28",
               "value": 0,
               "level": 0
+            },
+            {
+              "date": "2026-12-29",
+              "value": 0,
+              "level": 0
             }
           ]
         },
@@ -4899,8 +4909,8 @@
             "start": "2026-01-02",
             "end": "2026-10-01"
           },
-          "lastSyncedAt": "2026-12-29T06:56:50.205Z",
-          "lastAttemptedAt": "2026-12-29T06:56:50.205Z",
+          "lastSyncedAt": "2026-12-29T07:56:50.104Z",
+          "lastAttemptedAt": "2026-12-29T07:56:50.104Z",
           "days": [
             {
               "date": "2026-01-02",
@@ -6283,7 +6293,7 @@
             "end": null
           },
           "lastSyncedAt": null,
-          "lastAttemptedAt": "2026-12-29T06:57:27.239Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.490Z",
           "days": []
         }
       }
@@ -6301,10 +6311,10 @@
           "source": "Local Claude Code hooks and retained session timestamps",
           "coverage": {
             "start": "2026-07-23",
-            "end": "2026-12-28"
+            "end": "2026-12-29"
           },
-          "lastSyncedAt": "2026-12-29T06:57:27.239Z",
-          "lastAttemptedAt": "2026-12-29T06:57:27.239Z",
+          "lastSyncedAt": "2026-12-29T07:57:25.490Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.490Z",
           "days": [
             {
               "date": "2026-07-23",
@@ -7100,6 +7110,11 @@
               "date": "2026-12-28",
               "value": 4,
               "level": 2
+            },
+            {
+              "date": "2026-12-29",
+              "value": 1,
+              "level": 1
             }
           ]
         },
@@ -7116,8 +7131,8 @@
             "start": "2026-04-07",
             "end": "2026-04-28"
           },
-          "lastSyncedAt": "2026-12-29T06:57:27.231Z",
-          "lastAttemptedAt": "2026-12-29T06:57:27.231Z",
+          "lastSyncedAt": "2026-12-29T07:57:25.477Z",
+          "lastAttemptedAt": "2026-12-29T07:57:25.477Z",
           "days": [
             {
               "date": "2026-04-07",
@@ -7766,8 +7781,8 @@
       },
       {
         "date": "2026-04-16",
-        "value": 27,
-        "level": 1
+        "value": 33,
+        "level": 2
       },
       {
         "date": "2026-04-17",
@@ -8206,7 +8221,7 @@
       },
       {
         "date": "2026-07-13",
-        "value": 53,
+        "value": 60,
         "level": 3
       },
       {
@@ -8626,7 +8641,7 @@
       },
       {
         "date": "2026-10-05",
-        "value": 10,
+        "value": 15,
         "level": 1
       },
       {
@@ -8736,7 +8751,7 @@
       },
       {
         "date": "2026-10-27",
-        "value": 40,
+        "value": 45,
         "level": 2
       },
       {
@@ -9048,18 +9063,23 @@
         "date": "2026-12-28",
         "value": 33,
         "level": 2
+      },
+      {
+        "date": "2026-12-29",
+        "value": 13,
+        "level": 1
       }
     ]
   },
   "summaries": {
     "2026": {
-      "contributions": 8029,
+      "contributions": 8031,
       "codexActiveSessionDays": 1923,
       "cursorActiveSessionDays": 1199,
       "cursorAppliedAiLineChanges": 0,
-      "claudeActiveSessionDays": 1454,
-      "activeDays": 265,
-      "longestStreak": 144
+      "claudeActiveSessionDays": 1455,
+      "activeDays": 266,
+      "longestStreak": 145
     }
   }
 }
